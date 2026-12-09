@@ -25,6 +25,14 @@
     {
       "source": "/interactives/dinoRevenge",
       "destination": "https://gemini-doodle.vercel.app/"
+    },
+    {
+      "source": "/interactives/emergence",
+      "destination": "/interactives/emergence/index.html"
+    },
+    {
+      "source": "/interactives/whoAreYouWearing",
+      "destination": "/interactives/whoAreYouWearing/index.html"
     }
   ]
 }

@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<base href="/interactives/whoAreYouWearing/">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Who Are You Wearing?</title>
+<link rel="stylesheet" href="styles.css?v=5">
+</head>
+<body class="stage-1">
+
+<main class="main" id="main">
+
+  <div class="person-column">
+    <div class="photo-box" id="photo-box">
+      <img class="photo-layer raw" id="user-photo-raw" alt="You">
+      <img class="photo-layer cutout" id="user-photo-cutout" alt="You" onload="onPhotoReady()">
+      <svg class="photo-svg" id="annotation-svg"></svg>
+      <svg class="photo-svg" id="outline-svg"></svg>
+      <div class="photo-labels" id="label-layer"></div>
+    </div>
+  </div>
+
+  <div class="split-column" id="split-column"></div>
+
+  <div class="lineage-column" id="lineage-column"></div>
+
+  <div class="route-column" id="route-column">
+    <svg class="route-svg" id="route-svg"></svg>
+    <div class="route-grid" id="route-grid"></div>
+  </div>
+
+</main>
+
+<button class="nav-btn prev-btn" id="prev-btn" onclick="prevStage()" style="display:none">← Back</button>
+<button class="nav-btn next-btn" id="next-btn" onclick="nextStage()">Begin →</button>
+
+<div id="modal">
+  <div class="modal-inner" id="modal-inner">
+    <button class="modal-close" onclick="closeModal()">×</button>
+    <img class="modal-img" id="modal-img" src="" alt="">
+    <div class="modal-body">
+      <div class="modal-title" id="modal-title"></div>
+      <div class="modal-meta" id="modal-meta"></div>
+      <div class="modal-gallery" id="modal-gallery"></div>
+      <div class="modal-rationale" id="modal-rationale"></div>
+      <div class="modal-desc" id="modal-desc"></div>
+      <button class="mark-found-btn" id="mark-found-btn" onclick="markCurrentFound()">Mark as found</button>
+    </div>
+  </div>
+</div>
+
+<script src="data.js?v=5"></script>
+<script src="app.js?v=5"></script>
+</body>
+</html>

@@ -1,0 +1,414 @@
+/* ===== base ===== */
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html, body { height: 100%; overflow: hidden; }
+body {
+  font-family: 'Georgia', 'Times New Roman', serif;
+  background: #faf7f1; color: #1a1a1a;
+  padding: 1.5rem 2rem 5rem;
+}
+
+/* ===== header ===== */
+header { text-align: center; margin-bottom: 1.2rem; }
+.brand { font-size: 0.66rem; letter-spacing: 0.32em; color: #a0906a; margin-bottom: 0.6rem; }
+.title { font-size: 1.7rem; font-weight: normal; letter-spacing: 0.08em; color: #1a1a1a; margin-bottom: 0.3rem; }
+.subtitle { font-size: 0.78rem; color: #7a7062; letter-spacing: 0.03em; font-style: italic; }
+
+.stage-indicator {
+  position: fixed; top: 1.5rem; right: 2rem;
+  font-size: 0.68rem; letter-spacing: 0.28em; color: #a0906a;
+  font-family: 'Menlo', 'SF Mono', Consolas, monospace;
+}
+
+/* ===== main layout ===== */
+.main {
+  display: flex; justify-content: center; align-items: center;
+  gap: 2.5rem;
+  height: calc(100vh - 7rem);
+  max-width: 1500px; margin: 0 auto;
+  transition: gap 0.4s ease;
+}
+
+.person-column {
+  flex: 0 0 auto;
+  height: 100%;
+  display: flex; align-items: center; justify-content: center;
+  /* overflow visible so stage-2 label pills can extend past the photo */
+  transition: transform 1s cubic-bezier(.55,.05,.2,1);
+}
+/* Stage 2 puts all label pills on the right, so nudge the photo left to make
+   room for them — the combined photo+labels composition then sits centered
+   on the page instead of pushing off to the right. Same easing as the
+   photo-box FLIP so the motion on 2→3 matches. */
+body.stage-2 .person-column { transform: translateX(-180px); }
+
+.split-column {
+  flex: 0 0 auto;
+  height: 100%;
+  width: 180px;
+  display: none;
+  overflow: hidden;
+  position: relative;
+}
+body.stage-3 .split-column { display: block; }
+
+/* The stack holds all split-cells; translateY moves the active cell's row to
+   the center of the column, producing a vertical-carousel feel. */
+.split-stack {
+  display: flex; flex-direction: column;
+  height: 100%;
+  transition: transform 0.6s cubic-bezier(.55,.05,.2,1);
+}
+
+.lineage-column, .route-column {
+  flex: 1 1 0; min-width: 0;
+  height: 100%;
+  display: none;
+  opacity: 0;
+  transition: opacity 0.3s ease;  /* fast fade-out when leaving stage-3/4 */
+}
+body.stage-3 .lineage-column,
+body.stage-4 .route-column { display: flex; flex-direction: column; opacity: 1; }
+/* Delay the fade-in so col 1 shrink + col 2 FLIP finish first (~1s). */
+body.stage-3 .lineage-column { transition: opacity 0.4s ease 1s; }
+
+/* ===== photo ===== */
+.photo-box {
+  position: relative; display: inline-block;
+  max-height: 100%; max-width: 100%;
+}
+.photo-layer {
+  display: block;
+  max-height: calc(100vh - 9rem);
+  max-width: 100%;
+  transition: opacity 0.5s ease;
+  /* No max-height transition: the JS FLIP on .photo-box animates position/size
+     between stages, and that needs the layout change to happen instantly so
+     we can capture a clean "to" rect. */
+}
+body.stage-3 .photo-layer { max-height: calc((100vh - 9rem) * 0.55); }
+.photo-box { transform-origin: top left; will-change: transform; }
+.photo-layer.cutout {
+  position: absolute; inset: 0;
+  width: 100%; height: 100%;
+  object-fit: contain;
+  opacity: 0;
+}
+body.stage-1 .photo-layer.raw { opacity: 1; }
+body.stage-1 .photo-layer.cutout { opacity: 0; }
+body:not(.stage-1) .photo-layer.raw { opacity: 0; }
+body:not(.stage-1) .photo-layer.cutout { opacity: 1; }
+
+.photo-svg {
+  position: absolute; inset: 0; width: 100%; height: 100%;
+  pointer-events: none; overflow: visible;
+}
+.photo-svg circle.stop { pointer-events: auto; cursor: pointer; }
+/* Extend past the photo's right edge so absolutely-positioned pills have a
+   wide enough containing block for their max-width to actually apply. With
+   inset:0 (photo width), a pill positioned at left = photoWidth+46 has a
+   negative available width and collapses to min-content (one word per line). */
+.photo-labels { position: absolute; top: 0; bottom: 0; left: 0; right: -1000px; pointer-events: none; }
+.photo-labels .label-pill { pointer-events: auto; }
+
+/* ===== stage 2 annotations ===== */
+/* Default transition is fast (0.2s) so when leaving stage-2 the labels vanish
+   quickly — otherwise they drift around while the photo is shrinking on stage-3. */
+#annotation-svg, .label-pill { opacity: 0; transition: opacity 0.2s ease; }
+body.stage-2 #annotation-svg, body.stage-2 .label-pill {
+  opacity: 1; transition: opacity 0.45s ease;
+}
+
+.label-pill {
+  position: absolute;
+  background: rgba(48, 40, 22, 0.82);
+  color: #f3ead8;
+  font-family: 'Menlo', 'SF Mono', Consolas, monospace;
+  font-size: 0.68rem;
+  letter-spacing: 0.02em;
+  padding: 0.4rem 0.65rem;
+  line-height: 1.45;
+  max-width: 672px;
+  white-space: normal;
+  box-shadow: 0 3px 14px rgba(20,14,0,0.18);
+  /* Float transform is driven by JS rAF in startFloatLoop; line endpoints
+     track these offsets so the leader line stays attached to the pill. */
+  will-change: transform;
+}
+.label-pill strong {
+  color: #f9e0a8; font-weight: bold;
+  display: inline;
+}
+.label-pill strong::after { content: ": "; color: #f3ead8; }
+
+#annotation-svg line.anno-line, #annotation-svg circle.anno-ring, #annotation-svg circle.anno-dot {
+  stroke: #8a6d3b; fill: none;
+}
+#annotation-svg line.anno-line { stroke-width: 1; stroke-opacity: 0.85; }
+#annotation-svg circle.anno-ring { stroke-width: 1.25; stroke-opacity: 0.9; }
+#annotation-svg circle.anno-dot { fill: #8a6d3b; stroke: none; }
+
+/* ===== outlines (on photo, stage 3 active highlight + stage 4 + pulse on 2→3) ===== */
+#outline-svg { opacity: 0; transition: opacity 0.4s ease; }
+body.pulsing #outline-svg, body.stage-3 #outline-svg, body.stage-4 #outline-svg { opacity: 1; }
+#outline-svg polygon, #outline-svg rect {
+  fill: none; stroke: #8a6d3b; stroke-width: 1.75;
+  stroke-opacity: 0.7; stroke-linejoin: round;
+  transition: stroke 0.4s ease, stroke-opacity 0.4s ease, stroke-width 0.4s ease, fill 0.4s ease;
+}
+/* Stage 3: only the active element's outline pops, in green, tied to the
+   carousel. Inactive outlines drop away so the focus is unmistakable. */
+body.stage-3 #outline-svg polygon,
+body.stage-3 #outline-svg rect {
+  stroke-opacity: 0;
+}
+body.stage-3 #outline-svg .active {
+  stroke: #4a8a3b;
+  stroke-opacity: 1;
+  stroke-width: 2.5;
+  fill: rgba(74, 138, 59, 0.14);
+}
+body.pulsing #outline-svg polygon, body.pulsing #outline-svg rect {
+  animation: pulse 0.7s ease-out;
+}
+@keyframes pulse {
+  0%   { stroke-opacity: 0; stroke-width: 8; }
+  60%  { stroke-opacity: 1; stroke-width: 3; }
+  100% { stroke-opacity: 0.7; stroke-width: 1.75; }
+}
+
+/* ===== stage 3: split-column cells + carousel ===== */
+.split-cell {
+  flex: 1 1 0;
+  min-height: 0;
+  display: flex; flex-direction: column; align-items: center;
+  justify-content: center; gap: 0.3rem;
+  transition: flex 0.6s cubic-bezier(.55,.05,.2,1), opacity 0.5s ease;
+}
+/* Carousel mode (added after the 2→3 FLIP completes): each cell grows to fill
+   the full column height, and the .split-stack translates so the active cell
+   sits centered in the visible window. Non-active cells scroll off-screen. */
+.split-column.carousel-mode .split-cell {
+  flex: 0 0 100%;
+  height: 100%;
+}
+.split-column.carousel-mode .split-cell { opacity: 0.4; }
+.split-column.carousel-mode .split-cell.active { opacity: 1; }
+.split-img-wrap {
+  flex: 1 1 auto; min-height: 0; width: 100%;
+  display: flex; align-items: center; justify-content: center;
+}
+.split-img-wrap img {
+  max-width: 100%; max-height: 100%; object-fit: contain;
+  transform-origin: 0 0; will-change: transform;
+  /* Hidden by default so the split-column can become display:flex without a
+     one-frame flash of the cutouts at their destination positions before FLIP
+     applies its inverse transform. JS sets inline opacity:1 after transforming. */
+  opacity: 0;
+}
+.el-name {
+  font-size: 0.7rem; color: #4a3a1a;
+  text-align: center; letter-spacing: 0.06em;
+  font-family: 'Menlo', 'SF Mono', Consolas, monospace;
+  line-height: 1.2; text-transform: uppercase;
+  max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
+  transition: color 0.4s ease;
+}
+.split-column.carousel-mode .split-cell.active .el-name { color: #4a8a3b; }
+
+.lineage-column { gap: 0.7rem; }
+
+/* Shared annotation styles — work inside .art-canvas (legacy) or
+   .carousel-canvas (stage-3 carousel). */
+.art-anno-svg {
+  position: absolute; inset: 0; width: 100%; height: 100%;
+  pointer-events: none; overflow: visible;
+}
+.art-anno-svg line { stroke: #8a6d3b; stroke-width: 1; stroke-opacity: 0.85; }
+.art-anno-svg circle.art-dot { fill: #8a6d3b; stroke: rgba(250,247,241,0.9); stroke-width: 1.2; }
+.art-labels { position: absolute; inset: 0; pointer-events: none; }
+
+/* Stage 3 carousel card — one artwork at a time, with prev/next buttons. */
+.carousel-card {
+  position: relative;
+  flex: 1 1 auto; min-height: 0; min-width: 0;
+  display: flex; flex-direction: column;
+  gap: 0.7rem;
+  padding: 0 1rem;
+}
+.carousel-canvas {
+  position: relative;
+  flex: 1 1 auto; min-height: 0; min-width: 0;
+  display: flex; align-items: center; justify-content: center;
+  overflow: hidden;
+}
+.carousel-canvas img {
+  max-width: 100%; max-height: 100%; object-fit: contain; display: block;
+  cursor: pointer;
+  transition: opacity 0.25s ease;
+}
+.carousel-info {
+  flex: 0 0 auto;
+  text-align: center;
+  padding: 0 1rem;
+}
+.carousel-title {
+  font-size: 1rem; color: #1a1a1a;
+  margin-bottom: 0.35rem;
+  letter-spacing: 0.02em;
+}
+.carousel-rationale {
+  font-size: 0.85rem; color: #4a3a20;
+  line-height: 1.65; font-style: italic;
+  max-width: 760px; margin: 0 auto 0.5rem;
+}
+.carousel-counter {
+  font-size: 0.6rem; color: #8a6d3b;
+  letter-spacing: 0.22em; text-transform: uppercase;
+  font-family: 'Menlo', 'SF Mono', Consolas, monospace;
+}
+/* Prev/next sit in a row under the carousel info block. */
+.carousel-nav {
+  flex: 0 0 auto;
+  display: flex; justify-content: center; gap: 1.2rem;
+  padding-top: 0.3rem;
+}
+.carousel-btn {
+  width: 44px; height: 36px;
+  background: transparent;
+  border: 1px solid #8a6d3b;
+  color: #8a6d3b;
+  font-size: 1.4rem;
+  line-height: 1;
+  cursor: pointer;
+  font-family: Georgia, serif;
+  transition: background 0.2s, color 0.2s, opacity 0.2s;
+}
+.carousel-btn:hover:not(:disabled) { background: #8a6d3b; color: #faf7f1; }
+.carousel-btn:disabled { opacity: 0.2; cursor: not-allowed; }
+.art-tag-label {
+  position: absolute;
+  background: rgba(48, 40, 22, 0.86);
+  color: #f3ead8;
+  font-family: 'Menlo', 'SF Mono', Consolas, monospace;
+  font-size: 0.52rem;
+  letter-spacing: 0.01em;
+  padding: 0.12rem 0.32rem;
+  line-height: 1.25;
+  max-width: calc(100% - 8px);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  pointer-events: auto;
+}
+.art-gallery {
+  font-size: 0.56rem;
+  letter-spacing: 0.16em;
+  color: #8a6d3b;
+  font-family: 'Menlo', 'SF Mono', Consolas, monospace;
+  text-transform: uppercase;
+  padding: 0.15rem 0 0;
+  flex-shrink: 0;
+}
+
+/* ===== stage 4 route zigzag ===== */
+.route-column { position: relative; padding: 0.5rem; }
+.route-svg {
+  position: absolute; inset: 0; width: 100%; height: 100%;
+  pointer-events: none; z-index: 1;
+}
+.route-svg path.route-arrow {
+  fill: none; stroke: #8a6d3b; stroke-width: 2;
+  stroke-linecap: round;
+  marker-end: url(#arrowhead);
+  opacity: 0;
+  transition: opacity 0.4s ease;
+}
+body.stage-4 .route-svg path.route-arrow { opacity: 1; }
+
+.route-grid {
+  position: relative; z-index: 2;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  grid-auto-rows: 1fr;
+  gap: 1.5rem 1.2rem;
+  height: 100%;
+  padding: 1rem 0.5rem;
+  overflow: hidden;
+}
+.route-cell {
+  display: flex; flex-direction: column; align-items: center; gap: 0.3rem;
+  cursor: pointer;
+  min-width: 0; min-height: 0;
+  opacity: 0;
+  /* Reveal is sequenced from JS (transitionToRoute) so arrow geometry can be
+     measured against a settled layout — no CSS transform-based fadeUp here. */
+}
+.route-cell img {
+  flex: 1 1 auto;
+  min-height: 0;
+  max-width: 100%; max-height: 100%; object-fit: contain; display: block;
+}
+.route-cell.found .route-gallery { color: #4a6d3b; }
+.route-cell.found img { outline: 2px solid #8a6d3b; }
+.route-gallery {
+  font-size: 0.6rem; letter-spacing: 0.18em; color: #8a6d3b;
+  font-family: 'Menlo', 'SF Mono', Consolas, monospace;
+}
+.route-num {
+  position: absolute; top: -4px; left: -4px;
+  font-family: 'Menlo', 'SF Mono', Consolas, monospace;
+  font-size: 0.65rem; color: #faf7f1; background: #8a6d3b;
+  padding: 0.1rem 0.3rem; letter-spacing: 0.05em;
+}
+.route-cell { position: relative; }
+
+/* ===== modal ===== */
+#modal {
+  display: none; position: fixed; inset: 0;
+  background: rgba(40,35,25,0.65); z-index: 100;
+  align-items: center; justify-content: center; padding: 2rem;
+}
+#modal.open { display: flex; }
+.modal-inner {
+  background: #fff; position: relative;
+  max-width: 680px; width: 100%; max-height: 88vh;
+  overflow-y: auto; display: flex; flex-direction: column;
+}
+.modal-img { width: 100%; max-height: 320px; object-fit: contain; background: #faf7f1; }
+.modal-body { padding: 1.6rem; }
+.modal-title { font-size: 1.25rem; color: #1a1a1a; margin-bottom: 0.5rem; }
+.modal-meta { font-size: 0.78rem; color: #8a7c6a; margin-bottom: 0.8rem; letter-spacing: 0.04em; }
+.modal-gallery { font-size: 0.7rem; color: #8a6d3b; margin-bottom: 1.1rem; letter-spacing: 0.22em; font-family: 'Menlo', 'SF Mono', Consolas, monospace; }
+.modal-rationale {
+  font-size: 0.95rem; color: #4a3a20; font-style: italic;
+  line-height: 1.8; margin-bottom: 1.1rem;
+  padding-left: 1rem; border-left: 2px solid #8a6d3b;
+}
+.modal-desc { font-size: 0.88rem; color: #5a5246; line-height: 1.8; }
+.modal-close {
+  position: absolute; top: 0.4rem; right: 0.9rem;
+  background: none; border: none; color: #8a7c6a;
+  font-size: 2rem; cursor: pointer; line-height: 1;
+}
+.mark-found-btn {
+  margin-top: 1.3rem; padding: 0.6rem 1.7rem;
+  background: transparent; border: 1px solid #8a6d3b; color: #8a6d3b;
+  cursor: pointer; font-family: Georgia, serif;
+  letter-spacing: 0.14em; font-size: 0.78rem;
+  transition: background 0.2s, color 0.2s;
+}
+.mark-found-btn:hover, .mark-found-btn.done { background: #8a6d3b; color: #faf7f1; }
+
+/* ===== nav buttons ===== */
+.nav-btn {
+  position: fixed; bottom: 1.6rem;
+  padding: 0.75rem 1.9rem; border: 1px solid;
+  cursor: pointer; font-family: Georgia, serif;
+  letter-spacing: 0.16em; font-size: 0.78rem;
+  transition: background 0.2s, color 0.2s, transform 0.15s;
+  z-index: 50;
+}
+.nav-btn:hover { transform: translateY(-1px); }
+.next-btn { right: 2.2rem; background: #1a1a1a; color: #faf7f1; border-color: #1a1a1a; }
+.prev-btn { left: 2.2rem; background: transparent; color: #1a1a1a; border-color: #1a1a1a; }
+.prev-btn:hover { background: #1a1a1a; color: #faf7f1; }
