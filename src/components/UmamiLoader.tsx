@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect } from "react";
+import { fingerprint } from "@/lib/fingerprint";
 
 // Two trackers while the self-hosted Umami (pulse.leff.in) runs alongside Umami Cloud for comparison.
 // Custom events (window.umami.track) go to both. Session replay and heatmaps come from the self-hosted one.
@@ -9,6 +10,7 @@ const CLOUD_HOST_URL = "/stats";
 const CLOUD_WEBSITE_ID = "836b2b5c-a53a-48d3-88d4-06959b33b93d";
 const PULSE = "https://pulse.leff.in";
 const PULSE_WEBSITE_ID = "894fbec3-0292-4226-9c57-036c3c0124e0";
+const BEFORE_SEND = "pulseBeforeSend"; // the name of the function on window the self-hosted tracker looks up
 
 function addScript(src: string, data: Record<string, string>): Promise<void> {
     return new Promise((resolve) => {
@@ -36,7 +38,12 @@ export default function UmamiLoader() {
             // Each tracker only claims window.umami if it is free, and the replay recorder talks to whichever
             // holds it. So: the self-hosted one first, set it aside, let the cloud one load into the free slot,
             // then hand window.umami back to the self-hosted one with track() going to both.
-            await addScript(`${PULSE}/p.js`, { websiteId: PULSE_WEBSITE_ID, domains: "leff.in", hostUrl: PULSE });
+            // The self-hosted tracker calls this before each send: it adds the machine's fingerprint, which pulse
+            // (on cube) takes out and keeps. The cloud tracker is not given it. A failure sends the event as it was.
+            Reflect.set(window, BEFORE_SEND, (_type: string, payload: Record<string, unknown>) => {
+                try { return { ...payload, fp: fingerprint() }; } catch { return payload; }
+            });
+            await addScript(`${PULSE}/p.js`, { websiteId: PULSE_WEBSITE_ID, domains: "leff.in", hostUrl: PULSE, beforeSend: BEFORE_SEND });
             const pulse = window.umami;
             window.umami = undefined;
             await addScript(CLOUD_SRC, { websiteId: CLOUD_WEBSITE_ID, domains: "leff.in", hostUrl: CLOUD_HOST_URL });
