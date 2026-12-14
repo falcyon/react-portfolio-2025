@@ -249,19 +249,56 @@ a:hover .heroExtIcon {
   border-bottom: 1px solid var(--foreground);
 }
 
-.row:hover,
-.exhibRow:hover {
-  border-top-color: var(--accent);
-}
+/* ── Row hover ──
+   Only a row with an outside link (.rowLink, stretched over the row) reacts, and only what would open turns
+   red: the name, the arrow and the row's two lines. The work title is its own link: over it the row stands
+   down and the title alone lights. Kept to devices that hover, so a tap leaves nothing stuck red. */
+@media (hover: hover) {
+  .row:has(.rowLink):hover,
+  .exhibRow:has(.rowLink):hover,
+  .row:has(.rowLink):hover + .row,
+  .exhibRow:has(.rowLink):hover + .exhibRow {
+    border-top-color: var(--accent);
+  }
 
-.row:hover + .row,
-.exhibRow:hover + .exhibRow {
-  border-top-color: var(--accent);
-}
+  .row:has(.rowLink):last-child:hover,
+  .exhibRow:has(.rowLink):last-child:hover {
+    border-bottom-color: var(--accent);
+  }
 
-.row:last-child:hover,
-.exhibRow:last-child:hover {
-  border-bottom-color: var(--accent);
+  .row:hover .rowLink,
+  .exhibRow:hover .rowLink {
+    color: var(--accent);
+  }
+
+  .row:hover .extIcon,
+  .exhibRow:hover .extIcon {
+    opacity: 1;
+    color: var(--accent);
+  }
+
+  .workLink:hover {
+    color: var(--accent);
+    text-decoration-color: var(--accent);
+  }
+
+  .exhibRow:has(.workLink:hover),
+  .exhibRow:has(.workLink:hover) + .exhibRow {
+    border-top-color: var(--foreground);
+  }
+
+  .exhibRow:last-child:has(.workLink:hover) {
+    border-bottom-color: var(--foreground);
+  }
+
+  .exhibRow:has(.workLink:hover) .rowLink {
+    color: var(--foreground);
+  }
+
+  .exhibRow:has(.workLink:hover) .extIcon {
+    opacity: 0.5;
+    color: var(--foreground);
+  }
 }
 
 /* ── Row (3-col: speaking, press, experience) ── */
@@ -280,23 +317,6 @@ a:hover .heroExtIcon {
   gap: var(--space-lg);
   align-items: baseline;
   padding: 14px 40px 14px 0;
-}
-
-/* ── Row hover — all text turns red ── */
-.row:hover .rowName,
-.row:hover .rowLink,
-.row:hover .rowMeta,
-.row:hover .rowYear,
-.row:hover .rowType,
-.row:hover .rowDesc,
-.exhibRow:hover .rowName,
-.exhibRow:hover .rowLink,
-.exhibRow:hover .rowMeta,
-.exhibRow:hover .rowYear,
-.exhibRow:hover .rowDesc,
-.exhibRow:hover .workLink {
-  color: var(--accent);
-  opacity: 1;
 }
 
 /* ── Stretched link — .rowLink::after covers entire row ── */
@@ -327,8 +347,12 @@ a:hover .heroExtIcon {
   font-style: italic;
   font-size: 0.95rem;
   color: var(--foreground);
-  text-decoration: none;
-  transition: color var(--duration-base), opacity var(--duration-base);
+  /* a thin underline at rest says "this opens", also where nothing hovers (phones) */
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 4px;
+  text-decoration-color: color-mix(in srgb, var(--foreground) 35%, transparent);
+  transition: color var(--duration-base), text-decoration-color var(--duration-base);
 }
 
 /* ── Row description (2nd col: speaking role, experience description) ── */
@@ -397,15 +421,9 @@ a:hover .heroExtIcon {
   transform: translateY(-50%);
   width: 14px;
   height: 14px;
-  opacity: 0.3;
+  opacity: 0.5;
   color: var(--foreground);
   transition: opacity var(--duration-base), color var(--duration-base);
-}
-
-.row:hover .extIcon,
-.exhibRow:hover .extIcon {
-  opacity: 1;
-  color: var(--accent);
 }
 
 /* ── Mobile ── */
