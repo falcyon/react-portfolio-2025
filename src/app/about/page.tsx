@@ -27,7 +27,7 @@ export default function AboutPage() {
             <div className={styles.credential}>
               <span className={styles.credLabel}>Education</span>
               {aboutData.credentials.education.map((ed) => (
-                <span key={ed.text}>{ed.text} — <em>{ed.note}</em></span>
+                <span key={ed.text}>{ed.text} with <em>{ed.note}</em></span>
               ))}
             </div>
             <div className={styles.credential}>
