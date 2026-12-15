@@ -7,7 +7,7 @@
     "AI/ML",
     "Web"
   ],
-  "description": "A workspace where a person and their AI agents share one screen and one memory. I designed it, built it and use it every day.",
+  "description": "A workspace where a person and their AI agents share one screen and one memory. Designed and built solo, in daily use since October 2026.",
   "thumbnail": "/media/placeholder/blank_16x9.png",
   "thumbnailWidth": 1600,
   "thumbnailHeight": 900,
@@ -20,8 +20,8 @@
           "type": "text",
           "size": "h",
           "text": [
-            "What would a workspace look like if it were built for a person and their AI agents together? Most tools put the agent in a side panel, where it sees nothing of what I am doing and hands back text that I then have to carry somewhere else. jour is my answer. It is one screen that both of us work on.",
-            "I designed and built it myself. It holds my notes, my projects, my job search and the machines in my home, along with the agents that help me run them."
+            "jour is a workspace for a person and their AI agents. Both work on the same screen and draw on the same memory, so the agent always knows what is in front of the person, and its work lands where the person can use it.",
+            "I designed and built all of it, from the interface to the server it runs on. It has been in daily use since October 2026 by its first user, me."
           ]
         },
         {
@@ -37,7 +37,7 @@
           "type": "heading",
           "size": "f",
           "text": [
-            "One Screen"
+            "The Problem"
           ]
         }
       ]
@@ -48,14 +48,75 @@
           "type": "text",
           "size": "t",
           "text": [
-            "The agent knows what I am looking at and what I just did. When I ask a question it already has the page in front of me, the text I selected and my last few actions. I never have to describe my own screen to it."
+            "Most AI tools put the agent in a side panel. It sees nothing of what the person is doing, so every request starts with describing the screen."
           ]
         },
         {
           "type": "text",
           "size": "t",
           "text": [
-            "Its work comes back the same way. It does not answer with a wall of text. It puts a widget on the page, a list I can sort, a form I can correct, a picture I can open."
+            "Its answer comes back as text, which the person then carries somewhere else. And what was decided in one conversation is gone in the next."
+          ]
+        },
+        {
+          "type": "text",
+          "size": "t",
+          "text": [
+            "jour starts from the other end. What would a workspace be if it were designed for both of them at once?"
+          ]
+        }
+      ]
+    },
+    {
+      "sections": [
+        {
+          "type": "heading",
+          "size": "f",
+          "text": [
+            "Decisions"
+          ]
+        }
+      ]
+    },
+    {
+      "sections": [
+        {
+          "type": "text",
+          "size": "t2",
+          "text": [
+            "The screen is shared. With every message, the page sends the agent a description of what is open, where each thing sits, the text that is visible and whatever is selected, along with the last things the person clicked. I chose words over screenshots because they are cheap for a model to read and exact about what is there. Password fields are never read."
+          ]
+        },
+        {
+          "type": "placeholder",
+          "size": "t",
+          "alt": "An agent answering a question about the open page"
+        }
+      ]
+    },
+    {
+      "sections": [
+        {
+          "type": "placeholder",
+          "size": "t",
+          "alt": "Three widgets side by side on the grid"
+        },
+        {
+          "type": "text",
+          "size": "t2",
+          "text": [
+            "Everything is a widget. A widget is a rectangle on a fixed grid that says in one plain line where it is and what it shows. That line is the whole contract between the page and the agent, so a new tool is a new folder and nothing else changes. A job search board, a visitor log for this website and a workout tracker were all added this way."
+          ]
+        }
+      ]
+    },
+    {
+      "sections": [
+        {
+          "type": "text",
+          "size": "t2",
+          "text": [
+            "The agent's work arrives as widgets. A list comes back as a list that can be sorted, a form as a form that can be corrected, a picture as a picture that can be opened. I kept conversation in the chat and moved everything a person acts on to the page."
           ]
         },
         {
@@ -68,49 +129,11 @@
     {
       "sections": [
         {
-          "type": "heading",
-          "size": "f",
-          "text": [
-            "The Widget"
-          ]
-        }
-      ]
-    },
-    {
-      "sections": [
-        {
-          "type": "text",
-          "size": "t2",
-          "text": [
-            "Everything on the page is a widget, and the widget is the one idea both sides share. Each one tells the agent where it sits and what it shows, in plain words. So a new tool plugs in without changing how the agent works or how I work. A jobs board, a visitor log for this website and a remote for my projector were all added this way."
-          ]
-        },
-        {
-          "type": "placeholder",
-          "size": "t",
-          "alt": "Three widgets side by side"
-        }
-      ]
-    },
-    {
-      "sections": [
-        {
-          "type": "heading",
-          "size": "f",
-          "text": [
-            "Memory"
-          ]
-        }
-      ]
-    },
-    {
-      "sections": [
-        {
           "type": "text",
           "size": "h",
           "text": [
-            "Behind the screen is one memory, a folder of plain text files that I can read and edit myself. Every fact is one line, linked to the people, projects and places it is about. The agents read from it before they act and write to it as things happen, so a conversation today knows what was decided last month.",
-            "Because it is plain text, nothing is locked inside a model or a database. I can open any page and correct it, and the correction holds."
+            "Memory is plain text. Every fact is one line, linked to the people, projects and places it is about, in a folder the person can open and edit. Agents read it before they act and write to it as things happen, so a conversation today knows what was decided last month.",
+            "I chose files over a database because a memory the person cannot read is a memory they cannot correct. Here a correction is an edit to a line, and it holds."
           ]
         },
         {
@@ -123,10 +146,33 @@
     {
       "sections": [
         {
+          "type": "text",
+          "size": "t",
+          "text": [
+            "The person approves anything that leaves. Agents can search, draft and build on their own for hours. What they produce arrives as cards to review and edit, and an application, a message or a payment waits for a yes. Sending takes the Enter key twice, on purpose."
+          ]
+        },
+        {
+          "type": "text",
+          "size": "t",
+          "text": [
+            "Every change is signed. Each edit to the memory records who made it, a person or an agent, and where it came from. When something looks wrong, its source is one step away."
+          ]
+        },
+        {
+          "type": "placeholder",
+          "size": "t",
+          "alt": "A card waiting for approval"
+        }
+      ]
+    },
+    {
+      "sections": [
+        {
           "type": "heading",
           "size": "f",
           "text": [
-            "Staying in Control"
+            "In Use"
           ]
         }
       ]
@@ -135,22 +181,16 @@
       "sections": [
         {
           "type": "text",
-          "size": "t",
+          "size": "h",
           "text": [
-            "Agents can run on their own for hours, searching, drafting and building. What they produce arrives as cards that I review, edit and approve. Anything that leaves my machines, an application, a message or a payment, waits for my yes."
-          ]
-        },
-        {
-          "type": "text",
-          "size": "t",
-          "text": [
-            "Every change is logged with who made it and why, whether a person or an agent. When something looks wrong I can see where it came from."
+            "jour runs on a small computer at home and is reached from a laptop and a phone. Today it holds notes, projects, a job search and the machines in the house, across thirteen kinds of widget.",
+            "Living with it changed it. The first version was a notes app with small tools added on. Three weeks in, I rebuilt it as a page of widgets with the chat reduced to a single cell, because the agent's most useful work was never a reply."
           ]
         },
         {
           "type": "placeholder",
-          "size": "t",
-          "alt": "A card waiting for approval"
+          "size": "h",
+          "alt": "jour on a phone"
         }
       ]
     }
