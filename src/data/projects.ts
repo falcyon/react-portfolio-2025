@@ -50,7 +50,7 @@ export const projectsArray: Project[] = [
       "AI/ML",
       "Web",
       "Art",
-      "Industry"
+      "Design"
     ],
     "size": "1x1",
     "description": "A 2d physics interactive experience where Google's Gemini 3 Pro generates playable objects from natural language in real time.",
@@ -108,8 +108,7 @@ export const projectsArray: Project[] = [
     "tags": [
       "Design",
       "AI/ML",
-      "Web",
-      "Industry"
+      "Web"
     ],
     "size": "1x1",
     "description": "An AI platform for Citi's senior executives that surfaces actionable insights as cards, with conversational AI embedded in every interaction.",
@@ -148,8 +147,7 @@ export const projectsArray: Project[] = [
     "tags": [
       "Design",
       "AI/ML",
-      "Web",
-      "Industry"
+      "Web"
     ],
     "size": "1x1",
     "description": "An enterprise AI dashboard for Citi's wealth advisors, built on a dual-layer conversational AI framework where the AI observes, prepares, and recommends without interrupting.",
@@ -170,7 +168,7 @@ export const projectsArray: Project[] = [
       "Python",
       "Computer Vision",
       "Conceptual",
-      "Art"
+      "Experiments"
     ],
     "size": "1x2",
     "position": 3,
@@ -208,8 +206,7 @@ export const projectsArray: Project[] = [
     "year": 2022,
     "tags": [
       "Design",
-      "Web",
-      "Industry"
+      "Web"
     ],
     "size": "1x1",
     "description": "A marketing website for a sustainability company where leaves fall as you scroll and everything breathes with the viewport.",
@@ -223,8 +220,7 @@ export const projectsArray: Project[] = [
     "width": 1080,
     "year": 2023,
     "tags": [
-      "Design",
-      "Industry"
+      "Design"
     ],
     "size": "1x1",
     "position": 3,
@@ -261,7 +257,7 @@ export const projectsArray: Project[] = [
       "p5.js",
       "Web",
       "Narrative",
-      "Art"
+      "Experiments"
     ],
     "size": "2x1",
     "description": "An interactive installation where players read through a monologue as they play.",
@@ -296,7 +292,7 @@ export const projectsArray: Project[] = [
     "tags": [
       "Interactive",
       "Art",
-      "Industry"
+      "Design"
     ],
     "size": "2x1",
     "position": 1,
@@ -317,7 +313,7 @@ export const projectsArray: Project[] = [
       "Web",
       "Computer Vision",
       "Conceptual",
-      "Art"
+      "Experiments"
     ],
     "size": "1x1",
     "position": 1,
@@ -339,7 +335,7 @@ export const projectsArray: Project[] = [
       "Web",
       "Computer Vision",
       "Conceptual",
-      "Art"
+      "Experiments"
     ],
     "size": "1x2",
     "position": 2,
@@ -356,7 +352,7 @@ export const projectsArray: Project[] = [
     "tags": [
       "Physical",
       "Arduino",
-      "Art"
+      "Experiments"
     ],
     "size": "1x1",
     "position": 4,
@@ -409,7 +405,7 @@ export const projectsArray: Project[] = [
       "p5.js",
       "Web",
       "Conceptual",
-      "Art"
+      "Experiments"
     ],
     "size": "1x1",
     "position": 1,
@@ -426,7 +422,7 @@ export const projectsArray: Project[] = [
     "tags": [
       "p5.js",
       "Web",
-      "Art"
+      "Experiments"
     ],
     "size": "1x1",
     "position": 2,
@@ -443,7 +439,7 @@ export const projectsArray: Project[] = [
     "tags": [
       "p5.js",
       "Web",
-      "Art"
+      "Experiments"
     ],
     "size": "1x1",
     "position": 3,
@@ -459,7 +455,7 @@ export const projectsArray: Project[] = [
     "year": 2022,
     "tags": [
       "Physical",
-      "Art"
+      "Experiments"
     ],
     "size": "1x1",
     "position": 2,

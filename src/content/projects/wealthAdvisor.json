@@ -5,8 +5,7 @@
   "tags": [
     "Design",
     "AI/ML",
-    "Web",
-    "Industry"
+    "Web"
   ],
   "description": "An enterprise AI dashboard for Citi's wealth advisors, built on a dual-layer conversational AI framework where the AI observes, prepares, and recommends without interrupting.",
   "thumbnail": "/media/wealthAdvisor/dualInterface.png",

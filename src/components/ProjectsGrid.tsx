@@ -62,13 +62,17 @@ function revealTotalMs(count: number, duration: number, maxStepMs = 20): number 
 }
 
 
-// Preset filters that map to multiple tags
-const HIDDEN_TAGS = new Set(["Art", "Industry"]);
+// Preset filters that map to multiple tags. A preset is also an address to send people to:
+// /projects?tags=Design for a design reader, /projects?tags=Art for a juror.
+const HIDDEN_TAGS = new Set(["Art", "Design", "Experiments"]);
+// Sketches and studies: shown under their own preset (or by a tag they carry), kept out of the default view
+const EXPERIMENTS = "Experiments";
 
 const PRESETS: { label: string; tags: string[] }[] = [
-  { label: "All", tags: [] },
+  { label: "Selected", tags: [] },
+  { label: "Design", tags: ["Design"] },
   { label: "Art", tags: ["Art"] },
-  { label: "Industry", tags: ["Industry"] },
+  { label: "Experiments", tags: [EXPERIMENTS] },
 ];
 
 function GridCard({
@@ -267,7 +271,7 @@ export default function ProjectsGrid({
 
   // Active preset detection
   const activePreset = useMemo(() => {
-    if (activeTags.size === 0) return "All";
+    if (activeTags.size === 0) return "Selected";
     for (const preset of PRESETS) {
       if (preset.tags.length === 0) continue;
       const presetSet = new Set(preset.tags);
@@ -350,7 +354,7 @@ export default function ProjectsGrid({
 
   // Filter projects: OR logic — project must have at least one of the active tags
   const filtered = useMemo(() => {
-    if (activeTags.size === 0) return projects;
+    if (activeTags.size === 0) return projects.filter((p) => !p.tags.includes(EXPERIMENTS));
     return projects.filter((p) => p.tags.some((t) => activeTags.has(t)));
   }, [projects, activeTags]);
 

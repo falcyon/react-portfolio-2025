@@ -26,7 +26,6 @@ All editable content lives in `src/content/`:
 - **Projects**: `src/content/projects/[slug].json` — unified metadata + content per project
 - **About**: `src/content/about.json` — bio, credentials, exhibitions, speaking, press
 - **News**: `src/content/news.json` — news ticker items (with explicit `expires` date)
-- **Lab**: `src/content/lab.json` — lab experiments list
 - **`src/data/projects.ts`**: AUTO-GENERATED from project JSONs. **Never edit manually.**
 - **Build script**: `"build": "node scripts/generate-projects-array.mjs && next build"` — auto-regenerates before every build
 - Client components import `projectsArray` from `data/projects.ts` (static, bundleable)
@@ -63,11 +62,10 @@ The hero section uses shuffleable visual identity cards called **Playground** it
 ## Site Structure
 
 - `/` — Landing page (PlaygroundHost → NewsSection → FeaturedProjects)
-- `/projects` — Projects grid
+- `/projects` — Projects grid. Presets: Selected (everything but Experiments), Design, Art, Experiments. A preset is a tag, so `/projects?tags=Design` and `/projects?tags=Art` are the addresses to send a design reader or a juror
 - `/projects/[slug]` — Individual project pages (SSG from JSON, shows thumbnail in header)
 - `/about` — Bio, exhibitions, speaking, press (from `content/about.json`)
-- `/lab` — p5.js sketches and interactive experiments (from `content/lab.json`)
-- `/lab/dinoRevenge` — Proxied via Vercel rewrite
+- `/interactives/dinoRevenge`, `/interactives/emergence`, `/interactives/whoAreYouWearing` — the live pieces (proxied or served from `public/`). There is no Interactives page: a project page links to its live version (`interactiveUrl`), and `/interactives` redirects to the Experiments preset
 - `not-found.tsx` — Custom 404 page with falling dot animation (CSS keyframes, no JS)
 
 ## Commands

@@ -1,6 +1,11 @@
 {
   "redirects": [
     {
+      "source": "/interactives",
+      "destination": "/projects?tags=Experiments",
+      "permanent": false
+    },
+    {
       "source": "/dinoRevenge/:path*",
       "destination": "/interactives/dinoRevenge/:path*"
     },
