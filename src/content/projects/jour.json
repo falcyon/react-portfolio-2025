@@ -8,7 +8,7 @@
     "Web"
   ],
   "description": "A workspace where people and AI agents share one screen and one memory.",
-  "thumbnail": "/media/placeholder/blank_16x9.png",
+  "thumbnail": "/media/jour/thumbnail.webp",
   "thumbnailWidth": 1600,
   "thumbnailHeight": 900,
   "size": "1x1",
@@ -17,17 +17,29 @@
     {
       "sections": [
         {
+          "type": "image",
+          "size": "f",
+          "src": "/media/jour/screen_work.webp",
+          "alt": "The jour workspace. To-dos on the left, a status page the agent made in the middle, its drawing and its chart on the right"
+        }
+      ]
+    },
+    {
+      "sections": [
+        {
           "type": "text",
-          "size": "h",
+          "size": "t2",
           "text": [
-            "jour is a workspace for a person and their AI agents. Both work on the same screen and draw on the same memory, so the agent always knows what is in front of the person, and its work lands where the person can use it.",
-            "I designed and built all of it, from the interface to the server it runs on. It has been in daily use since October 2026 by its first user, me."
+            "jour is a workspace for a person and their AI agents. Both work on the same screen and draw on the same memory, so the agent always knows what is in front of the person, and its work lands where the person can use it."
           ]
         },
         {
-          "type": "placeholder",
-          "size": "h",
-          "alt": "The jour workspace with several widgets open"
+          "type": "text",
+          "size": "t",
+          "text": [
+            "Role: Concept, product, interface and code. I designed and built all of it.",
+            "Built with: TypeScript, plain text files and a design system of my own."
+          ]
         }
       ]
     },
@@ -39,6 +51,16 @@
           "text": [
             "The Problem"
           ]
+        }
+      ]
+    },
+    {
+      "sections": [
+        {
+          "type": "image",
+          "size": "f",
+          "src": "/media/jour/concept_gap.webp",
+          "alt": "Two arrangements side by side. On the left an assistant in a side panel. On the right one screen and one memory shared by a person and an agent"
         }
       ]
     },
@@ -62,7 +84,7 @@
           "type": "text",
           "size": "t",
           "text": [
-            "jour starts from the other end. What would a workspace be if it were designed for both of them at once?"
+            "jour starts from the other end. If the agent could see the screen and remember the work, how much of the prompting would simply go away?"
           ]
         }
       ]
@@ -81,48 +103,10 @@
     {
       "sections": [
         {
-          "type": "text",
-          "size": "t2",
-          "text": [
-            "The screen is shared. With every message, the page sends the agent a description of what is open, where each thing sits, the text that is visible and whatever is selected, along with the last things the person clicked. I chose words over screenshots because they are cheap for a model to read and exact about what is there. Password fields are never read."
-          ]
-        },
-        {
-          "type": "placeholder",
-          "size": "t",
-          "alt": "An agent answering a question about the open page"
-        }
-      ]
-    },
-    {
-      "sections": [
-        {
-          "type": "placeholder",
-          "size": "t",
-          "alt": "Three widgets side by side on the grid"
-        },
-        {
-          "type": "text",
-          "size": "t2",
-          "text": [
-            "Everything is a widget. A widget is a rectangle on a fixed grid that says in one plain line where it is and what it shows. That line is the whole contract between the page and the agent, so a new tool is a new folder and nothing else changes. A job search board, a visitor log for this website and a workout tracker were all added this way."
-          ]
-        }
-      ]
-    },
-    {
-      "sections": [
-        {
-          "type": "text",
-          "size": "t2",
-          "text": [
-            "The agent's work arrives as widgets. A list comes back as a list that can be sorted, a form as a form that can be corrected, a picture as a picture that can be opened. I kept conversation in the chat and moved everything a person acts on to the page."
-          ]
-        },
-        {
-          "type": "placeholder",
-          "size": "t",
-          "alt": "An agent placing a widget on the page"
+          "type": "image",
+          "size": "f",
+          "src": "/media/jour/concept_seen.webp",
+          "alt": "A wireframe of the page beside the text the agent receives about it, with the selection, the widgets and the last actions marked"
         }
       ]
     },
@@ -132,14 +116,176 @@
           "type": "text",
           "size": "h",
           "text": [
-            "Memory is plain text. Every fact is one line, linked to the people, projects and places it is about, in a folder the person can open and edit. Agents read it before they act and write to it as things happen, so a conversation today knows what was decided last month.",
+            "The screen is shared. With every message, the page sends the agent a description of what is open, where each thing sits, the text that is visible and whatever is selected, along with the last things the person did."
+          ]
+        },
+        {
+          "type": "text",
+          "size": "h",
+          "text": [
+            "I chose words over screenshots because they are cheap for a model to read and exact about what is there. Password fields are never read."
+          ]
+        }
+      ]
+    },
+    {
+      "sections": [
+        {
+          "type": "text",
+          "size": "t",
+          "text": [
+            "So the person can point. Select a line, ask what this one is about, and the agent answers about that line. Nobody has to describe their own screen."
+          ]
+        },
+        {
+          "type": "image",
+          "size": "t2",
+          "src": "/media/jour/screen_chat.webp",
+          "alt": "The conversation screen. The person asks what this one is about and the agent answers about the line they selected"
+        }
+      ]
+    },
+    {
+      "sections": [
+        {
+          "type": "image",
+          "size": "f",
+          "src": "/media/jour/concept_widget.webp",
+          "alt": "A widget drawn on a grid of cells, with its size and anchor, beside the two lines that describe it to the agent"
+        }
+      ]
+    },
+    {
+      "sections": [
+        {
+          "type": "text",
+          "size": "h",
+          "text": [
+            "Everything is a widget. A widget is a rectangle of whole cells that says in one plain line where it is and what it shows."
+          ]
+        },
+        {
+          "type": "text",
+          "size": "h",
+          "text": [
+            "That line is the whole contract between the page and the agent, so a new tool is a new folder and nothing else changes. A visitor log for this website, a workout tracker and a drawing canvas were all added this way."
+          ]
+        }
+      ]
+    },
+    {
+      "sections": [
+        {
+          "type": "image",
+          "size": "f",
+          "src": "/media/jour/concept_answers.webp",
+          "alt": "Six kinds of request and where each answer lands. The conversation, a page, a drawing, a chart, a draft, a line in the memory"
+        }
+      ]
+    },
+    {
+      "sections": [
+        {
+          "type": "text",
+          "size": "h",
+          "text": [
+            "The agent's work arrives as widgets. A status comes back as a page, a process as a drawing the person can move, numbers as a chart, and something to send as a draft that waits."
+          ]
+        },
+        {
+          "type": "text",
+          "size": "h",
+          "text": [
+            "I kept conversation in the chat and moved everything a person acts on to the page."
+          ]
+        }
+      ]
+    },
+    {
+      "sections": [
+        {
+          "type": "heading",
+          "size": "f",
+          "text": [
+            "Memory"
+          ]
+        }
+      ]
+    },
+    {
+      "sections": [
+        {
+          "type": "image",
+          "size": "f",
+          "src": "/media/jour/concept_fact.webp",
+          "alt": "One fact written as one line of text, with its links, theme and source marked, above a tree of things the fact links across"
+        }
+      ]
+    },
+    {
+      "sections": [
+        {
+          "type": "text",
+          "size": "h",
+          "text": [
+            "Memory is plain text. Every fact is one line, linked to the people, projects and places it is about, in a folder the person can open and edit."
+          ]
+        },
+        {
+          "type": "text",
+          "size": "h",
+          "text": [
+            "Agents read it before they act and write to it as things happen, so a conversation today knows what was decided last month."
+          ]
+        }
+      ]
+    },
+    {
+      "sections": [
+        {
+          "type": "image",
+          "size": "f",
+          "src": "/media/jour/screen_memory.webp",
+          "alt": "A project page drawn from the memory. Its summary, the facts that link to it with who wrote each, drafts waiting for a yes and the log of changes"
+        }
+      ]
+    },
+    {
+      "sections": [
+        {
+          "type": "text",
+          "size": "h",
+          "text": [
             "I chose files over a database because a memory the person cannot read is a memory they cannot correct. Here a correction is an edit to a line, and it holds."
           ]
         },
         {
-          "type": "placeholder",
+          "type": "text",
           "size": "h",
-          "alt": "A page of the memory with its linked facts"
+          "text": [
+            "Each fact shows who wrote it, the person or an agent, and where it came from."
+          ]
+        }
+      ]
+    },
+    {
+      "sections": [
+        {
+          "type": "heading",
+          "size": "f",
+          "text": [
+            "Control"
+          ]
+        }
+      ]
+    },
+    {
+      "sections": [
+        {
+          "type": "image",
+          "size": "f",
+          "src": "/media/jour/concept_edge.webp",
+          "alt": "Inside the person's machines the agent acts freely. Drafts stop at a red edge and cross only when the person presses Enter twice"
         }
       ]
     },
@@ -147,22 +293,79 @@
       "sections": [
         {
           "type": "text",
-          "size": "t",
+          "size": "h",
           "text": [
-            "The person approves anything that leaves. Agents can search, draft and build on their own for hours. What they produce arrives as cards to review and edit, and an application, a message or a payment waits for a yes. Sending takes the Enter key twice, on purpose."
+            "The person approves anything that leaves. Agents can search, draft and build on their own for hours. What would leave the machine is written as a draft, and an email, a message or a payment waits for a yes."
           ]
+        },
+        {
+          "type": "text",
+          "size": "h",
+          "text": [
+            "Sending takes the Enter key twice, on purpose. The agent is also kept out of some places by design. It never sends, and it never reads a password field."
+          ]
+        }
+      ]
+    },
+    {
+      "sections": [
+        {
+          "type": "image",
+          "size": "t",
+          "src": "/media/jour/panel_review.webp",
+          "alt": "Two drafts waiting for the person. The first has been armed and reads Enter again to send"
         },
         {
           "type": "text",
           "size": "t",
           "text": [
-            "Every change is signed. Each edit to the memory records who made it, a person or an agent, and where it came from. When something looks wrong, its source is one step away."
+            "Every change is signed. Each edit to the memory records who made it and where it came from. When something looks wrong, its source is one step away."
           ]
         },
         {
-          "type": "placeholder",
+          "type": "image",
           "size": "t",
-          "alt": "A card waiting for approval"
+          "src": "/media/jour/panel_log.webp",
+          "alt": "The log of today's changes, each marked with the person or the agent and its source"
+        }
+      ]
+    },
+    {
+      "sections": [
+        {
+          "type": "heading",
+          "size": "f",
+          "text": [
+            "What Changed"
+          ]
+        }
+      ]
+    },
+    {
+      "sections": [
+        {
+          "type": "image",
+          "size": "f",
+          "src": "/media/jour/concept_chat.webp",
+          "alt": "Four versions of the conversation between 21 October and 17 November, and the things removed along the way"
+        }
+      ]
+    },
+    {
+      "sections": [
+        {
+          "type": "text",
+          "size": "h",
+          "text": [
+            "The first version was a notes app with small tools added on. Three weeks in, I rebuilt it as a page of widgets. The conversation alone then took four tries in four weeks."
+          ]
+        },
+        {
+          "type": "text",
+          "size": "h",
+          "text": [
+            "Each try made the chat smaller. The more of the agent's work moved onto the page, the less room the conversation needed, until it became a single cell. Grid lines, an edit mode and a second copy of the conversation went the same way."
+          ]
         }
       ]
     },
@@ -180,17 +383,35 @@
     {
       "sections": [
         {
+          "type": "image",
+          "size": "t2",
+          "src": "/media/jour/concept_runs.webp",
+          "alt": "A laptop and a phone reach a small computer at home, which holds jour, the agent's session and the memory. The model sits outside"
+        },
+        {
           "type": "text",
-          "size": "h",
+          "size": "t",
           "text": [
-            "jour runs on a small computer at home and is reached from a laptop and a phone. Today it holds notes, projects, a job search and the machines in the house, across thirteen kinds of widget.",
-            "Living with it changed it. The first version was a notes app with small tools added on. Three weeks in, I rebuilt it as a page of widgets with the chat reduced to a single cell, because the agent's most useful work was never a reply."
+            "jour runs on a small computer at home and is reached from a laptop and a phone. It holds notes, projects and the machines in the house, across more than a dozen kinds of widget."
+          ]
+        }
+      ]
+    },
+    {
+      "sections": [
+        {
+          "type": "text",
+          "size": "t",
+          "text": [
+            "The interface is drawn from one set of tokens on a 48 pixel cell. Light and dark, laptop and phone are the same page.",
+            "The screens here show invented data, and three of the panels are designs in progress."
           ]
         },
         {
-          "type": "placeholder",
-          "size": "h",
-          "alt": "jour on a phone"
+          "type": "image",
+          "size": "t2",
+          "src": "/media/jour/screen_memory-dark.webp",
+          "alt": "The same page in the dark theme"
         }
       ]
     }

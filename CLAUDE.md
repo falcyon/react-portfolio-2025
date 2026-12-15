@@ -4,6 +4,8 @@
 
 Personal portfolio for Leffin, a multidisciplinary New Media Artist. Deployed at **leff.in** on Vercel.
 
+**Previews run on cube, not Vercel.** `vercel.json` turns Vercel builds off for `preview/*` branches. The working copy on cube (`/mnt/WD1/projects/react-portfolio-2025`) is served at `http://cube:3020` on Tailscale by the user service `portfolio-preview` (nixos-config). After a change there, `npm run build`, then `systemctl --user restart portfolio-preview`. `vercel.json` does not apply on cube, so its redirects and the `/stats` tracker path are missing there. The jour case study's diagrams and screens are made in `/mnt/WD1/projects/jour-demo` (a copy of jour with invented data, see its README).
+
 ## Tech Stack
 
 - **Framework**: Next.js 16 (App Router), React 19

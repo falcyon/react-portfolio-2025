@@ -41,7 +41,7 @@ export const projectsArray: Project[] = [
   {
     "name": "jour",
     "slug": "jour",
-    "thumbnail": "/media/placeholder/blank_16x9.png",
+    "thumbnail": "/media/jour/thumbnail.webp",
     "height": 900,
     "width": 1600,
     "year": 2026,
