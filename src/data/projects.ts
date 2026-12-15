@@ -168,7 +168,7 @@ export const projectsArray: Project[] = [
       "Python",
       "Computer Vision",
       "Conceptual",
-      "Experiments"
+      "Art"
     ],
     "size": "1x2",
     "position": 3,
@@ -257,7 +257,7 @@ export const projectsArray: Project[] = [
       "p5.js",
       "Web",
       "Narrative",
-      "Experiments"
+      "Art"
     ],
     "size": "2x1",
     "description": "An interactive installation where players read through a monologue as they play.",
@@ -291,8 +291,7 @@ export const projectsArray: Project[] = [
     "year": 2022,
     "tags": [
       "Interactive",
-      "Art",
-      "Design"
+      "Art"
     ],
     "size": "2x1",
     "position": 1,
@@ -313,7 +312,7 @@ export const projectsArray: Project[] = [
       "Web",
       "Computer Vision",
       "Conceptual",
-      "Experiments"
+      "Art"
     ],
     "size": "1x1",
     "position": 1,
@@ -335,7 +334,7 @@ export const projectsArray: Project[] = [
       "Web",
       "Computer Vision",
       "Conceptual",
-      "Experiments"
+      "Art"
     ],
     "size": "1x2",
     "position": 2,
@@ -352,7 +351,7 @@ export const projectsArray: Project[] = [
     "tags": [
       "Physical",
       "Arduino",
-      "Experiments"
+      "Design"
     ],
     "size": "1x1",
     "position": 4,
@@ -405,7 +404,7 @@ export const projectsArray: Project[] = [
       "p5.js",
       "Web",
       "Conceptual",
-      "Experiments"
+      "Art"
     ],
     "size": "1x1",
     "position": 1,
@@ -422,7 +421,7 @@ export const projectsArray: Project[] = [
     "tags": [
       "p5.js",
       "Web",
-      "Experiments"
+      "Art"
     ],
     "size": "1x1",
     "position": 2,
@@ -439,7 +438,7 @@ export const projectsArray: Project[] = [
     "tags": [
       "p5.js",
       "Web",
-      "Experiments"
+      "Art"
     ],
     "size": "1x1",
     "position": 3,
@@ -455,7 +454,7 @@ export const projectsArray: Project[] = [
     "year": 2022,
     "tags": [
       "Physical",
-      "Experiments"
+      "Art"
     ],
     "size": "1x1",
     "position": 2,

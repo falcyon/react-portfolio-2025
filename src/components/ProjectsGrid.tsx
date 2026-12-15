@@ -62,17 +62,14 @@ function revealTotalMs(count: number, duration: number, maxStepMs = 20): number 
 }
 
 
-// Preset filters that map to multiple tags. A preset is also an address to send people to:
-// /projects?tags=Design for a design reader, /projects?tags=Art for a juror.
-const HIDDEN_TAGS = new Set(["Art", "Design", "Experiments"]);
-// Sketches and studies: shown under their own preset (or by a tag they carry), kept out of the default view
-const EXPERIMENTS = "Experiments";
+// Art and Design are the site's two sections (/art and /design, each this grid with its own projects), so
+// they are not offered as tags. On /projects, which holds everything, they are the presets.
+const HIDDEN_TAGS = new Set(["Art", "Design"]);
 
 const PRESETS: { label: string; tags: string[] }[] = [
-  { label: "Selected", tags: [] },
+  { label: "All", tags: [] },
   { label: "Design", tags: ["Design"] },
   { label: "Art", tags: ["Art"] },
-  { label: "Experiments", tags: [EXPERIMENTS] },
 ];
 
 function GridCard({
@@ -220,8 +217,14 @@ function GridCard({
 
 export default function ProjectsGrid({
   projects,
+  basePath = "/projects",
+  presets = true,
 }: {
   projects: Project[];
+  /** the page this grid is on: a tag filter is written into its address */
+  basePath?: string;
+  /** the All, Design, Art row. Off on a section's own page */
+  presets?: boolean;
 }) {
   const searchParams = useSearchParams();
   const router = useRouter();
@@ -271,7 +274,7 @@ export default function ProjectsGrid({
 
   // Active preset detection
   const activePreset = useMemo(() => {
-    if (activeTags.size === 0) return "Selected";
+    if (activeTags.size === 0) return "All";
     for (const preset of PRESETS) {
       if (preset.tags.length === 0) continue;
       const presetSet = new Set(preset.tags);
@@ -321,9 +324,9 @@ export default function ProjectsGrid({
         params.set("tags", [...newTags].join(","));
       }
       const qs = params.toString();
-      router.replace(`/projects${qs ? `?${qs}` : ""}`, { scroll: false });
+      router.replace(`${basePath}${qs ? `?${qs}` : ""}`, { scroll: false });
     },
-    [searchParams, router]
+    [searchParams, router, basePath]
   );
 
   const toggleTag = useCallback(
@@ -354,7 +357,7 @@ export default function ProjectsGrid({
 
   // Filter projects: OR logic — project must have at least one of the active tags
   const filtered = useMemo(() => {
-    if (activeTags.size === 0) return projects.filter((p) => !p.tags.includes(EXPERIMENTS));
+    if (activeTags.size === 0) return projects;
     return projects.filter((p) => p.tags.some((t) => activeTags.has(t)));
   }, [projects, activeTags]);
 
@@ -470,19 +473,21 @@ export default function ProjectsGrid({
   return (
     <div className={styles.container}>
       <div className={styles.filterBar}>
-        <div className={styles.presetsRow}>
-          <div className={styles.presets}>
-            {PRESETS.map((preset) => (
-              <button
-                key={preset.label}
-                className={`${styles.presetBtn} ${activePreset === preset.label ? styles.presetActive : ""}`}
-                onClick={() => applyPreset(preset)}
-              >
-                {preset.label}
-              </button>
-            ))}
+        {presets && (
+          <div className={styles.presetsRow}>
+            <div className={styles.presets}>
+              {PRESETS.map((preset) => (
+                <button
+                  key={preset.label}
+                  className={`${styles.presetBtn} ${activePreset === preset.label ? styles.presetActive : ""}`}
+                  onClick={() => applyPreset(preset)}
+                >
+                  {preset.label}
+                </button>
+              ))}
+            </div>
           </div>
-        </div>
+        )}
 
         <div className={styles.tagsRow}>
           {visibleTags.map((tag) => (

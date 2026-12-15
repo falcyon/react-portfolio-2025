@@ -62,10 +62,11 @@ The hero section uses shuffleable visual identity cards called **Playground** it
 ## Site Structure
 
 - `/` — Landing page (PlaygroundHost → NewsSection → FeaturedProjects)
-- `/projects` — Projects grid. Presets: Selected (everything but Experiments), Design, Art, Experiments. A preset is a tag, so `/projects?tags=Design` and `/projects?tags=Art` are the addresses to send a design reader or a juror
+- `/design` and `/art` — the two sections, each the projects grid with the projects tagged Design or Art (a project can be in both). These are the menu items and the addresses to send a design reader or a juror
+- `/projects` — every project in one grid, with All, Design and Art presets. Not in the menu (the landing page's "view all" and a project page's close button lead here)
 - `/projects/[slug]` — Individual project pages (SSG from JSON, shows thumbnail in header)
 - `/about` — Bio, exhibitions, speaking, press (from `content/about.json`)
-- `/interactives/dinoRevenge`, `/interactives/emergence`, `/interactives/whoAreYouWearing` — the live pieces (proxied or served from `public/`). There is no Interactives page: a project page links to its live version (`interactiveUrl`), and `/interactives` redirects to the Experiments preset
+- `/interactives/dinoRevenge`, `/interactives/emergence`, `/interactives/whoAreYouWearing` — the live pieces (proxied or served from `public/`). There is no Interactives page: a project page links to its live version (`interactiveUrl`), and `/interactives` redirects to `/art`
 - `not-found.tsx` — Custom 404 page with falling dot animation (CSS keyframes, no JS)
 
 ## Commands
