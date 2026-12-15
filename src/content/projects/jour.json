@@ -57,10 +57,18 @@
     {
       "sections": [
         {
+          "type": "text",
+          "size": "t",
+          "text": [
+            "Most AI tools put the agent in a side panel. The person reaches it through a text box, and it sees nothing of what they are doing, so every request starts with describing the screen.",
+            "Its answer comes back as text, which the person then carries somewhere else. And what was decided in one conversation is gone in the next."
+          ]
+        },
+        {
           "type": "image",
-          "size": "f",
-          "src": "/media/jour/concept_gap.webp",
-          "alt": "Two arrangements side by side. On the left an assistant in a side panel. On the right one screen and one memory shared by a person and an agent"
+          "size": "t2",
+          "src": "/media/jour/concept_norm.webp",
+          "alt": "The industry norm. A document with an assistant panel beside it. The user types into the panel's text box and the agent stands outside the screen"
         }
       ]
     },
@@ -70,22 +78,15 @@
           "type": "text",
           "size": "t",
           "text": [
-            "Most AI tools put the agent in a side panel. It sees nothing of what the person is doing, so every request starts with describing the screen."
+            "jour starts from the other end. The person and the agent stand in front of the same screen, and both can read it and act on it.",
+            "If the agent could see the screen and remember the work, how much of the prompting would simply go away?"
           ]
         },
         {
-          "type": "text",
-          "size": "t",
-          "text": [
-            "Its answer comes back as text, which the person then carries somewhere else. And what was decided in one conversation is gone in the next."
-          ]
-        },
-        {
-          "type": "text",
-          "size": "t",
-          "text": [
-            "jour starts from the other end. If the agent could see the screen and remember the work, how much of the prompting would simply go away?"
-          ]
+          "type": "image",
+          "size": "t2",
+          "src": "/media/jour/concept_shared.webp",
+          "alt": "jour. One screen of widgets with the user and the agent side by side below it, both reading it and acting on it"
         }
       ]
     },
