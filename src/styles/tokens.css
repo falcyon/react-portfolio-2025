@@ -7,22 +7,22 @@
 
 :root {
   /* ── Colors ── */
-  --background: rgb(222, 235, 237);   /* the accent's complement (OKLCH hue 206.5), at the old lightness */
+  --background: rgb(235, 232, 224);
   --foreground: rgb(39, 39, 38);
   --accent: #da1f26;
-  --disabled: #90a3a6;
+  --disabled: #a39f90;
 
   /* Foreground at various opacities (for borders, muted text, hovers) */
   --border-light: rgba(39, 39, 38, 0.1);
   --border-medium: rgba(39, 39, 38, 0.2);
-  --card-border: rgba(155, 183, 187, 0.15);
-  --card-bg: rgba(155, 183, 187, 0.03);
+  --card-border: rgba(189, 175, 156, 0.15);
+  --card-bg: rgba(189, 175, 156, 0.03);
   --hover-bg: rgba(39, 39, 38, 0.03);
   --placeholder-bg: rgba(39, 39, 38, 0.04);
 
   /* Nav backdrop (background at opacity) */
-  --nav-bg: rgba(222, 235, 237, 0.85);
-  --nav-bg-mobile: rgba(222, 235, 237, 0.97);
+  --nav-bg: rgba(235, 232, 224, 0.85);
+  --nav-bg-mobile: rgba(235, 232, 224, 0.97);
 
   /* ── Spacing ── */
   --space-xs: 4px;

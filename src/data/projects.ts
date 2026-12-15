@@ -51,7 +51,7 @@ export const projectsArray: Project[] = [
       "Web"
     ],
     "size": "1x1",
-    "description": "A workspace where a person and their AI agents share one screen and one memory. Designed and built solo, in daily use since October 2026.",
+    "description": "A workspace where people and AI agents share one screen and one memory.",
     "featured": false
   },
   {
