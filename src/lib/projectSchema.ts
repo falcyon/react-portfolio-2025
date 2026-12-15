@@ -1,7 +1,8 @@
 import { z } from "zod";
 
 const sectionSchema = z.object({
-  type: z.enum(["text", "image", "video", "heading"]),
+  // placeholder: a blank rectangle holding the place of a picture still to come
+  type: z.enum(["text", "image", "video", "heading", "placeholder"]),
   size: z.enum(["h", "f", "t", "t2", "q", "s", "1"]),
   text: z.array(z.string()).optional(),
   src: z.string().optional(),

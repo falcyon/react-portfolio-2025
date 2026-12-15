@@ -1,0 +1,115 @@
+{
+  "name": "Website for Casadevall Group",
+  "slug": "casadevall",
+  "year": 2026,
+  "tags": [
+    "Design",
+    "Web"
+  ],
+  "description": "A company website designed and coded by hand, built around short pages, clear services and a call to action that stays with the visitor.",
+  "thumbnail": "/media/placeholder/blank_16x9.png",
+  "thumbnailWidth": 1600,
+  "thumbnailHeight": 900,
+  "size": "1x1",
+  "order": 65,
+  "content": [
+    {
+      "sections": [
+        {
+          "type": "text",
+          "size": "h",
+          "text": [
+            "Casadevall Group asked for a new website. They wanted pages that were short to scroll, services that were easy to understand, a real place for their sustainability work, and a way to get in touch that was never more than a glance away.",
+            "I designed the site and wrote every line of it by hand. The first phase went live in September 2026 at casadevall.group."
+          ]
+        },
+        {
+          "type": "placeholder",
+          "size": "h",
+          "alt": "The Casadevall Group home page"
+        }
+      ]
+    },
+    {
+      "sections": [
+        {
+          "type": "heading",
+          "size": "f",
+          "text": [
+            "The Brief"
+          ]
+        }
+      ]
+    },
+    {
+      "sections": [
+        {
+          "type": "text",
+          "size": "t2",
+          "text": [
+            "The work began with a discovery call, and four things came out of it. Pages should be short. Services should be clear at a glance. Sustainability should have a home of its own, with an archive of the company's reports. And the call to action should follow the visitor on every page, so that asking a question never means hunting for a contact link."
+          ]
+        },
+        {
+          "type": "placeholder",
+          "size": "t",
+          "alt": "The call to action following the visitor down a page"
+        }
+      ]
+    },
+    {
+      "sections": [
+        {
+          "type": "heading",
+          "size": "f",
+          "text": [
+            "Listening to the Visitors"
+          ]
+        }
+      ]
+    },
+    {
+      "sections": [
+        {
+          "type": "text",
+          "size": "t2",
+          "text": [
+            "Before launch, a holding page stood in for the site. Its analytics showed visitors from the United States, France, Germany, Hong Kong and Singapore, and almost half of the messages sent through the contact form were written in Spanish. The site had been planned in one language. That finding made the case for a multilingual site."
+          ]
+        },
+        {
+          "type": "placeholder",
+          "size": "t",
+          "alt": "Where the holding page's visitors came from"
+        }
+      ]
+    },
+    {
+      "sections": [
+        {
+          "type": "heading",
+          "size": "f",
+          "text": [
+            "Built by Hand"
+          ]
+        }
+      ]
+    },
+    {
+      "sections": [
+        {
+          "type": "text",
+          "size": "t2",
+          "text": [
+            "There is no template and no site builder underneath. The site is hand coded, so that every breakpoint and every line of type is a decision and the pages stay fast. It is measured with Umami, an analytics tool that sets no cookies."
+          ]
+        },
+        {
+          "type": "placeholder",
+          "size": "t",
+          "alt": "The services pages on a phone and a laptop"
+        }
+      ]
+    }
+  ]
+}

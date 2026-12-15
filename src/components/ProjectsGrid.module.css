@@ -7,6 +7,14 @@
   margin-right: auto;
 }
 
+/* What a section holds, above its filters */
+.intro {
+  font-weight: 300;
+  font-style: normal;
+  margin: 0 0 var(--space-md) 0;
+  max-width: 60ch;
+}
+
 /* Filter bar */
 .filterBar {
   padding-bottom: var(--space-md);

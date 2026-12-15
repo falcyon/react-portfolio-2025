@@ -4,18 +4,19 @@ import ProjectsGrid from "@/components/ProjectsGrid";
 import type { Metadata } from "next";
 
 export const metadata: Metadata = {
-  title: "Design",
+  title: "Case Studies",
   description:
-    "Design work by Leffin: products, interfaces, brand identities and physical product design.",
+    "Case studies by Leffin: AI products, platforms, websites and brand identities, with the thinking behind them.",
 };
 
-export default function DesignPage() {
+export default function CaseStudiesPage() {
   return (
     <Suspense fallback={null}>
       <ProjectsGrid
         projects={projectsArray.filter((p) => p.tags.includes("Design"))}
-        basePath="/design"
+        basePath="/case-studies"
         presets={false}
+        intro="Products, platforms and identities, with the thinking behind them."
       />
     </Suspense>
   );

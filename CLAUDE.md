@@ -31,6 +31,8 @@ All editable content lives in `src/content/`:
 - Client components import `projectsArray` from `data/projects.ts` (static, bundleable)
 - Server components can use `src/lib/projects.ts` (fs-based loader with Zod validation)
 - Zod schema at `src/lib/projectSchema.ts`
+- A content section of type `placeholder` is a blank 16 by 9 rectangle holding the place of a picture still to come (its `alt` says which picture). `public/media/placeholder/blank_16x9.png` is the same for a display picture
+- No project is locked. The `locked` field and the card's lock still exist in the code, unused
 
 ## Media Organization
 
@@ -62,8 +64,8 @@ The hero section uses shuffleable visual identity cards called **Playground** it
 ## Site Structure
 
 - `/` — Landing page (PlaygroundHost → NewsSection → FeaturedProjects)
-- `/design` and `/art` — the two sections, each the projects grid with the projects tagged Design or Art (a project can be in both). These are the menu items and the addresses to send a design reader or a juror
-- `/projects` — every project in one grid, with All, Design and Art presets. Not in the menu (the landing page's "view all" and a project page's close button lead here)
+- `/case-studies` and `/art` — the two sections, in the menu as Case Studies and Art + Tech. Each is the projects grid with the projects tagged `Design` or `Art` (a project can be in both). `/design` redirects to the first and `/creative-tech` to the second, so a link can carry the word its reader hopes for
+- `/projects` — every project in one grid, with presets for All and the two sections. Not in the menu (the landing page's "view all" and a project page's close button lead here)
 - `/projects/[slug]` — Individual project pages (SSG from JSON, shows thumbnail in header)
 - `/about` — Bio, exhibitions, speaking, press (from `content/about.json`)
 - `/interactives/dinoRevenge`, `/interactives/emergence`, `/interactives/whoAreYouWearing` — the live pieces (proxied or served from `public/`). There is no Interactives page: a project page links to its live version (`interactiveUrl`), and `/interactives` redirects to `/art`

@@ -7,7 +7,7 @@ import ResponsiveVideo from "./ResponsiveVideo";
 import ExternalIcon from "./ExternalIcon";
 
 interface Section {
-    type: "text" | "image" | "video" | "heading";
+    type: "text" | "image" | "video" | "heading" | "placeholder";
     size: "h" | "f" | "t" | "t2" | "q" | "s";
     text?: string[];
     src?: string;
@@ -159,6 +159,12 @@ export default function ProjectPage({ project, exhibitions }: ProjectProps) {
                                             return (
                                                 <div key={idx} className={`${styles[section.size]} ${styles.videoSection}`}>
                                                     <ResponsiveVideo src={section.src || ""} controls={section.controls} poster={section.poster} />
+                                                </div>
+                                            );
+                                        case "placeholder":
+                                            return (
+                                                <div key={idx} className={`${styles[section.size]} ${styles.placeholderSection}`}>
+                                                    <div className={styles.placeholder} role="img" aria-label={section.alt ?? "Image to come"} />
                                                 </div>
                                             );
                                         case "heading":

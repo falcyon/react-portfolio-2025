@@ -1,0 +1,99 @@
+{
+  "name": "Who Are You Wearing?",
+  "slug": "whoAreYouWearing",
+  "year": 2026,
+  "tags": [
+    "Art",
+    "AI/ML",
+    "Interactive",
+    "Web"
+  ],
+  "description": "The red carpet question, answered with five thousand years of Asian art. Built in one day at The Metropolitan Museum of Art.",
+  "thumbnail": "/media/placeholder/blank_16x9.png",
+  "thumbnailWidth": 1600,
+  "thumbnailHeight": 900,
+  "size": "1x1",
+  "order": 25,
+  "interactiveUrl": "https://leff.in/interactives/whoAreYouWearing",
+  "content": [
+    {
+      "sections": [
+        {
+          "type": "text",
+          "size": "h",
+          "text": [
+            "Who are you wearing? It is the question asked on the Met Gala red carpet, and I wanted to answer it with art history. A visitor's photo is read garment by garment, and each garment is traced to three works on view in the Met's Asian art galleries that it descends from in spirit.",
+            "I built it in one day at Build with AI at The Met, a hackathon at The Metropolitan Museum of Art in April 2026, where about forty technologists were invited to reimagine how audiences meet the museum's Asian art collection."
+          ]
+        },
+        {
+          "type": "placeholder",
+          "size": "h",
+          "alt": "A visitor's photo beside three works from the collection"
+        }
+      ]
+    },
+    {
+      "sections": [
+        {
+          "type": "heading",
+          "size": "f",
+          "text": [
+            "The Experience"
+          ]
+        }
+      ]
+    },
+    {
+      "sections": [
+        {
+          "type": "text",
+          "size": "t",
+          "text": [
+            "It unfolds in four steps. You see your own photo. Each element of your outfit is outlined and named. Each garment then lifts out of the photo and sits beside three works from the collection, each with a sentence written to you about the thread that links them. Last, the matched works are joined into a walking route in gallery order, and you mark each one as found when you reach it."
+          ]
+        },
+        {
+          "type": "text",
+          "size": "t",
+          "text": [
+            "The photo stays in the same place through every stage. Only the person is transformed, never the art."
+          ]
+        },
+        {
+          "type": "placeholder",
+          "size": "t",
+          "alt": "The walking route through the galleries"
+        }
+      ]
+    },
+    {
+      "sections": [
+        {
+          "type": "heading",
+          "size": "f",
+          "text": [
+            "How It Works"
+          ]
+        }
+      ]
+    },
+    {
+      "sections": [
+        {
+          "type": "text",
+          "size": "t2",
+          "text": [
+            "A segmentation model parses the photo into hair, garments and shoes. Claude looks again for what that model cannot see, such as a watch or a tattoo, and gives each element a specific name. Those names shortlist candidates from the works currently on display. Claude then picks three conceptual ancestors for each garment and writes one sentence to the visitor about why.",
+            "The matches are meant as a lineage across thousands of years. A material, a pattern, a motif or a technique has to echo the garment, and works that only share a word are rejected."
+          ]
+        },
+        {
+          "type": "placeholder",
+          "size": "t",
+          "alt": "A garment lifted out of the photo with its outline"
+        }
+      ]
+    }
+  ]
+}

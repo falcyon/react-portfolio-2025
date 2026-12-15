@@ -39,6 +39,22 @@ export const projectsArray: Project[] = [
     "featuredOrder": 2
   },
   {
+    "name": "jour",
+    "slug": "jour",
+    "thumbnail": "/media/placeholder/blank_16x9.png",
+    "height": 900,
+    "width": 1600,
+    "year": 2026,
+    "tags": [
+      "Design",
+      "AI/ML",
+      "Web"
+    ],
+    "size": "1x1",
+    "description": "A workspace where a person and their AI agents share one screen and one memory. I designed it, built it and use it every day.",
+    "featured": false
+  },
+  {
     "name": "Revenge for Dino",
     "slug": "revengeForDino",
     "thumbnail": "/media/revengeForDino/TankHeadBonk_1080p.mp4",
@@ -77,6 +93,23 @@ export const projectsArray: Project[] = [
     "featuredOrder": 0
   },
   {
+    "name": "Who Are You Wearing?",
+    "slug": "whoAreYouWearing",
+    "thumbnail": "/media/placeholder/blank_16x9.png",
+    "height": 900,
+    "width": 1600,
+    "year": 2026,
+    "tags": [
+      "Art",
+      "AI/ML",
+      "Interactive",
+      "Web"
+    ],
+    "size": "1x1",
+    "description": "The red carpet question, answered with five thousand years of Asian art. Built in one day at The Metropolitan Museum of Art.",
+    "featured": false
+  },
+  {
     "name": "...But Words Will Echo in My Soul",
     "slug": "andWordsWillEchoInMySoul",
     "thumbnail": "/media/andWordsWillEchoInMySoul/insecurityMirror.mp4",
@@ -99,6 +132,21 @@ export const projectsArray: Project[] = [
     "featured": false
   },
   {
+    "name": "AI Design Platform | Citi",
+    "slug": "designPlatform",
+    "thumbnail": "/media/placeholder/blank_16x9.png",
+    "height": 900,
+    "width": 1600,
+    "year": 2026,
+    "tags": [
+      "Design",
+      "AI/ML"
+    ],
+    "size": "1x1",
+    "description": "A platform that serves a bank's design decisions to designers, engineers and AI agents alike, so that everything they build stays on brand.",
+    "featured": false
+  },
+  {
     "name": "AI Powered Insights | Citi",
     "slug": "aiInsights",
     "thumbnail": "/media/aiInsights/AI_Ingishts.png",
@@ -112,8 +160,23 @@ export const projectsArray: Project[] = [
     ],
     "size": "1x1",
     "description": "An AI platform for Citi's senior executives that surfaces actionable insights as cards, with conversational AI embedded in every interaction.",
-    "featured": false,
-    "locked": true
+    "featured": false
+  },
+  {
+    "name": "Dual Layer AI",
+    "slug": "dualLayer",
+    "thumbnail": "/media/placeholder/blank_16x9.png",
+    "height": 900,
+    "width": 1600,
+    "year": 2025,
+    "tags": [
+      "Design",
+      "AI/ML",
+      "Conceptual"
+    ],
+    "size": "1x1",
+    "description": "An interaction model where the AI works on a layer of its own beside yours, preparing what you might need without ever interrupting.",
+    "featured": false
   },
   {
     "name": "Palimpsest",
@@ -138,6 +201,21 @@ export const projectsArray: Project[] = [
     "featured": false
   },
   {
+    "name": "Website for Casadevall Group",
+    "slug": "casadevall",
+    "thumbnail": "/media/placeholder/blank_16x9.png",
+    "height": 900,
+    "width": 1600,
+    "year": 2026,
+    "tags": [
+      "Design",
+      "Web"
+    ],
+    "size": "1x1",
+    "description": "A company website designed and coded by hand, built around short pages, clear services and a call to action that stays with the visitor.",
+    "featured": false
+  },
+  {
     "name": "Wealth Advisor Dashboard | Citi",
     "slug": "wealthAdvisor",
     "thumbnail": "/media/wealthAdvisor/dualInterface.png",
@@ -151,8 +229,7 @@ export const projectsArray: Project[] = [
     ],
     "size": "1x1",
     "description": "An enterprise AI dashboard for Citi's wealth advisors, built on a dual-layer conversational AI framework where the AI observes, prepares, and recommends without interrupting.",
-    "featured": false,
-    "locked": true
+    "featured": false
   },
   {
     "name": "Notes to Self",

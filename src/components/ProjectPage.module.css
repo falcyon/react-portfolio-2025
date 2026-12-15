@@ -167,6 +167,13 @@
     height: auto;
 }
 
+.placeholder {
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    border: 1px solid var(--foreground);
+    background: var(--card-border);
+}
+
 .videoSection video {
     border-style: solid;
     border-color: var(--foreground);

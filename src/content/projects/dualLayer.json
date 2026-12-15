@@ -1,0 +1,131 @@
+{
+  "name": "Dual Layer AI",
+  "slug": "dualLayer",
+  "year": 2025,
+  "tags": [
+    "Design",
+    "AI/ML",
+    "Conceptual"
+  ],
+  "description": "An interaction model where the AI works on a layer of its own beside yours, preparing what you might need without ever interrupting.",
+  "thumbnail": "/media/placeholder/blank_16x9.png",
+  "thumbnailWidth": 1600,
+  "thumbnailHeight": 900,
+  "size": "1x1",
+  "order": 45,
+  "content": [
+    {
+      "sections": [
+        {
+          "type": "text",
+          "size": "h",
+          "text": [
+            "What if an AI assistant never interrupted you? Most assistants live in a chat box and wait to be asked, or they push suggestions into the middle of your work. I wanted a third way. The AI should be working all the time, and I should meet it only when I choose to.",
+            "The dual layer model gives the AI a layer of its own. I first designed it for a wealth advisor dashboard at Citi, and it has since been adopted across other Citi products."
+          ]
+        },
+        {
+          "type": "placeholder",
+          "size": "h",
+          "alt": "The two layers, yours and the AI's"
+        }
+      ]
+    },
+    {
+      "sections": [
+        {
+          "type": "heading",
+          "size": "f",
+          "text": [
+            "Two Layers"
+          ]
+        }
+      ]
+    },
+    {
+      "sections": [
+        {
+          "type": "text",
+          "size": "t",
+          "text": [
+            "The first layer is the interface as you know it. Nothing on it moves unless you move it. The second layer is a copy of the same interface that belongs to the AI. It watches every action and decision you make on the first, and uses its own layer to prepare what might help next. A recommendation, an insight, a chart, a filter built for the data in front of you."
+          ]
+        },
+        {
+          "type": "text",
+          "size": "t",
+          "text": [
+            "One key switches between them. Looking at the AI's layer is like putting on a lens. You see your own work with everything the AI has prepared laid over it."
+          ]
+        },
+        {
+          "type": "placeholder",
+          "size": "t",
+          "alt": "Switching to the AI's layer"
+        }
+      ]
+    },
+    {
+      "sections": [
+        {
+          "type": "heading",
+          "size": "f",
+          "text": [
+            "Pulling, Not Pushing"
+          ]
+        }
+      ]
+    },
+    {
+      "sections": [
+        {
+          "type": "text",
+          "size": "t2",
+          "text": [
+            "Anything you accept moves onto your layer and stays there. Anything you ignore costs you nothing. Switching never moves or changes your own content. The AI is proactive without being obtrusive. It is always working and you are never interrupted. You go to it when you are ready.",
+            "There is still a chat for the times you want to ask for something directly."
+          ]
+        },
+        {
+          "type": "placeholder",
+          "size": "t",
+          "alt": "Pulling a prepared chart onto the main layer"
+        }
+      ]
+    },
+    {
+      "sections": [
+        {
+          "type": "heading",
+          "size": "f",
+          "text": [
+            "Where It Went"
+          ]
+        }
+      ]
+    },
+    {
+      "sections": [
+        {
+          "type": "text",
+          "size": "t",
+          "text": [
+            "The model began in the wealth advisor dashboard, where an advisor moves between many clients while the AI prepares client packets and priorities in the background. It then carried over to an insights platform for senior executives and to other tools."
+          ]
+        },
+        {
+          "type": "text",
+          "size": "t",
+          "text": [
+            "It also became the starting point for a project of my own, a layer over the whole desktop that watches the apps you already use and suggests the next step."
+          ]
+        },
+        {
+          "type": "placeholder",
+          "size": "t",
+          "alt": "The model applied to a desktop"
+        }
+      ]
+    }
+  ]
+}

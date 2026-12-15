@@ -62,14 +62,15 @@ function revealTotalMs(count: number, duration: number, maxStepMs = 20): number 
 }
 
 
-// Art and Design are the site's two sections (/art and /design, each this grid with its own projects), so
-// they are not offered as tags. On /projects, which holds everything, they are the presets.
+// The site's two sections are Case Studies (/case-studies, the projects tagged Design) and Art + Tech (/art,
+// the projects tagged Art), each this grid with its own projects. So those two tags are not offered as tags.
+// On /projects, which holds everything, they are the presets.
 const HIDDEN_TAGS = new Set(["Art", "Design"]);
 
 const PRESETS: { label: string; tags: string[] }[] = [
   { label: "All", tags: [] },
-  { label: "Design", tags: ["Design"] },
-  { label: "Art", tags: ["Art"] },
+  { label: "Case Studies", tags: ["Design"] },
+  { label: "Art + Tech", tags: ["Art"] },
 ];
 
 function GridCard({
@@ -219,12 +220,15 @@ export default function ProjectsGrid({
   projects,
   basePath = "/projects",
   presets = true,
+  intro,
 }: {
   projects: Project[];
   /** the page this grid is on: a tag filter is written into its address */
   basePath?: string;
-  /** the All, Design, Art row. Off on a section's own page */
+  /** the row of All and the two sections. Off on a section's own page */
   presets?: boolean;
+  /** one line saying what the section holds */
+  intro?: string;
 }) {
   const searchParams = useSearchParams();
   const router = useRouter();
@@ -472,6 +476,7 @@ export default function ProjectsGrid({
 
   return (
     <div className={styles.container}>
+      {intro && <p className={styles.intro}>{intro}</p>}
       <div className={styles.filterBar}>
         {presets && (
           <div className={styles.presetsRow}>

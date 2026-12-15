@@ -1,0 +1,138 @@
+{
+  "name": "AI Design Platform | Citi",
+  "slug": "designPlatform",
+  "year": 2026,
+  "tags": [
+    "Design",
+    "AI/ML"
+  ],
+  "description": "A platform that serves a bank's design decisions to designers, engineers and AI agents alike, so that everything they build stays on brand.",
+  "thumbnail": "/media/placeholder/blank_16x9.png",
+  "thumbnailWidth": 1600,
+  "thumbnailHeight": 900,
+  "size": "1x1",
+  "order": 35,
+  "content": [
+    {
+      "sections": [
+        {
+          "type": "text",
+          "size": "h",
+          "text": [
+            "How do you keep thousands of screens consistent when many of them will soon be built by AI agents? A design system written for people, as documents and component libraries, is hard for an agent to use.",
+            "At Citi I conceived a machine readable layer for the bank's democratic, mutable design system, and I lead the product built on it. Designers, engineers and AI agents all draw the same design decisions from one place."
+          ]
+        },
+        {
+          "type": "placeholder",
+          "size": "h",
+          "alt": "Designers, engineers and agents reading from one source"
+        }
+      ]
+    },
+    {
+      "sections": [
+        {
+          "type": "heading",
+          "size": "f",
+          "text": [
+            "Decisions as Coordinates"
+          ]
+        }
+      ]
+    },
+    {
+      "sections": [
+        {
+          "type": "text",
+          "size": "t2",
+          "text": [
+            "Every design decision is given an address. Each one is stored as a coordinate in a space with several axes, and decisions cascade and inherit, so a rule set broadly holds everywhere until something more specific overrides it.",
+            "An agent asks only for what applies to the screen it is building. It does not read a long document and hope to find the right paragraph."
+          ]
+        },
+        {
+          "type": "placeholder",
+          "size": "t",
+          "alt": "A decision resolved from its coordinates"
+        }
+      ]
+    },
+    {
+      "sections": [
+        {
+          "type": "heading",
+          "size": "f",
+          "text": [
+            "Tools Around It"
+          ]
+        }
+      ]
+    },
+    {
+      "sections": [
+        {
+          "type": "text",
+          "size": "t2",
+          "text": [
+            "The platform reaches people where they already work. An MCP server connects its rules to AI tools, so an agent writing interface code is held to the same decisions as a designer. A Figma plugin brings them into the design file, and agent tooling covers the rest."
+          ]
+        },
+        {
+          "type": "placeholder",
+          "size": "t",
+          "alt": "The same rule in Figma and in an AI coding tool"
+        }
+      ]
+    },
+    {
+      "sections": [
+        {
+          "type": "heading",
+          "size": "f",
+          "text": [
+            "Governance"
+          ]
+        }
+      ]
+    },
+    {
+      "sections": [
+        {
+          "type": "text",
+          "size": "t2",
+          "text": [
+            "A system like this only works if people trust how it changes. I wrote the governance model that sets out how design tokens and components are proposed, approved and adopted across design and engineering."
+          ]
+        },
+        {
+          "type": "placeholder",
+          "size": "t",
+          "alt": "How a change is proposed, approved and adopted"
+        }
+      ]
+    },
+    {
+      "sections": [
+        {
+          "type": "heading",
+          "size": "f",
+          "text": [
+            "In Use"
+          ]
+        }
+      ]
+    },
+    {
+      "sections": [
+        {
+          "type": "text",
+          "size": "f",
+          "text": [
+            "It is now used across Citi design and engineering, and the design organization's AI agent experience runs on it."
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,158 @@
+{
+  "name": "jour",
+  "slug": "jour",
+  "year": 2026,
+  "tags": [
+    "Design",
+    "AI/ML",
+    "Web"
+  ],
+  "description": "A workspace where a person and their AI agents share one screen and one memory. I designed it, built it and use it every day.",
+  "thumbnail": "/media/placeholder/blank_16x9.png",
+  "thumbnailWidth": 1600,
+  "thumbnailHeight": 900,
+  "size": "1x1",
+  "order": 5,
+  "content": [
+    {
+      "sections": [
+        {
+          "type": "text",
+          "size": "h",
+          "text": [
+            "What would a workspace look like if it were built for a person and their AI agents together? Most tools put the agent in a side panel, where it sees nothing of what I am doing and hands back text that I then have to carry somewhere else. jour is my answer. It is one screen that both of us work on.",
+            "I designed and built it myself. It holds my notes, my projects, my job search and the machines in my home, along with the agents that help me run them."
+          ]
+        },
+        {
+          "type": "placeholder",
+          "size": "h",
+          "alt": "The jour workspace with several widgets open"
+        }
+      ]
+    },
+    {
+      "sections": [
+        {
+          "type": "heading",
+          "size": "f",
+          "text": [
+            "One Screen"
+          ]
+        }
+      ]
+    },
+    {
+      "sections": [
+        {
+          "type": "text",
+          "size": "t",
+          "text": [
+            "The agent knows what I am looking at and what I just did. When I ask a question it already has the page in front of me, the text I selected and my last few actions. I never have to describe my own screen to it."
+          ]
+        },
+        {
+          "type": "text",
+          "size": "t",
+          "text": [
+            "Its work comes back the same way. It does not answer with a wall of text. It puts a widget on the page, a list I can sort, a form I can correct, a picture I can open."
+          ]
+        },
+        {
+          "type": "placeholder",
+          "size": "t",
+          "alt": "An agent placing a widget on the page"
+        }
+      ]
+    },
+    {
+      "sections": [
+        {
+          "type": "heading",
+          "size": "f",
+          "text": [
+            "The Widget"
+          ]
+        }
+      ]
+    },
+    {
+      "sections": [
+        {
+          "type": "text",
+          "size": "t2",
+          "text": [
+            "Everything on the page is a widget, and the widget is the one idea both sides share. Each one tells the agent where it sits and what it shows, in plain words. So a new tool plugs in without changing how the agent works or how I work. A jobs board, a visitor log for this website and a remote for my projector were all added this way."
+          ]
+        },
+        {
+          "type": "placeholder",
+          "size": "t",
+          "alt": "Three widgets side by side"
+        }
+      ]
+    },
+    {
+      "sections": [
+        {
+          "type": "heading",
+          "size": "f",
+          "text": [
+            "Memory"
+          ]
+        }
+      ]
+    },
+    {
+      "sections": [
+        {
+          "type": "text",
+          "size": "h",
+          "text": [
+            "Behind the screen is one memory, a folder of plain text files that I can read and edit myself. Every fact is one line, linked to the people, projects and places it is about. The agents read from it before they act and write to it as things happen, so a conversation today knows what was decided last month.",
+            "Because it is plain text, nothing is locked inside a model or a database. I can open any page and correct it, and the correction holds."
+          ]
+        },
+        {
+          "type": "placeholder",
+          "size": "h",
+          "alt": "A page of the memory with its linked facts"
+        }
+      ]
+    },
+    {
+      "sections": [
+        {
+          "type": "heading",
+          "size": "f",
+          "text": [
+            "Staying in Control"
+          ]
+        }
+      ]
+    },
+    {
+      "sections": [
+        {
+          "type": "text",
+          "size": "t",
+          "text": [
+            "Agents can run on their own for hours, searching, drafting and building. What they produce arrives as cards that I review, edit and approve. Anything that leaves my machines, an application, a message or a payment, waits for my yes."
+          ]
+        },
+        {
+          "type": "text",
+          "size": "t",
+          "text": [
+            "Every change is logged with who made it and why, whether a person or an agent. When something looks wrong I can see where it came from."
+          ]
+        },
+        {
+          "type": "placeholder",
+          "size": "t",
+          "alt": "A card waiting for approval"
+        }
+      ]
+    }
+  ]
+}
