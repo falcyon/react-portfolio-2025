@@ -20,6 +20,8 @@
           "type": "video",
           "size": "f",
           "src": "/media/superposed/film_hello.mp4",
+          "width": 960,
+          "height": 536,
           "poster": "/media/superposed/film_hello_poster.webp",
           "alt": "The view through a headset. The room and the people in it show in blue and white, and over them float strokes of colour drawn in the air. A ring, a smiling face in a frame, and the word hello"
         }
@@ -106,6 +108,8 @@
           "type": "video",
           "size": "t2",
           "src": "/media/superposed/film_colour.mp4",
+          "width": 960,
+          "height": 538,
           "poster": "/media/superposed/film_colour_poster.webp",
           "alt": "Strokes of several colours hang over a table of laptops, with small yellow dots drifting through the room. A dark oval, another person’s head, moves past on the right"
         }
@@ -136,6 +140,8 @@
           "type": "video",
           "size": "t2",
           "src": "/media/superposed/film_early.mp4",
+          "width": 960,
+          "height": 534,
           "poster": "/media/superposed/film_early_poster.webp",
           "alt": "An early build. A plain dark ribbon is drawn in the air under a ceiling of glass globes, with a dark oval marking another person"
         }

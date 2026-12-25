@@ -1,6 +1,7 @@
 "use client";
 import { useRouter, usePathname } from "next/navigation";
 import styles from "./ProjectPage.module.css";
+import { closeProject } from "./PageTransitions";
 
 export default function CloseButton() {
     const router = useRouter();
@@ -12,12 +13,8 @@ export default function CloseButton() {
         window.umami?.track('close-button-click', { project: projectSlug });
 
         const cameFromSite = sessionStorage.getItem('navigated-from-landing');
-        if (cameFromSite) {
-            sessionStorage.removeItem('navigated-from-landing');
-            window.history.back();
-        } else {
-            router.push("/projects");
-        }
+        if (cameFromSite) sessionStorage.removeItem('navigated-from-landing');
+        closeProject(projectSlug, () => (cameFromSite ? window.history.back() : router.push("/projects")));
     };
 
     return (

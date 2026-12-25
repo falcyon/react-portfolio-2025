@@ -22,6 +22,8 @@
           "type": "video",
           "size": "f",
           "src": "/media/quantumTriptych/film_triptych.mp4",
+          "width": 960,
+          "height": 568,
           "poster": "/media/quantumTriptych/film_triptych_poster.webp",
           "alt": "A film in three tall panels side by side. Each panel plays a high-contrast clip in its own tint, such as a swing set in violet beside an aircraft tail in green and again in blue"
         }
@@ -82,6 +84,8 @@
           "type": "image",
           "size": "t2",
           "src": "/media/quantumTriptych/notebook.webp",
+          "width": 1560,
+          "height": 1010,
           "alt": "The notebook. Lists of bit strings for sequence, tint and contrast and a list of durations, followed by a loop that trims, tints and orders each clip and lays the three panels side by side"
         }
       ]
@@ -111,6 +115,8 @@
           "type": "image",
           "size": "t2",
           "src": "/media/quantumTriptych/durations.webp",
+          "width": 4237,
+          "height": 2445,
           "alt": "A bar chart titled Entangled Durations. Sixteen bars for each of three panels, labelled by clip from 0000 to 1111. In every panel the first six bars and the last two are tall and the rest are short"
         }
       ]

@@ -5,7 +5,6 @@
   "tags": [
     "Physical",
     "AI/ML",
-    "Python",
     "Art",
     "Creative Technology"
   ],
@@ -24,6 +23,8 @@
           "type": "video",
           "size": "t2",
           "src": "/media/grimmerTales/flip.mp4",
+          "width": 938,
+          "height": 800,
           "alt": "Grimmer Flip Video"
         },
         {
@@ -41,6 +42,8 @@
           "type": "image",
           "size": "t",
           "src": "/media/grimmerTales/funny.webp",
+          "width": 1322,
+          "height": 1802,
           "alt": "Funny Illustration"
         },
         {
@@ -54,6 +57,8 @@
           "type": "image",
           "size": "t",
           "src": "/media/grimmerTales/Pg2.webp",
+          "width": 2048,
+          "height": 2732,
           "alt": "Page 2 Illustration"
         }
       ]
@@ -71,6 +76,8 @@
           "type": "image",
           "size": "t",
           "src": "/media/grimmerTales/cover.webp",
+          "width": 1324,
+          "height": 1802,
           "alt": "Grimmer Book Cover"
         }
       ]

@@ -22,6 +22,8 @@
           "type": "video",
           "size": "h",
           "src": "/media/quantumTouch/qtouch.mp4",
+          "width": 720,
+          "height": 420,
           "alt": "Quantum Touch"
         }
       ]
@@ -50,6 +52,8 @@
           "type": "video",
           "size": "h",
           "src": "/media/quantumTouch/qTouch_td.mp4",
+          "width": 1378,
+          "height": 800,
           "alt": "Quantum Touch"
         },
         {
@@ -74,6 +78,8 @@
           "type": "image",
           "size": "h",
           "src": "/media/quantumTouch/Talk.webp",
+          "width": 2714,
+          "height": 1528,
           "alt": "Quantum Touch Talk"
         }
       ]

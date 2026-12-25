@@ -4,8 +4,8 @@
   "year": 2019,
   "tags": [
     "AI/ML",
-    "Web",
-    "Python",
+    "Digital",
+    "Software",
     "Creative Technology"
   ],
   "description": "An automated reviewer that checks a website for accessibility.",
@@ -91,6 +91,8 @@
           "type": "image",
           "size": "t2",
           "src": "/media/webAccessibilityMonitor/output.webp",
+          "width": 1185,
+          "height": 586,
           "alt": "The tool’s output for one page. A table of warnings and failures, each with its guideline, a message and the place in the page’s code"
         }
       ]

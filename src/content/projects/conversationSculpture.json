@@ -27,6 +27,8 @@
           "type": "video",
           "size": "h",
           "src": "/media/conversationSculpture/pop2.mp4",
+          "width": 1080,
+          "height": 1080,
           "alt": "Pop Video"
         }
       ]
@@ -36,12 +38,16 @@
         {
           "type": "image",
           "size": "h",
-          "src": "/media/conversationSculpture/convo1.webp"
+          "src": "/media/conversationSculpture/convo1.webp",
+          "width": 3840,
+          "height": 2160
         },
         {
           "type": "image",
           "size": "h",
-          "src": "/media/conversationSculpture/convo3.webp"
+          "src": "/media/conversationSculpture/convo3.webp",
+          "width": 3840,
+          "height": 2160
         }
       ]
     },
@@ -61,12 +67,16 @@
         {
           "type": "image",
           "size": "h",
-          "src": "/media/conversationSculpture/IMG-20221018-WA0027.webp"
+          "src": "/media/conversationSculpture/IMG-20221018-WA0027.webp",
+          "width": 1536,
+          "height": 2048
         },
         {
           "type": "image",
           "size": "h",
-          "src": "/media/conversationSculpture/IMG-20221018-WA0030.webp"
+          "src": "/media/conversationSculpture/IMG-20221018-WA0030.webp",
+          "width": 1536,
+          "height": 2048
         }
       ]
     }

@@ -4,7 +4,7 @@
   "year": 2016,
   "tags": [
     "AI/ML",
-    "Python",
+    "Digital",
     "Engineering",
     "Creative Technology"
   ],
@@ -69,6 +69,8 @@
           "type": "image",
           "size": "t2",
           "src": "/media/transitRoute/heat_map.webp",
+          "width": 941,
+          "height": 1066,
           "alt": "A map of the campus in green with its roads, and red circles of different sizes where demand for the bus is highest"
         }
       ]
@@ -98,12 +100,16 @@
           "type": "image",
           "size": "t",
           "src": "/media/transitRoute/nodes.webp",
+          "width": 960,
+          "height": 1280,
           "alt": "A sample of nodes for one run, drawn as dots joined by dashed lines"
         },
         {
           "type": "image",
           "size": "t",
           "src": "/media/transitRoute/loop.webp",
+          "width": 960,
+          "height": 1280,
           "alt": "The same sample with arrows marking a possible death loop between three nodes"
         }
       ]

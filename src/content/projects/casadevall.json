@@ -3,9 +3,10 @@
   "slug": "casadevall",
   "year": 2026,
   "tags": [
-    "Design",
     "Branding",
-    "Web"
+    "Digital",
+    "Software",
+    "Design"
   ],
   "description": "A website and brand expression for a maker of luxury displays, stores and packaging.",
   "thumbnail": "/media/casadevall/thumbnail.mp4",
@@ -20,6 +21,8 @@
           "type": "video",
           "size": "f",
           "src": "/media/casadevall/film_clients.mp4",
+          "width": 1920,
+          "height": 1200,
           "poster": "/media/casadevall/film_clients_poster.webp",
           "alt": "The client wall on the Casadevall Group home page. Faint logos surround the line We’d love to see you here. A pointer rests just under the Citizen logo, which is lit in gold that keeps moving. A glint wipes across the gold edges of the menu, the bar and the rules above and below the wall. Then the pointer leaves, the logo fades, and it lights again when the pointer returns"
         }
@@ -139,6 +142,8 @@
           "type": "video",
           "size": "t2",
           "src": "/media/casadevall/film_shine.mp4",
+          "width": 1600,
+          "height": 542,
           "poster": "/media/casadevall/film_shine_poster.webp",
           "alt": "The four service cards on the home page. A glint of light passes across the gold rims, the buttons and the gold rule below them"
         }
@@ -159,6 +164,8 @@
           "type": "video",
           "size": "t2",
           "src": "/media/casadevall/film_wall_logos.mp4",
+          "width": 1680,
+          "height": 944,
           "poster": "/media/casadevall/film_wall_logos_poster.webp",
           "alt": "A closer view of the client wall. The pointer rests just under the Citizen logo, and a gold and white gradient keeps moving across it. The logo fades when the pointer leaves and lights again when it returns"
         }
@@ -179,6 +186,8 @@
           "type": "video",
           "size": "t2",
           "src": "/media/casadevall/film_board.mp4",
+          "width": 1920,
+          "height": 1080,
           "poster": "/media/casadevall/film_board_poster.webp",
           "alt": "A prototype of the bar. On the left, the bar at twice its size. On the right, a whole page laid out top to bottom with four sections, and a frame the shape of a screen. As the frame travels down from Hero to Section 2, 3 and 4, the name in the bar rolls to match"
         }
@@ -199,6 +208,8 @@
           "type": "video",
           "size": "t2",
           "src": "/media/casadevall/film_contact.mp4",
+          "width": 1920,
+          "height": 1200,
           "poster": "/media/casadevall/film_contact_poster.webp",
           "alt": "The home page with the four service cards in view. Contact us is pressed and the bar grows into a short enquiry form. The page scrolls up and down behind the open form, then the form closes back into the bar"
         }
@@ -219,6 +230,8 @@
           "type": "video",
           "size": "t2",
           "src": "/media/casadevall/film_timeline.mp4",
+          "width": 1920,
+          "height": 1200,
           "poster": "/media/casadevall/film_timeline_poster.webp",
           "alt": "The sustainability timeline scrolling from 2026 back to 2005. The year beside the rail changes and each entry lights up as it reaches the middle of the screen"
         }
@@ -239,6 +252,8 @@
           "type": "image",
           "size": "t2",
           "src": "/media/casadevall/phones.webp",
+          "width": 2450,
+          "height": 1713,
           "alt": "Three phone screens, each with the bar at its foot. The home page, the services page with its four cards, and the our locations page with the globe above the plate for the Barcelona site"
         }
       ]
@@ -269,6 +284,8 @@
           "type": "video",
           "size": "h",
           "src": "/media/casadevall/film_globe.mp4",
+          "width": 1920,
+          "height": 1200,
           "poster": "/media/casadevall/film_globe_poster.webp",
           "alt": "The locations page. A list of factories, offices and partners beside a globe. Choosing Vietnam, Mexico, Scandinavia and Barcelona turns the globe to each one, and a plate opens beside it"
         }
@@ -289,6 +306,8 @@
           "type": "video",
           "size": "t2",
           "src": "/media/casadevall/film_wall.mp4",
+          "width": 1920,
+          "height": 1200,
           "poster": "/media/casadevall/film_wall_poster.webp",
           "alt": "The first version of the projects page. A wall of framed photographs is dragged sideways, and each frame swings from its top edge and settles when the wall stops"
         }
@@ -308,6 +327,8 @@
           "type": "video",
           "size": "t2",
           "src": "/media/casadevall/film_gallery.mp4",
+          "width": 1920,
+          "height": 1200,
           "poster": "/media/casadevall/film_gallery_poster.webp",
           "alt": "The projects page as it went live. Two rows of framed photographs move sideways in opposite directions as the page is scrolled"
         }

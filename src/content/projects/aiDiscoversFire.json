@@ -4,7 +4,7 @@
   "year": 2021,
   "tags": [
     "AI/ML",
-    "Python",
+    "Digital",
     "Art",
     "Creative Technology"
   ],
@@ -31,7 +31,9 @@
         {
           "type": "image",
           "size": "h",
-          "src": "/media/aiDiscoversFire/fire.webp"
+          "src": "/media/aiDiscoversFire/fire.webp",
+          "width": 624,
+          "height": 360
         }
       ]
     },
@@ -41,6 +43,8 @@
           "type": "video",
           "size": "f",
           "src": "/media/aiDiscoversFire/fire-gif.mp4",
+          "width": 800,
+          "height": 464,
           "alt": "AI Discovers Fire"
         }
       ]
@@ -50,17 +54,23 @@
         {
           "type": "image",
           "size": "t",
-          "src": "/media/aiDiscoversFire/train-0.webp"
+          "src": "/media/aiDiscoversFire/train-0.webp",
+          "width": 800,
+          "height": 464
         },
         {
           "type": "image",
           "size": "t",
-          "src": "/media/aiDiscoversFire/train-10.webp"
+          "src": "/media/aiDiscoversFire/train-10.webp",
+          "width": 800,
+          "height": 464
         },
         {
           "type": "image",
           "size": "t",
-          "src": "/media/aiDiscoversFire/train-20.webp"
+          "src": "/media/aiDiscoversFire/train-20.webp",
+          "width": 800,
+          "height": 464
         }
       ]
     },
@@ -69,17 +79,23 @@
         {
           "type": "image",
           "size": "t",
-          "src": "/media/aiDiscoversFire/train-30.webp"
+          "src": "/media/aiDiscoversFire/train-30.webp",
+          "width": 800,
+          "height": 464
         },
         {
           "type": "image",
           "size": "t",
-          "src": "/media/aiDiscoversFire/train-40.webp"
+          "src": "/media/aiDiscoversFire/train-40.webp",
+          "width": 800,
+          "height": 464
         },
         {
           "type": "image",
           "size": "t",
-          "src": "/media/aiDiscoversFire/train-49.webp"
+          "src": "/media/aiDiscoversFire/train-49.webp",
+          "width": 800,
+          "height": 464
         }
       ]
     }

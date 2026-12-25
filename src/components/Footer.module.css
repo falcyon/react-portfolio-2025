@@ -1,5 +1,7 @@
+/* The same ground as the page, set off by one rule */
 .footerOuter {
-  background-color: var(--accent);
+  background-color: var(--background);
+  border-top: 1px solid var(--foreground);
 }
 
 .footerInner {
@@ -16,11 +18,11 @@
   font-weight: 400;
   font-size: 0.75rem;
   letter-spacing: 0.01em;
-  color: var(--background);
+  color: var(--foreground);
 }
 
 .footerOuter a {
-  color: var(--background);
+  color: var(--foreground);
   text-decoration: underline;
   text-underline-offset: 3px;
   padding: 3px 2px;
@@ -29,8 +31,8 @@
 
 .footerOuter a:hover {
   text-decoration-color: transparent;
-  background-color: var(--background);
-  color: var(--accent);
+  background-color: var(--accent);
+  color: var(--background);
 }
 
 .left {

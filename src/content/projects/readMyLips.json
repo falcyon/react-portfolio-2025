@@ -6,9 +6,7 @@
     "Interactive",
     "AI/ML",
     "Performance",
-    "p5.js",
-    "Web",
-    "Computer Vision",
+    "Digital",
     "Art",
     "Creative Technology"
   ],
@@ -34,6 +32,8 @@
           "type": "video",
           "size": "h",
           "src": "/media/readMyLips/ReadMyLips2.mp4",
+          "width": 720,
+          "height": 850,
           "alt": "Read My Lips Video"
         }
       ]

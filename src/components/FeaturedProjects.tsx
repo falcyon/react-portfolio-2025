@@ -51,12 +51,14 @@ function FeaturedCard({ project }: { project: Project }) {
     <Link
       href={`/projects/${project.slug}`}
       className={`${cardStyles.card} ${cardStyles.cardLink}`}
+      data-vt-card
+      data-slug={project.slug}
       onClick={() => {
         sessionStorage.setItem("navigated-from-landing", "true");
         window.umami?.track("featured-click", { project: project.slug });
       }}
     >
-      <div className={`${cardStyles.thumbnailWrap} ${mediaLoaded ? cardStyles.thumbnailWrapLoaded : ""}`}>
+      <div data-vt-thumb className={`${cardStyles.thumbnailWrap} ${mediaLoaded ? cardStyles.thumbnailWrapLoaded : ""}`}>
         {canLoadMedia && isVideo && (
           <video
             ref={videoRef}

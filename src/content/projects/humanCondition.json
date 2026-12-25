@@ -5,8 +5,6 @@
   "tags": [
     "AI/ML",
     "Performance",
-    "Python",
-    "Computer Vision",
     "Art",
     "Creative Technology"
   ],
@@ -26,6 +24,8 @@
           "type": "video",
           "size": "f",
           "src": "/media/humanCondition/DesignTechnology_Independent_Leffin_1080p.mp4",
+          "width": 1920,
+          "height": 1080,
           "alt": "Portraiture Performance",
           "controls": true,
           "poster": "/media/humanCondition/portraiture_16x9.webp"
@@ -67,6 +67,8 @@
           "type": "image",
           "size": "t",
           "src": "/media/humanCondition/Perf_draft1.webp",
+          "width": 496,
+          "height": 492,
           "alt": "Performance Draft 1"
         },
         {
@@ -80,6 +82,8 @@
           "type": "video",
           "size": "t",
           "src": "/media/humanCondition/humanConditionPrep_bg.mp4",
+          "width": 800,
+          "height": 800,
           "alt": "Human Condition Prep"
         }
       ]
@@ -97,6 +101,8 @@
           "type": "video",
           "size": "t",
           "src": "/media/humanCondition/Portraiture_1.mp4",
+          "width": 740,
+          "height": 590,
           "alt": "Portraiture Performance 1"
         }
       ]
@@ -154,6 +160,8 @@
           "type": "video",
           "size": "t2",
           "src": "/media/humanCondition/Portraiture_2.mp4",
+          "width": 740,
+          "height": 590,
           "alt": "Portraiture Performance 2"
         }
       ]

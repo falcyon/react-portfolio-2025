@@ -3,8 +3,8 @@
   "slug": "crew",
   "year": 2023,
   "tags": [
-    "Design",
-    "Branding"
+    "Branding",
+    "Design"
   ],
   "description": "Brand identity, logo, color system, and typography for a social media startup connecting influencers with brands.",
   "thumbnail": "/media/crew/crew.mp4",
@@ -26,6 +26,8 @@
           "type": "image",
           "size": "t2",
           "src": "/media/crew/Logo.webp",
+          "width": 1920,
+          "height": 880,
           "alt": "Crew Logo"
         }
       ]
@@ -36,6 +38,8 @@
           "type": "image",
           "size": "t2",
           "src": "/media/crew/Branding.webp",
+          "width": 1920,
+          "height": 880,
           "alt": "Crew Branding"
         },
         {
@@ -107,6 +111,8 @@
           "type": "video",
           "size": "t",
           "src": "/media/crew/Design.mp4",
+          "width": 1422,
+          "height": 800,
           "alt": "Crew Logo Design"
         }
       ]
@@ -117,6 +123,8 @@
           "type": "image",
           "size": "t",
           "src": "/media/crew/colors4.webp",
+          "width": 2244,
+          "height": 1148,
           "alt": "Crew Colors"
         },
         {
@@ -141,6 +149,8 @@
           "type": "image",
           "size": "t2",
           "src": "/media/crew/typography2.webp",
+          "width": 1352,
+          "height": 652,
           "alt": "Crew Typography"
         }
       ]

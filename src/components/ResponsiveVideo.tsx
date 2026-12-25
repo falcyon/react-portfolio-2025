@@ -14,6 +14,8 @@ interface ResponsiveVideoProps {
   variants?: VideoVariant[];
   className?: string;
   controls?: boolean;
+  /** "width / height": the room the film takes before it has loaded */
+  aspect?: string;
 }
 
 /**
@@ -27,6 +29,7 @@ export default function ResponsiveVideo({
   variants,
   className,
   controls,
+  aspect,
 }: ResponsiveVideoProps) {
   const videoRef = useRef<HTMLVideoElement>(null);
   useVideoVisibility(videoRef, !controls);
@@ -52,6 +55,7 @@ export default function ResponsiveVideo({
         preload="metadata"
         poster={poster}
         className={className}
+        style={aspect ? { aspectRatio: aspect } : undefined}
         controls={controls}
         onLoadedData={handleLoadedData}
         onError={handleError}
@@ -75,6 +79,7 @@ export default function ResponsiveVideo({
       preload="metadata"
       poster={poster}
       className={className}
+      style={aspect ? { aspectRatio: aspect } : undefined}
       controls={controls}
       onLoadedData={handleLoadedData}
       onError={handleError}

@@ -25,6 +25,9 @@ interface Section {
     facts?: { label: string; text: string }[];
     note?: string;
     src?: string;
+    // the picture's or film's real size (documentation/scripts/media_dims.py), so the page keeps its place before it loads
+    width?: number;
+    height?: number;
     alt?: string;
     style?: string;
     controls?: boolean;
@@ -189,7 +192,7 @@ export default function ProjectPage({ project, exhibitions }: ProjectProps) {
                                                         src={section.src || ""}
                                                         alt={section.alt ?? ""}
                                                         width={1200}
-                                                        height={800}
+                                                        height={section.width && section.height ? Math.round((1200 * section.height) / section.width) : 800}
                                                         className={styles.image}
                                                         style={section.style ? Object.fromEntries(section.style.split(";").filter(Boolean).map(s => { const [k, v] = s.split(":").map(x => x.trim()); return [k, v]; })) : undefined}
                                                     />
@@ -199,7 +202,7 @@ export default function ProjectPage({ project, exhibitions }: ProjectProps) {
                                         case "video":
                                             return (
                                                 <div key={idx} className={`${styles[section.size]} ${styles.videoSection}`}>
-                                                    <div className={styles.frame}><ResponsiveVideo src={section.src || ""} controls={section.controls} poster={section.poster} /></div>
+                                                    <div className={styles.frame}><ResponsiveVideo src={section.src || ""} controls={section.controls} poster={section.poster} aspect={section.width && section.height ? `${section.width} / ${section.height}` : undefined} /></div>
                                                 </div>
                                             );
                                         case "placeholder":

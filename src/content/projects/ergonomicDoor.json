@@ -68,6 +68,8 @@
           "type": "image",
           "size": "t2",
           "src": "/media/ergonomicDoor/flowchart.webp",
+          "width": 1985,
+          "height": 1094,
           "alt": "A diagram of the problem in three branches. The door, with its dimensions, weight and material. The human, with the status of the classroom, interaction with the door and attendance. The environment, with temperature, wet hands, pressure difference, humidity and climate control"
         }
       ]
@@ -97,12 +99,16 @@
           "type": "image",
           "size": "t",
           "src": "/media/ergonomicDoor/code.webp",
+          "width": 1343,
+          "height": 702,
           "alt": "A snapshot of the genetic algorithm’s code in the Excel macro editor"
         },
         {
           "type": "image",
           "size": "t",
           "src": "/media/ergonomicDoor/fitness.webp",
+          "width": 1303,
+          "height": 580,
           "alt": "The output of one run. A table of doors with their height, width, thickness and material, and a chart of the fitness function levelling off over the generations"
         }
       ]

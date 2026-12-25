@@ -4,7 +4,7 @@
   "year": 2016,
   "tags": [
     "Simulation",
-    "Python",
+    "Digital",
     "Engineering",
     "Creative Technology"
   ],
@@ -69,6 +69,8 @@
           "type": "image",
           "size": "t2",
           "src": "/media/nozzleDesign/mach.webp",
+          "width": 960,
+          "height": 720,
           "alt": "Contours of Mach number in a conical nozzle. Blue at the throat, running through green and yellow to red at the exit"
         }
       ]
@@ -98,12 +100,16 @@
           "type": "image",
           "size": "t",
           "src": "/media/nozzleDesign/pressure.webp",
+          "width": 960,
+          "height": 720,
           "alt": "Contours of static pressure in the same nozzle. Red at the inlet, falling to blue along the length"
         },
         {
           "type": "image",
           "size": "t",
           "src": "/media/nozzleDesign/mach_plot.webp",
+          "width": 960,
+          "height": 720,
           "alt": "A graph of Mach number against position along the nozzle, rising from below one to above three"
         }
       ]

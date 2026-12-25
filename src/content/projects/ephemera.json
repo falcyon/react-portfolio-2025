@@ -4,8 +4,8 @@
   "year": 2025,
   "tags": [
     "Physical",
-    "Arduino",
-    "Robotics",
+    "Engineering",
+    "Physical Computing",
     "Art",
     "Creative Technology"
   ],
@@ -31,7 +31,9 @@
         {
           "type": "video",
           "size": "h",
-          "src": "/media/ephemera/ephemera.mp4"
+          "src": "/media/ephemera/ephemera.mp4",
+          "width": 800,
+          "height": 800
         }
       ]
     },
@@ -40,7 +42,9 @@
         {
           "type": "image",
           "size": "t",
-          "src": "/media/ephemera/teaser.webp"
+          "src": "/media/ephemera/teaser.webp",
+          "width": 2160,
+          "height": 3840
         },
         {
           "type": "text",
@@ -53,6 +57,8 @@
           "type": "image",
           "size": "t",
           "src": "/media/ephemera/IMG_20250516_195143480.jpg",
+          "width": 4096,
+          "height": 3072,
           "alt": ""
         }
       ]
@@ -81,6 +87,8 @@
           "type": "image",
           "size": "t2",
           "src": "/media/ephemera/currents_wall.webp",
+          "width": 2400,
+          "height": 1600,
           "alt": "Ephemera glowing on a dark wall at Currents New Media in Santa Fe, its label lit beside it"
         }
       ]
@@ -91,18 +99,24 @@
           "type": "image",
           "size": "t",
           "src": "/media/ephemera/currents_visitor.webp",
+          "width": 2000,
+          "height": 1333,
           "alt": "A visitor in silhouette reads the label beside the glowing piece"
         },
         {
           "type": "image",
           "size": "t",
           "src": "/media/ephemera/currents_mist.webp",
+          "width": 2000,
+          "height": 1333,
           "alt": "The enclosure filled with lit mist, on its pedestal"
         },
         {
           "type": "image",
           "size": "t",
           "src": "/media/ephemera/currents_copper.webp",
+          "width": 2000,
+          "height": 1333,
           "alt": "The mist drawn back, the copper plate dark inside the enclosure"
         }
       ]
@@ -132,6 +146,8 @@
           "type": "image",
           "size": "t2",
           "src": "/media/ephemera/DSC01543.JPG",
+          "width": 6192,
+          "height": 4128,
           "alt": "Installation on gallery wall with artist statement"
         }
       ]
@@ -142,18 +158,24 @@
           "type": "image",
           "size": "t",
           "src": "/media/ephemera/DSC01485.JPG",
+          "width": 6192,
+          "height": 4128,
           "alt": "Copper plate visible through condensation on glass"
         },
         {
           "type": "image",
           "size": "t",
           "src": "/media/ephemera/IMG_20250515_195902604_HDR.jpg",
+          "width": 4096,
+          "height": 3072,
           "alt": "Audience member comparing the piece to a Rothko painting"
         },
         {
           "type": "image",
           "size": "t",
           "src": "/media/ephemera/DSC01481.JPG",
+          "width": 6192,
+          "height": 4128,
           "alt": "Front view of installation mounted on gallery wall"
         }
       ]
@@ -175,6 +197,8 @@
           "type": "image",
           "size": "t",
           "src": "/media/ephemera/IMG_20250428_204705929_HDR.jpg",
+          "width": 4096,
+          "height": 3072,
           "alt": "Leffin 2025 engraved on the enclosure"
         },
         {
@@ -188,6 +212,8 @@
           "type": "image",
           "size": "t",
           "src": "/media/ephemera/IMG_20250428_171238_093.webp",
+          "width": 1080,
+          "height": 1920,
           "alt": ""
         }
       ]
@@ -198,24 +224,32 @@
           "type": "image",
           "size": "q",
           "src": "/media/ephemera/IMG_0204.JPG",
+          "width": 1242,
+          "height": 1242,
           "alt": "Motor controller, inductor, and microcontroller"
         },
         {
           "type": "video",
           "size": "q",
           "src": "/media/ephemera/mist_suction_mechanism.mp4",
+          "width": 800,
+          "height": 800,
           "alt": ""
         },
         {
           "type": "image",
           "size": "q",
           "src": "/media/ephemera/IMG_20250413_161904426.jpg",
+          "width": 3072,
+          "height": 3072,
           "alt": "Enclosure being assembled in the workshop"
         },
         {
           "type": "video",
           "size": "q",
           "src": "/media/ephemera/pComp_prototype.mp4",
+          "width": 800,
+          "height": 800,
           "alt": "Physical computing prototype"
         }
       ]

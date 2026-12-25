@@ -6,8 +6,6 @@
     "Physical",
     "AI/ML",
     "Interactive",
-    "Python",
-    "Computer Vision",
     "Art",
     "Creative Technology"
   ],
@@ -40,6 +38,8 @@
           "type": "video",
           "size": "t",
           "src": "/media/notesToSelf/live.mp4",
+          "width": 720,
+          "height": 1280,
           "alt": "Notes from self video of user interacting with their clone"
         }
       ]
@@ -61,6 +61,8 @@
           "type": "video",
           "size": "t2",
           "src": "/media/notesToSelf/deepfake_multi.mp4",
+          "width": 800,
+          "height": 800,
           "alt": "Deepfake video"
         },
         {
@@ -85,6 +87,8 @@
           "type": "image",
           "size": "f",
           "src": "/media/notesToSelf/Models Representation.webp",
+          "width": 4075,
+          "height": 1818,
           "alt": "Models Representation"
         }
       ]
@@ -106,12 +110,16 @@
           "type": "image",
           "size": "t",
           "src": "/media/notesToSelf/paperPrototype.webp",
+          "width": 1590,
+          "height": 1214,
           "alt": "Paper Prototype"
         },
         {
           "type": "image",
           "size": "t",
           "src": "/media/notesToSelf/Narrative.webp",
+          "width": 2551,
+          "height": 2108,
           "alt": "Narrative"
         },
         {
@@ -172,6 +180,8 @@
           "type": "video",
           "size": "t",
           "src": "/media/notesToSelf/voices_subtitles.mp4",
+          "width": 800,
+          "height": 800,
           "alt": "Voices video"
         }
       ]

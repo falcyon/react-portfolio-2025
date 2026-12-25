@@ -3,9 +3,9 @@
   "slug": "dualLayer",
   "year": 2025,
   "tags": [
-    "Design",
     "Product Design",
-    "AI/ML"
+    "AI/ML",
+    "Design"
   ],
   "description": "A new interaction model for proactive AI.",
   "thumbnail": "/media/dualLayer/thumbnail.mp4",
@@ -20,6 +20,8 @@
           "type": "video",
           "size": "f",
           "src": "/media/dualLayer/film_layers.mp4",
+          "width": 2400,
+          "height": 1350,
           "poster": "/media/dualLayer/film_layers_poster.webp",
           "alt": "The advisor opens the AI layer with one key and asks a question. The AI makes a card in the chat. The advisor adds it, the card moves up into the row on the page, and the layer closes"
         }
@@ -142,6 +144,8 @@
           "type": "video",
           "size": "t2",
           "src": "/media/dualLayer/film_model.mp4",
+          "width": 1600,
+          "height": 1200,
           "poster": "/media/dualLayer/film_model_poster.webp",
           "alt": "The primary interface and the AI layer in front of it. A conversation runs on the AI layer, starting with the person, each new line pushing the earlier ones up. The AI makes elements on its own layer, and one is moved back onto the primary interface where it would sit"
         }
@@ -176,6 +180,8 @@
           "type": "image",
           "size": "h",
           "src": "/media/dualLayer/chat_bar.webp",
+          "width": 1600,
+          "height": 1800,
           "alt": "The dashboard twice, one above the other. With the chat bar at the top, under the title, everything below it is pushed down. With the chat bar at the bottom nothing moves"
         }
       ]
@@ -194,6 +200,8 @@
           "type": "image",
           "size": "h",
           "src": "/media/dualLayer/ai_mark.webp",
+          "width": 1890,
+          "height": 498,
           "alt": "The end of the card row. The card the AI made, Invested in Nvidia, carries a small white ring of dots in its corner. The cards beside it do not"
         }
       ]

@@ -3,10 +3,11 @@
   "slug": "jour",
   "year": 2026,
   "tags": [
-    "Design",
     "Product Design",
     "AI/ML",
-    "Web"
+    "Digital",
+    "Software",
+    "Design"
   ],
   "description": "A workspace where a person and an AI agent share one screen.",
   "thumbnail": "/media/jour/thumbnail.mp4",
@@ -21,6 +22,8 @@
           "type": "image",
           "size": "f",
           "src": "/media/jour/screen_work.webp",
+          "width": 2400,
+          "height": 1500,
           "alt": "The Jour workspace with to-dos, a status page the agent made, a drawing and a chart"
         }
       ]
@@ -91,6 +94,8 @@
           "type": "image",
           "size": "t2",
           "src": "/media/jour/concept_norm.webp",
+          "width": 2400,
+          "height": 1560,
           "alt": "A document with a chat sidebar. The user types into the panel and the agent stands outside the screen"
         }
       ]
@@ -146,6 +151,8 @@
           "type": "video",
           "size": "t2",
           "src": "/media/jour/film_answers.mp4",
+          "width": 2400,
+          "height": 1500,
           "poster": "/media/jour/film_answers_poster.webp",
           "alt": "A person selects a to-do and asks where it stands, and a page opens. They ask for the times and a chart draws itself. They say the insurance is renewed and the to-do ticks itself off"
         }
@@ -166,6 +173,8 @@
           "type": "video",
           "size": "t2",
           "src": "/media/jour/film_shared.mp4",
+          "width": 1600,
+          "height": 1200,
           "poster": "/media/jour/film_shared_poster.webp",
           "alt": "One screen with the user and the agent below it. The user ticks a to-do. The agent marks the next one and queues a card for it. The user types a reply in the conversation, and then the agent writes into the page"
         }
@@ -200,6 +209,8 @@
           "type": "image",
           "size": "t2",
           "src": "/media/jour/concept_fact.webp",
+          "width": 3200,
+          "height": 1280,
           "alt": "One fact as a line of text, and a tree of nodes with the fact linking two of them"
         }
       ]
@@ -230,6 +241,8 @@
           "type": "video",
           "size": "t2",
           "src": "/media/jour/film_grid.mp4",
+          "width": 2400,
+          "height": 1200,
           "poster": "/media/jour/film_grid_poster.webp",
           "alt": "Widgets on a grid of cells. A new widget marks its cells and lands on them, and the widgets already there move to make room"
         }
@@ -250,6 +263,8 @@
           "type": "image",
           "size": "t2",
           "src": "/media/jour/screen_chat.webp",
+          "width": 2400,
+          "height": 1500,
           "alt": "The conversation open as a second layer over the workspace, with queued cards beside it"
         }
       ]

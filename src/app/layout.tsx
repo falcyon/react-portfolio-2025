@@ -6,6 +6,7 @@ import UmamiOptOut from "@/components/UmamiOptOut";
 import UmamiLoader from "@/components/UmamiLoader";
 import ScrollTracker from "@/components/ScrollTracker";
 import Footer from "@/components/Footer";
+import PageTransitions from "@/components/PageTransitions";
 import aboutData from "@/content/about.json";
 
 import { SpeedInsights } from "@vercel/speed-insights/next"
@@ -95,6 +96,7 @@ export default function RootLayout({
         <div id="main-content" style={{ position: "relative", minHeight: "100vh", backgroundColor: "var(--background)", paddingBottom: "var(--space-xl)" }}>
           {children}
         </div>
+        <PageTransitions />
         <Footer />
         <SpeedInsights />
         <Analytics />

@@ -3,9 +3,9 @@
   "slug": "aiInsights",
   "year": 2025,
   "tags": [
-    "Design",
     "Product Design",
-    "AI/ML"
+    "AI/ML",
+    "Design"
   ],
   "description": "An AI-powered recommendation engine for the COO office.",
   "thumbnail": "/media/aiInsights/thumbnail.mp4",
@@ -21,6 +21,8 @@
           "type": "video",
           "size": "f",
           "src": "/media/aiInsights/film_chat_flow.mp4",
+          "width": 2400,
+          "height": 1350,
           "poster": "/media/aiInsights/film_chat_flow_poster.webp",
           "alt": "One chat bar under an open card. A question about the card is typed, and it moves into the card with its answer while the card grows and scrolls. A question about something else gets its answer outside the card, above the bar, with a tick and a cross beside it. The tick is clicked, and in one move the card goes back into the grid and the card the question belongs to opens"
         }
@@ -82,6 +84,8 @@
           "type": "video",
           "size": "h",
           "src": "/media/aiInsights/film_brief.mp4",
+          "width": 2400,
+          "height": 1140,
           "poster": "/media/aiInsights/film_brief_poster.webp",
           "alt": "Before, 20+ dashboards pass through an analyst, a deck and a review and reach the executive in 8 to 19 days. After, one card goes straight to the executive"
         }
@@ -148,6 +152,8 @@
           "type": "video",
           "size": "t2",
           "src": "/media/aiInsights/film_cards.mp4",
+          "width": 2400,
+          "height": 1350,
           "poster": "/media/aiInsights/film_cards_poster.webp",
           "alt": "The Actions page with six cards in a grid and a plus after them. The Revenue Concentration Risk Alert card is clicked and opens in place of the grid, with its finding and a breakdown written inside it"
         }
@@ -168,6 +174,8 @@
           "type": "video",
           "size": "t2",
           "src": "/media/aiInsights/film_self_serve.mp4",
+          "width": 2400,
+          "height": 1350,
           "poster": "/media/aiInsights/film_self_serve_poster.webp",
           "alt": "The plus is clicked and opens an empty card. A question, what is total revenue by country, is typed in the chat bar and the card is written. A click on Actions puts the card back in the grid as Total Revenue by Country, with the plus after it"
         }
@@ -199,6 +207,8 @@
           "type": "video",
           "size": "t2",
           "src": "/media/aiInsights/film_chat_flow.mp4",
+          "width": 2400,
+          "height": 1350,
           "poster": "/media/aiInsights/film_chat_flow_poster.webp",
           "alt": "One chat bar under an open card. A question about the card is typed, and it moves into the card with its answer while the card grows and scrolls. A question about something else gets its answer outside the card, above the bar, with a tick and a cross beside it. The tick is clicked, and in one move the card goes back into the grid and the card the question belongs to opens"
         }
@@ -219,6 +229,8 @@
           "type": "video",
           "size": "t2",
           "src": "/media/aiInsights/film_artifacts.mp4",
+          "width": 2400,
+          "height": 1350,
           "poster": "/media/aiInsights/film_artifacts_poster.webp",
           "alt": "A question is asked and a bar chart is written into the card as an artifact. A second question asks for the 35% threshold to be added. The chart moves down to the newest place in the card and its header reads Version 2 of 2. The arrows are clicked to go back to version 1 and forward to version 2"
         }

@@ -11,6 +11,7 @@ import styles from "./ProjectsGrid.module.css";
 import cardStyles from "./Card.module.css";
 import CardName from "./CardName";
 import { GROUPS, HIDDEN_TAGS, TAG_ORDER } from "@/data/groups";
+import { transitionState } from "./PageTransitions";
 
 const FLIP_DURATION = 450; // ms — matches --duration-slow
 
@@ -126,7 +127,7 @@ function GridCard({
 
   const thumbnailContent = (
     <>
-      <div className={`${cardStyles.thumbnailWrap} ${mediaLoaded ? cardStyles.thumbnailWrapLoaded : ""} ${project.locked ? cardStyles.thumbnailWrapLocked : ""}`}>
+      <div data-vt-thumb className={`${cardStyles.thumbnailWrap} ${mediaLoaded ? cardStyles.thumbnailWrapLoaded : ""} ${project.locked ? cardStyles.thumbnailWrapLocked : ""}`}>
         {showVideo && (
           <video
             ref={videoRef}
@@ -169,7 +170,7 @@ function GridCard({
   );
 
   return (
-    <div ref={cardRef} className={cardStyles.card}>
+    <div ref={cardRef} className={cardStyles.card} data-vt-card data-slug={project.slug}>
       {project.locked ? (
         <div
           className={`${cardStyles.cardLink} ${cardStyles.cardLocked}`}
@@ -373,6 +374,9 @@ export default function ProjectsGrid({
     const grid = gridRef.current;
     if (!grid) return;
 
+    // Coming back from a project, the page transition brings the whole grid in: no entrance of its own
+    if (transitionState.returnSlug) return;
+
     const cards: HTMLDivElement[] = [];
     cardRefs.current.forEach((el) => cards.push(el));
     if (cards.length === 0) return;
@@ -427,27 +431,38 @@ export default function ProjectsGrid({
       if (!currentSlugs.has(slug)) addExitClone(slug, oldRect);
     });
 
-    // Categorize remaining cards: moved (exit + enter) vs new (enter only)
+    // The cards that stay: new ones fade in, the ones whose place changed slide to it
     const entering: HTMLDivElement[] = [];
+    const moving: HTMLDivElement[] = [];
     cardRefs.current.forEach((el, slug) => {
       const oldRect = snap.positions.get(slug);
       if (!oldRect) {
-        // New card — enter animation
         entering.push(el);
         return;
       }
-      // Existing card — check if it moved
       const newRect = el.getBoundingClientRect();
-      if (Math.abs(oldRect.left - newRect.left) > 1 || Math.abs(oldRect.top - newRect.top) > 1) {
-        // Moved — exit clone at old position, enter at new position
-        addExitClone(slug, oldRect);
-        entering.push(el);
+      const dx = oldRect.left - newRect.left;
+      const dy = oldRect.top - newRect.top;
+      if (Math.abs(dx) > 1 || Math.abs(dy) > 1) {
+        // Start where it was
+        el.style.transition = "none";
+        el.style.transform = `translate(${dx}px, ${dy}px)`;
+        moving.push(el);
       }
     });
 
     // Set initial states before reflow
     prepareReveal(entering);
     void grid.offsetHeight;
+
+    for (const el of moving) {
+      el.style.transition = `transform ${FLIP_DURATION}ms cubic-bezier(0.3, 0, 0.1, 1)`;
+      el.style.transform = "";
+      pendingCleanups.current.push(() => {
+        el.style.transition = "";
+        el.style.transform = "";
+      });
+    }
 
     // Start transitions
     const EXIT_STAGGER = 60; // ms between each exit clone

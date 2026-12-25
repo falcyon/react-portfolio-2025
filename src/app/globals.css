@@ -12,7 +12,7 @@
 }
 
 html {
-  background-color: var(--accent);
+  background-color: var(--background);
 }
 
 body {
@@ -27,3 +27,87 @@ body {
   -webkit-text-size-adjust: 100%;
   transition: color 0.4s ease;
 }
+
+/* ── Page transitions ──────────────────────────────────────
+   Driven by components/PageTransitions.tsx, which sets data-vt (page, open, close) on <html> while a
+   transition runs. Without View Transitions, or with reduced motion, pages change at once. */
+
+::view-transition {
+  background: var(--background);
+}
+
+[data-site-nav] {
+  view-transition-name: site-nav;
+}
+
+/* The nav is the same on every page: show the live one and let its marker slide by itself */
+::view-transition-old(site-nav) {
+  display: none;
+}
+
+::view-transition-new(site-nav) {
+  animation: none;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  ::view-transition-group(*) {
+    animation-duration: 340ms;
+    animation-timing-function: cubic-bezier(0.3, 0, 0.1, 1);
+  }
+
+  ::view-transition-old(root) {
+    animation: 150ms ease both vt-out;
+  }
+
+  ::view-transition-new(root) {
+    animation: 260ms ease 90ms both vt-in;
+  }
+
+  html[data-vt="page"]::view-transition-old(root) {
+    animation-name: vt-out-fwd;
+  }
+
+  html[data-vt="page"]::view-transition-new(root) {
+    animation-name: vt-in-fwd;
+  }
+
+  html[data-vt="page"][data-vt-dir="back"]::view-transition-old(root) {
+    animation-name: vt-out-back;
+  }
+
+  html[data-vt="page"][data-vt-dir="back"]::view-transition-new(root) {
+    animation-name: vt-in-back;
+  }
+
+  /* A project opening: the view goes into the card that was clicked, and the project is what is inside it.
+     --vt-x and --vt-y are the middle of that card, set by PageTransitions. */
+  html[data-vt="open"]::view-transition-old(root) {
+    transform-origin: var(--vt-x, 50%) var(--vt-y, 50%);
+    animation: 320ms cubic-bezier(0.5, 0, 0.75, 0.4) both vt-zoom-into;
+  }
+
+  html[data-vt="open"]::view-transition-new(root) {
+    animation: 280ms cubic-bezier(0.2, 0.7, 0.2, 1) 230ms both vt-arrive;
+  }
+
+  /* Closing: the project falls back, and the grid comes in from close up around its card */
+  html[data-vt="close"]::view-transition-old(root) {
+    animation: 180ms ease both vt-fall-back;
+  }
+
+  html[data-vt="close"]::view-transition-new(root) {
+    transform-origin: var(--vt-x, 50%) var(--vt-y, 50%);
+    animation: 380ms cubic-bezier(0.2, 0.7, 0.2, 1) 140ms both vt-zoom-out-of;
+  }
+}
+
+@keyframes vt-out { to { opacity: 0; } }
+@keyframes vt-in { from { opacity: 0; } }
+@keyframes vt-out-fwd { to { opacity: 0; transform: translateX(-18px); } }
+@keyframes vt-in-fwd { from { opacity: 0; transform: translateX(18px); } }
+@keyframes vt-out-back { to { opacity: 0; transform: translateX(18px); } }
+@keyframes vt-in-back { from { opacity: 0; transform: translateX(-18px); } }
+@keyframes vt-zoom-into { 45% { opacity: 1; } to { opacity: 0; transform: scale(3.2); } }
+@keyframes vt-arrive { from { opacity: 0; transform: scale(0.94); } }
+@keyframes vt-fall-back { to { opacity: 0; transform: scale(0.94); } }
+@keyframes vt-zoom-out-of { from { opacity: 0; transform: scale(2.6); } 40% { opacity: 1; } }

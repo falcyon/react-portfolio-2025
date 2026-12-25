@@ -4,7 +4,8 @@
   "year": 2017,
   "tags": [
     "Physical",
-    "Robotics",
+    "Engineering",
+    "Physical Computing",
     "Creative Technology"
   ],
   "description": "An MAV for military use.",
@@ -37,6 +38,8 @@
           "type": "image",
           "size": "f",
           "src": "/media/humbleBee/hero.webp",
+          "width": 2800,
+          "height": 1400,
           "alt": "Humble Bee. A black rounded body with a two-blade rotor above it and a second rotor below"
         }
       ]
@@ -96,6 +99,8 @@
           "type": "image",
           "size": "h",
           "src": "/media/humbleBee/cutaway.webp",
+          "width": 2800,
+          "height": 1400,
           "alt": "The drone with a clear shell. The battery blocks, the circuit boards and the motor sit inside, between the top and bottom rotors"
         }
       ]
@@ -125,12 +130,16 @@
           "type": "image",
           "size": "t",
           "src": "/media/humbleBee/concept_swivel.webp",
+          "width": 524,
+          "height": 418,
           "alt": "Concept 1, the swivel wing craft"
         },
         {
           "type": "image",
           "size": "t",
           "src": "/media/humbleBee/concept_unicopter.webp",
+          "width": 513,
+          "height": 446,
           "alt": "Concept 2, the unicopter"
         }
       ]
@@ -152,6 +161,8 @@
           "type": "image",
           "size": "h",
           "src": "/media/humbleBee/6.webp",
+          "width": 1881,
+          "height": 1011,
           "alt": "The design process in three stages. Preliminary design with initial sizing, conceptual design with body size, rotor, mass, shape and battery power, and detailed design with structure, controls and subsystems, each repeated until it converges"
         },
         {
@@ -171,6 +182,8 @@
           "type": "image",
           "size": "h",
           "src": "/media/humbleBee/board.webp",
+          "width": 1080,
+          "height": 1082,
           "alt": "Two whiteboards covered with the equations of motion and sketches of the rotor"
         }
       ]
@@ -200,12 +213,16 @@
           "type": "image",
           "size": "t",
           "src": "/media/humbleBee/iter1_front.webp",
+          "width": 479,
+          "height": 372,
           "alt": "First iteration, front view"
         },
         {
           "type": "image",
           "size": "t",
           "src": "/media/humbleBee/iter1_top.webp",
+          "width": 442,
+          "height": 386,
           "alt": "First iteration, top view"
         }
       ]
@@ -227,12 +244,16 @@
           "type": "image",
           "size": "t",
           "src": "/media/humbleBee/iter2_layout.webp",
+          "width": 497,
+          "height": 499,
           "alt": "Second iteration, the layout of the parts seen from above"
         },
         {
           "type": "image",
           "size": "t",
           "src": "/media/humbleBee/iter2_stack.webp",
+          "width": 600,
+          "height": 493,
           "alt": "Second iteration, the battery blocks and boards stacked round the motor"
         },
         {
@@ -252,6 +273,8 @@
           "type": "image",
           "size": "t2",
           "src": "/media/humbleBee/flow.webp",
+          "width": 976,
+          "height": 422,
           "alt": "Flow simulation of the second iteration in forward flight. Streamlines pass over and under the body, coloured by pressure"
         },
         {
@@ -289,12 +312,16 @@
           "type": "image",
           "size": "t",
           "src": "/media/humbleBee/prop_method.webp",
+          "width": 663,
+          "height": 821,
           "alt": "The propeller method. The blade is broken into elements, the induced velocity is iterated for each one, airfoils are chosen, and thrust and torque are summed before the blade is drawn in CAD"
         },
         {
           "type": "image",
           "size": "t",
           "src": "/media/humbleBee/prop_sections.webp",
+          "width": 465,
+          "height": 556,
           "alt": "The airfoil sections of the blade from root to tip"
         }
       ]
@@ -305,18 +332,24 @@
           "type": "image",
           "size": "t",
           "src": "/media/humbleBee/prop_thrust.webp",
+          "width": 600,
+          "height": 371,
           "alt": "Thrust per element against radius"
         },
         {
           "type": "image",
           "size": "t",
           "src": "/media/humbleBee/prop_torque.webp",
+          "width": 600,
+          "height": 371,
           "alt": "Torque per element against radius"
         },
         {
           "type": "image",
           "size": "t",
           "src": "/media/humbleBee/prop_clcd.webp",
+          "width": 556,
+          "height": 344,
           "alt": "Lift to drag ratio against radius"
         }
       ]
@@ -338,6 +371,8 @@
           "type": "image",
           "size": "t2",
           "src": "/media/humbleBee/exploded.webp",
+          "width": 2800,
+          "height": 1400,
           "alt": "Exploded view. The shell, the two rotors, the mounting ring, the battery blocks and the circuit boards"
         },
         {
@@ -378,12 +413,16 @@
           "type": "image",
           "size": "t",
           "src": "/media/humbleBee/ctrl_pd.webp",
+          "width": 366,
+          "height": 586,
           "alt": "PD controller. Angular displacement against time for pitch (red), roll (green) and yaw (blue)"
         },
         {
           "type": "image",
           "size": "t",
           "src": "/media/humbleBee/ctrl_pid.webp",
+          "width": 410,
+          "height": 631,
           "alt": "PID controller. Angular displacement against time for pitch (red), roll (green) and yaw (blue)"
         }
       ]

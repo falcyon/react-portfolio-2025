@@ -3,9 +3,10 @@
   "slug": "biosthira",
   "year": 2022,
   "tags": [
-    "Design",
     "Branding",
-    "Web"
+    "Digital",
+    "Software",
+    "Design"
   ],
   "description": "A marketing website for a sustainability company where leaves fall as you scroll and everything breathes with the viewport.",
   "thumbnail": "/media/biosthira/ScrollBasedTreeLeavesAnimation.mp4",
@@ -29,6 +30,8 @@
           "type": "video",
           "size": "h",
           "src": "/media/biosthira/biosthira_laptop.mp4",
+          "width": 1920,
+          "height": 1080,
           "alt": "The Biosthira website hero section with animated leaves and scroll-driven logo"
         }
       ]
@@ -58,6 +61,8 @@
           "type": "video",
           "size": "t",
           "src": "/media/biosthira/ScrollBasedTreeLeavesAnimation.mp4",
+          "width": 1080,
+          "height": 1080,
           "alt": "Leaves falling with organic sway as the user scrolls through the page"
         },
         {
@@ -94,6 +99,8 @@
           "type": "image",
           "size": "t",
           "src": "/media/biosthira/Biosthira_Mobile_Screenshot.png",
+          "width": 705,
+          "height": 1438,
           "alt": "Mobile view of the Biosthira website"
         }
       ]

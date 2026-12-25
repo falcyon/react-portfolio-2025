@@ -6,10 +6,9 @@
     "Physical",
     "Interactive",
     "Performance",
-    "Arduino",
+    "Engineering",
+    "Physical Computing",
     "AI/ML",
-    "Python",
-    "Robotics",
     "Art",
     "Creative Technology"
   ],
@@ -42,6 +41,8 @@
           "type": "image",
           "size": "h",
           "src": "/media/palimpsest/DSC_0055.webp",
+          "width": 4608,
+          "height": 3072,
           "alt": "Macro detail of threads knotted together at an intersection point inside the frame"
         }
       ]
@@ -52,6 +53,8 @@
           "type": "video",
           "size": "t2",
           "src": "/media/palimpsest/perf1.mp4",
+          "width": 1920,
+          "height": 1080,
           "alt": "Performance documentation showing the conversation and thread placement process"
         },
         {
@@ -69,12 +72,16 @@
           "type": "video",
           "size": "h",
           "src": "/media/palimpsest/2ndInstall.mp4",
+          "width": 800,
+          "height": 800,
           "alt": "The second performance at Grace Exhibition Space, showing the full frame"
         },
         {
           "type": "video",
           "size": "h",
           "src": "/media/palimpsest/SecondPerformance_AlternateView_1080p.mp4",
+          "width": 1080,
+          "height": 1080,
           "alt": "The Palimpsest installation filling a room with colorful threads over the course of an evening"
         }
       ]
@@ -96,6 +103,8 @@
           "type": "video",
           "size": "h",
           "src": "/media/palimpsest/Conversations_Rotation.mp4",
+          "width": 800,
+          "height": 800,
           "alt": "3D visualization of conversations mapped as vectors rotating in latent space"
         },
         {
@@ -120,6 +129,8 @@
           "type": "image",
           "size": "h",
           "src": "/media/palimpsest/colors.webp",
+          "width": 766,
+          "height": 574,
           "alt": "Six colored thread spools arranged in a 3D-printed holder, viewed from above"
         }
       ]
@@ -130,6 +141,8 @@
           "type": "video",
           "size": "t2",
           "src": "/media/palimpsest/palimpsest2.mp4",
+          "width": 1422,
+          "height": 800,
           "alt": "The spool mechanism selecting a color, unwinding thread, and dispensing it for placement"
         },
         {
@@ -158,18 +171,24 @@
           "type": "image",
           "size": "t",
           "src": "/media/palimpsest/Asset_3-100.webp",
+          "width": 2950,
+          "height": 3818,
           "alt": "Event poster featuring colorful threads against a black background"
         },
         {
           "type": "image",
           "size": "t",
           "src": "/media/palimpsest/Asset_2-100.webp",
+          "width": 2949,
+          "height": 3818,
           "alt": "Event poster featuring the custom PCB designed for the installation"
         },
         {
           "type": "image",
           "size": "t",
           "src": "/media/palimpsest/Asset_5-100.webp",
+          "width": 2949,
+          "height": 3818,
           "alt": "Event poster with the dictionary definition of palimpsest overlaid on scattered pages"
         }
       ]
@@ -187,6 +206,8 @@
           "type": "image",
           "size": "t2",
           "src": "/media/palimpsest/1.webp",
+          "width": 5184,
+          "height": 3456,
           "alt": "A participant converses into a microphone while Leffin places threads inside the metal cube frame"
         }
       ]
@@ -197,12 +218,16 @@
           "type": "video",
           "size": "h",
           "src": "/media/palimpsest/FirstPerformance_Conversation_1080p.mp4",
+          "width": 1920,
+          "height": 1080,
           "alt": "A full conversation from the first performance"
         },
         {
           "type": "image",
           "size": "h",
           "src": "/media/palimpsest/D7CE5764-B4B0-49DA-A2EE-97E85D98C300_1_105_c.webp",
+          "width": 1024,
+          "height": 768,
           "alt": "Leffin inside the metal frame placing threads while a participant converses at the desk"
         }
       ]
@@ -213,18 +238,24 @@
           "type": "image",
           "size": "t",
           "src": "/media/palimpsest/IMG_20230516_190346.webp",
+          "width": 3000,
+          "height": 4000,
           "alt": "Leffin reaching up to adjust the thread mechanism during a live performance"
         },
         {
           "type": "image",
           "size": "t",
           "src": "/media/palimpsest/IMG_20230516_202601.webp",
+          "width": 3000,
+          "height": 4000,
           "alt": "The dense web of colorful threads filling the installation frame after many conversations"
         },
         {
           "type": "image",
           "size": "t",
           "src": "/media/palimpsest/72601E85-E74F-40BE-9282-874594B6F0C2_1_105_c.webp",
+          "width": 768,
+          "height": 1024,
           "alt": "View from inside the installation showing cascading threads, the acrylic model, and the control system"
         }
       ]
@@ -235,18 +266,24 @@
           "type": "image",
           "size": "t",
           "src": "/media/palimpsest/IMG_20230516_212503.webp",
+          "width": 3456,
+          "height": 4608,
           "alt": "Gallery view showing the exhibition label and visitors exploring the installation at Parsons"
         },
         {
           "type": "image",
           "size": "t",
           "src": "/media/palimpsest/IMG_20230517_122055.webp",
+          "width": 3000,
+          "height": 4000,
           "alt": "Looking up inside the frame at the dense colorful web of accumulated threads"
         },
         {
           "type": "image",
           "size": "t",
           "src": "/media/palimpsest/FirstPerformanceFinalPic.webp",
+          "width": 2900,
+          "height": 3867,
           "alt": "The metal cube frame after the first performance, threads accumulated from hours of conversation"
         }
       ]
@@ -279,12 +316,16 @@
           "type": "image",
           "size": "h",
           "src": "/media/palimpsest/362066692_1160505334657697_9109015594764224430_n.webp",
+          "width": 1440,
+          "height": 963,
           "alt": ""
         },
         {
           "type": "image",
           "size": "h",
           "src": "/media/palimpsest/353575079_221884570695035_2364049287337248655_n.webp",
+          "width": 1440,
+          "height": 948,
           "alt": ""
         }
       ]

@@ -3,8 +3,7 @@
   "slug": "bitByBit",
   "year": 2021,
   "tags": [
-    "p5.js",
-    "Web",
+    "Digital",
     "Art"
   ],
   "description": "Digital art visualizing the passage of time in binary.",
@@ -28,6 +27,8 @@
           "type": "video",
           "size": "h",
           "src": "/media/bitByBit/bitbybit.mp4",
+          "width": 720,
+          "height": 720,
           "alt": "Bit by Bit Video"
         }
       ]

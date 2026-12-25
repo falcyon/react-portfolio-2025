@@ -67,6 +67,8 @@
           "type": "image",
           "size": "t2",
           "src": "/media/digiValidator/word_report.webp",
+          "width": 1212,
+          "height": 850,
           "alt": "One audit report as a Word document. Two pages of empty fields for report details, schedule, platforms and file sources"
         }
       ]
@@ -96,6 +98,8 @@
           "type": "image",
           "size": "t2",
           "src": "/media/digiValidator/phase1.webp",
+          "width": 1498,
+          "height": 759,
           "alt": "Phase 1. The Word report emulated in Excel, with the same fields laid out on one sheet"
         }
       ]
@@ -126,6 +130,8 @@
           "type": "image",
           "size": "t2",
           "src": "/media/digiValidator/final.webp",
+          "width": 1268,
+          "height": 862,
           "alt": "The final design. A list of reports on the left, and one report’s details on the right under tabs for checkpoints, code, attachments, change log and audit log"
         }
       ]

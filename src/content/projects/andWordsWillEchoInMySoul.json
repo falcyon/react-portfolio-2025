@@ -6,8 +6,6 @@
     "Physical",
     "AI/ML",
     "Interactive",
-    "Python",
-    "Computer Vision",
     "Art",
     "Creative Technology"
   ],
@@ -33,6 +31,8 @@
           "type": "video",
           "size": "h",
           "src": "/media/andWordsWillEchoInMySoul/LUMA_peopleInteracting.mp4",
+          "width": 1422,
+          "height": 800,
           "alt": "LUMA Festival projection"
         }
       ]
@@ -43,12 +43,16 @@
           "type": "video",
           "size": "t",
           "src": "/media/andWordsWillEchoInMySoul/insecurityMirror.mp4",
+          "width": 800,
+          "height": 800,
           "alt": ""
         },
         {
           "type": "image",
           "size": "t2",
-          "src": "/media/andWordsWillEchoInMySoul/Hero_Image.webp"
+          "src": "/media/andWordsWillEchoInMySoul/Hero_Image.webp",
+          "width": 1428,
+          "height": 952
         }
       ]
     },
@@ -92,6 +96,8 @@
           "type": "image",
           "size": "t2",
           "src": "/media/andWordsWillEchoInMySoul/LUMA_peopleInteracting.jpg",
+          "width": 4096,
+          "height": 3072,
           "alt": ""
         },
         {
@@ -108,12 +114,16 @@
         {
           "type": "image",
           "size": "h",
-          "src": "/media/andWordsWillEchoInMySoul/1.webp"
+          "src": "/media/andWordsWillEchoInMySoul/1.webp",
+          "width": 1085,
+          "height": 1085
         },
         {
           "type": "image",
           "size": "h",
-          "src": "/media/andWordsWillEchoInMySoul/2.webp"
+          "src": "/media/andWordsWillEchoInMySoul/2.webp",
+          "width": 1365,
+          "height": 1365
         }
       ]
     },
@@ -122,12 +132,16 @@
         {
           "type": "image",
           "size": "h",
-          "src": "/media/andWordsWillEchoInMySoul/3.webp"
+          "src": "/media/andWordsWillEchoInMySoul/3.webp",
+          "width": 1365,
+          "height": 1365
         },
         {
           "type": "image",
           "size": "h",
-          "src": "/media/andWordsWillEchoInMySoul/4.webp"
+          "src": "/media/andWordsWillEchoInMySoul/4.webp",
+          "width": 1365,
+          "height": 1365
         }
       ]
     },
@@ -153,6 +167,8 @@
           "type": "video",
           "size": "t",
           "src": "/media/andWordsWillEchoInMySoul/segmentationValues.mp4",
+          "width": 1060,
+          "height": 1620,
           "alt": "Segmentation Values"
         }
       ]
@@ -170,6 +186,8 @@
           "type": "video",
           "size": "t2",
           "src": "/media/andWordsWillEchoInMySoul/smallMatrix.mp4",
+          "width": 1920,
+          "height": 1080,
           "alt": "Small Matrix"
         }
       ]
@@ -180,12 +198,16 @@
           "type": "video",
           "size": "t2",
           "src": "/media/andWordsWillEchoInMySoul/skeleton.mp4",
+          "width": 800,
+          "height": 800,
           "alt": "Skeleton"
         },
         {
           "type": "video",
           "size": "t2",
           "src": "/media/andWordsWillEchoInMySoul/segmented.mp4",
+          "width": 800,
+          "height": 800,
           "alt": "Segmented"
         }
       ]
@@ -204,17 +226,23 @@
         {
           "type": "image",
           "size": "t",
-          "src": "/media/andWordsWillEchoInMySoul/bts1a.webp"
+          "src": "/media/andWordsWillEchoInMySoul/bts1a.webp",
+          "width": 3072,
+          "height": 4096
         },
         {
           "type": "image",
           "size": "t",
-          "src": "/media/andWordsWillEchoInMySoul/bts2a.webp"
+          "src": "/media/andWordsWillEchoInMySoul/bts2a.webp",
+          "width": 3072,
+          "height": 4096
         },
         {
           "type": "image",
           "size": "t",
-          "src": "/media/andWordsWillEchoInMySoul/bts3a.webp"
+          "src": "/media/andWordsWillEchoInMySoul/bts3a.webp",
+          "width": 3072,
+          "height": 4096
         }
       ]
     }
