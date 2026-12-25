@@ -1,5 +1,9 @@
 import Landing from "../components/Landing";
 import { projectsArray } from "../data/projects";
+import type { Metadata } from "next";
+
+// This page is the one address for the home page (not every page: a canonical set in the layout would be inherited by all)
+export const metadata: Metadata = { alternates: { canonical: "/" } };
 
 // JSON-LD structured data for featured projects on landing page
 const featured = projectsArray.slice(0, 4);

@@ -7,7 +7,7 @@ import styles from "./about.module.css";
 export const metadata: Metadata = {
   title: "About",
   description:
-    "Leffin is a multidisciplinary New Media Artist whose work spans interactive installations, projection mapping, performance art, and AI-driven experiences.",
+    "Leffin (Leffin Christopher) is a multidisciplinary New Media Artist whose work spans interactive installations, projection mapping, performance art, and AI-driven experiences.",
 };
 
 export default function AboutPage() {
@@ -33,6 +33,10 @@ export default function AboutPage() {
             <div className={styles.credential}>
               <span className={styles.credLabel}>Current</span>
               <span>{aboutData.credentials.current}</span>
+            </div>
+            <div className={styles.credential}>
+              <span className={styles.credLabel}>Also credited as</span>
+              <span>Leffin Christopher, Leffin C</span>
             </div>
           </div>
         </div>
