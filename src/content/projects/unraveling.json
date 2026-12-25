@@ -6,7 +6,6 @@
     "Interactive",
     "p5.js",
     "Web",
-    "Conceptual",
     "Art"
   ],
   "description": "Digital art visualizing a slow burn breakdown or an 'unraveling' of the self.",
@@ -21,5 +20,5 @@
       "sections": []
     }
   ],
-  "order": 23
+  "order": 250
 }

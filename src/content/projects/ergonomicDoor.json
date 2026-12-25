@@ -1,0 +1,111 @@
+{
+  "name": "Ergonomics of a Door",
+  "slug": "ergonomicDoor",
+  "year": 2016,
+  "tags": [
+    "AI/ML",
+    "Physical",
+    "Design"
+  ],
+  "description": "An inclusive classroom door for people with disabilities.",
+  "thumbnail": "/media/ergonomicDoor/thumbnail.webp",
+  "thumbnailWidth": 1080,
+  "thumbnailHeight": 1080,
+  "size": "1x1",
+  "order": 300,
+  "content": [
+    {
+      "sections": [
+        {
+          "type": "text",
+          "size": "t2",
+          "text": [
+            "A course on human ergonomics at IIT Bombay ended in a group project. The group of four redesigned a classroom door from first principles, for people with disabilities. I led the group."
+          ]
+        },
+        {
+          "type": "text",
+          "size": "t",
+          "facts": [
+            {
+              "label": "Role",
+              "text": "Group lead, dimensions and material of the door"
+            },
+            {
+              "label": "Duration",
+              "text": "2 months, 2016"
+            },
+            {
+              "label": "Built with",
+              "text": "Excel macros in VBA"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "sections": [
+        {
+          "type": "heading",
+          "size": "f",
+          "text": [
+            "The approach"
+          ]
+        }
+      ]
+    },
+    {
+      "sections": [
+        {
+          "type": "text",
+          "size": "t",
+          "text": [
+            "The problem was taken from three sides, the person, the door and the environment. Each side had its own issues and needed its own solutions.",
+            "My part was the dimensions and the material of the door. I used a second course I was taking, engineering design optimisation, to arrive at those values."
+          ]
+        },
+        {
+          "type": "image",
+          "size": "t2",
+          "src": "/media/ergonomicDoor/flowchart.webp",
+          "alt": "A diagram of the problem in three branches. The door, with its dimensions, weight and material. The human, with the status of the classroom, interaction with the door and attendance. The environment, with temperature, wet hands, pressure difference, humidity and climate control"
+        }
+      ]
+    },
+    {
+      "sections": [
+        {
+          "type": "heading",
+          "size": "f",
+          "text": [
+            "The outcome"
+          ]
+        }
+      ]
+    },
+    {
+      "sections": [
+        {
+          "type": "text",
+          "size": "t",
+          "text": [
+            "The door is non-intrusive in a classroom, and it shows whether a class is in session without being opened.",
+            "A genetic algorithm took the height, width, thickness and material of the door, with properties such as temperature resistance and toughness. It ran ten generations of ten doors each, with a one in five chance of mutation, and kept the door with the best fitness."
+          ]
+        },
+        {
+          "type": "image",
+          "size": "t",
+          "src": "/media/ergonomicDoor/code.webp",
+          "alt": "A snapshot of the genetic algorithm’s code in the Excel macro editor"
+        },
+        {
+          "type": "image",
+          "size": "t",
+          "src": "/media/ergonomicDoor/fitness.webp",
+          "alt": "The output of one run. A table of doors with their height, width, thickness and material, and a chart of the fitness function levelling off over the generations"
+        }
+      ]
+    }
+  ]
+}

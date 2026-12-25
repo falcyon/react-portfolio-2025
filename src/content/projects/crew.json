@@ -1,10 +1,10 @@
 {
-  "name": "Brand Identity for Crew",
+  "name": "Crew | Brand Identity",
   "slug": "crew",
   "year": 2023,
   "tags": [
     "Design",
-    "Industry"
+    "Branding"
   ],
   "description": "Brand identity, logo, color system, and typography for a social media startup connecting influencers with brands.",
   "thumbnail": "/media/crew/crew.mp4",
@@ -52,7 +52,9 @@
         {
           "type": "heading",
           "size": "f",
-          "text": ["Discovery"]
+          "text": [
+            "Discovery"
+          ]
         }
       ]
     },
@@ -86,7 +88,9 @@
         {
           "type": "heading",
           "size": "f",
-          "text": ["Identity System"]
+          "text": [
+            "Identity System"
+          ]
         }
       ]
     },
@@ -142,5 +146,5 @@
       ]
     }
   ],
-  "order": 12
+  "order": 130
 }

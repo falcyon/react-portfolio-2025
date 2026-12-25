@@ -1,0 +1,122 @@
+{
+  "name": "Citi | Web Accessibility Monitor",
+  "slug": "webAccessibilityMonitor",
+  "year": 2019,
+  "tags": [
+    "AI/ML",
+    "Web",
+    "Python",
+    "Creative Technology"
+  ],
+  "description": "An automated reviewer that checks a website for accessibility.",
+  "thumbnail": "/media/webAccessibilityMonitor/thumbnail.webp",
+  "thumbnailWidth": 1080,
+  "thumbnailHeight": 1080,
+  "size": "1x1",
+  "order": 271,
+  "content": [
+    {
+      "sections": [
+        {
+          "type": "text",
+          "size": "t2",
+          "text": [
+            "Web Accessibility Monitor reads a website and reports every place where a person with a disability would struggle to use it. It was an individual project at Citi, built over six months in 2019."
+          ]
+        },
+        {
+          "type": "text",
+          "size": "t",
+          "facts": [
+            {
+              "label": "Role",
+              "text": "Concept and build"
+            },
+            {
+              "label": "Duration",
+              "text": "6 months, 2019"
+            },
+            {
+              "label": "Built with",
+              "text": "Python, OCR and machine learning"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "sections": [
+        {
+          "type": "heading",
+          "size": "f",
+          "text": [
+            "The problem"
+          ]
+        }
+      ]
+    },
+    {
+      "sections": [
+        {
+          "type": "text",
+          "size": "h",
+          "text": [
+            "Citi partners with many organisations to provide more than a hundred financial services, across many websites in many languages. Dedicated teams reviewed each website every year, to make sure people with disabilities could use it without any hassle. One review took about 40 hours."
+          ]
+        }
+      ]
+    },
+    {
+      "sections": [
+        {
+          "type": "heading",
+          "size": "f",
+          "text": [
+            "The approach"
+          ]
+        }
+      ]
+    },
+    {
+      "sections": [
+        {
+          "type": "text",
+          "size": "t",
+          "text": [
+            "The tool looks at the website’s code, where a reviewer would look at the page. It scrapes every element of a page into a tree and applies the relevant checks to each one.",
+            "OCR turns the text inside images into text that can be checked. Colour contrast is measured, and the language of each part of the page is detected."
+          ]
+        },
+        {
+          "type": "image",
+          "size": "t2",
+          "src": "/media/webAccessibilityMonitor/output.webp",
+          "alt": "The tool’s output for one page. A table of warnings and failures, each with its guideline, a message and the place in the page’s code"
+        }
+      ]
+    },
+    {
+      "sections": [
+        {
+          "type": "heading",
+          "size": "f",
+          "text": [
+            "The outcome"
+          ]
+        }
+      ]
+    },
+    {
+      "sections": [
+        {
+          "type": "text",
+          "size": "h",
+          "text": [
+            "The tool covers all 70 checkpoints of the World Wide Web Consortium (W3C) for making a website disability friendly. It produces its output in under 5 minutes for a website, against the 40 hours of the earlier process.",
+            "Its results were better than those of an industry-leading website review organisation."
+          ]
+        }
+      ]
+    }
+  ]
+}

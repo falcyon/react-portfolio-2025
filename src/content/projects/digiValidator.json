@@ -1,0 +1,134 @@
+{
+  "name": "Citi | DigiValidator",
+  "slug": "digiValidator",
+  "year": 2018,
+  "tags": [
+    "Product Design",
+    "Design"
+  ],
+  "description": "A digital validation process for audit reports, backed by a blockchain.",
+  "thumbnail": "/media/digiValidator/thumbnail.webp",
+  "thumbnailWidth": 1080,
+  "thumbnailHeight": 1080,
+  "size": "1x1",
+  "order": 272,
+  "content": [
+    {
+      "sections": [
+        {
+          "type": "text",
+          "size": "t2",
+          "text": [
+            "DigiValidator replaced a folder of Word documents with one tool for a team’s audit reports. It was an individual project, built over twelve months in 2018 while working as a risk manager at Citi."
+          ]
+        },
+        {
+          "type": "text",
+          "size": "t",
+          "facts": [
+            {
+              "label": "Role",
+              "text": "Research, design and build"
+            },
+            {
+              "label": "Duration",
+              "text": "12 months, 2018"
+            },
+            {
+              "label": "Built with",
+              "text": "Excel, VBA and a blockchain ledger"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "sections": [
+        {
+          "type": "heading",
+          "size": "f",
+          "text": [
+            "The problem"
+          ]
+        }
+      ]
+    },
+    {
+      "sections": [
+        {
+          "type": "text",
+          "size": "t",
+          "text": [
+            "The team kept 1,600 audit reports as Word documents. The files were often overwritten, reworked, duplicated and deleted.",
+            "More than 30 people needed them, and one file could not be worked on by several people at once."
+          ]
+        },
+        {
+          "type": "image",
+          "size": "t2",
+          "src": "/media/digiValidator/word_report.webp",
+          "alt": "One audit report as a Word document. Two pages of empty fields for report details, schedule, platforms and file sources"
+        }
+      ]
+    },
+    {
+      "sections": [
+        {
+          "type": "heading",
+          "size": "f",
+          "text": [
+            "The approach"
+          ]
+        }
+      ]
+    },
+    {
+      "sections": [
+        {
+          "type": "text",
+          "size": "t",
+          "text": [
+            "User research showed that people were not used to digital tools, after more than 30 years of paper trails. Word files in a deep folder structure were also hard to grasp.",
+            "The problem was split into three parts, the visualisation, the usability and the credibility of the data. I rolled the tool out in phases, so that it would not overwhelm the people using it."
+          ]
+        },
+        {
+          "type": "image",
+          "size": "t2",
+          "src": "/media/digiValidator/phase1.webp",
+          "alt": "Phase 1. The Word report emulated in Excel, with the same fields laid out on one sheet"
+        }
+      ]
+    },
+    {
+      "sections": [
+        {
+          "type": "heading",
+          "size": "f",
+          "text": [
+            "The outcome"
+          ]
+        }
+      ]
+    },
+    {
+      "sections": [
+        {
+          "type": "text",
+          "size": "t",
+          "text": [
+            "Phase 1 emulated the Word document in Excel, with the data in a protected sheet that only the program could update.",
+            "Phase 2 brought the files to be audited into the tool. The interface was redesigned to be more intuitive, and a task pane lists and assigns upcoming tasks.",
+            "Last, the database moved from a flat file on a server to a blockchain, which made the record secure."
+          ]
+        },
+        {
+          "type": "image",
+          "size": "t2",
+          "src": "/media/digiValidator/final.webp",
+          "alt": "The final design. A list of reports on the left, and one report’s details on the right under tabs for checkpoints, code, attachments, change log and audit log"
+        }
+      ]
+    }
+  ]
+}

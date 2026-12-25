@@ -1,0 +1,162 @@
+.outer {
+  max-width: var(--content-max-width);
+  margin: 0 auto;
+  padding: var(--page-pt) var(--page-px) var(--space-xl);
+}
+
+.box {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 420px);
+  align-items: center;
+  gap: clamp(32px, 6vw, 96px);
+  padding: clamp(32px, 5vw, 72px);
+  border: 1px solid var(--accent);
+}
+
+.entry {
+  max-width: 600px;
+  animation: fadeIn 0.6s var(--ease-out);
+}
+
+.headword {
+  margin: 0 0 4px;
+  font-family: var(--font-sans);
+  font-style: normal;
+  font-weight: 700;
+  font-size: clamp(2rem, 5vw, 3.5rem);
+  color: var(--foreground);
+}
+
+.phonetic {
+  font-weight: 300;
+  font-size: 0.5em;
+  color: var(--accent);
+  margin-left: 8px;
+}
+
+.pos {
+  font-style: italic;
+  font-size: 0.9rem;
+  opacity: 0.5;
+  margin-bottom: 12px;
+}
+
+.definitions {
+  margin: 0 0 18px;
+  padding: 0 0 0 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.definitions li {
+  font-size: 1rem;
+  line-height: 1.5;
+}
+
+.definitions a {
+  color: inherit;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  transition: color var(--duration-base);
+}
+
+/* the sense whose figure is showing */
+.activeSense a,
+.definitions a:hover {
+  color: var(--accent);
+}
+
+.origin {
+  font-size: 0.8rem;
+  opacity: 0.5;
+  border-top: 1px solid var(--border-light);
+  padding-top: 12px;
+}
+
+.originLabel {
+  font-family: var(--font-sans);
+  font-style: normal;
+  font-weight: 700;
+  font-size: 0.7rem;
+  margin-right: 8px;
+}
+
+.more {
+  display: inline-block;
+  margin-top: 16px;
+  padding: 4px 12px;
+  border: 1px solid var(--foreground);
+  font-family: var(--font-sans);
+  font-style: normal;
+  font-size: 0.75rem;
+  color: var(--foreground);
+  text-decoration: none;
+  transition: color var(--duration-base), background-color var(--duration-base), border-color var(--duration-base);
+}
+
+.more:hover {
+  background-color: var(--accent);
+  border-color: var(--accent);
+  color: var(--background);
+}
+
+.figure {
+  margin: 0;
+}
+
+.plate {
+  position: relative;
+  display: block;
+  aspect-ratio: 1;
+  border: 1px solid var(--foreground);
+  background-color: var(--background);
+  overflow: hidden;
+}
+
+.film {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  opacity: 0;
+  transition: opacity var(--duration-slow) ease;
+}
+
+.filmShown {
+  opacity: 1;
+}
+
+.caption {
+  margin-top: 8px;
+  font-size: 0.85rem;
+}
+
+.fig {
+  margin-right: 10px;
+  opacity: 0.5;
+}
+
+.more:focus-visible,
+.plate:focus-visible,
+.definitions a:focus-visible {
+  outline: var(--focus-outline);
+  outline-offset: var(--focus-offset);
+}
+
+@media (max-width: 800px) {
+  .outer {
+    padding: var(--page-pt-mobile) var(--page-px-mobile) var(--space-xl);
+  }
+
+  .box {
+    grid-template-columns: minmax(0, 1fr);
+    padding: var(--space-md);
+    gap: var(--space-lg);
+  }
+
+  .definitions li {
+    font-size: 0.9rem;
+  }
+}

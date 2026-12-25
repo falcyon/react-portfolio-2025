@@ -1,0 +1,258 @@
+{
+  "name": "jour",
+  "slug": "jour",
+  "year": 2026,
+  "tags": [
+    "Design",
+    "Product Design",
+    "AI/ML",
+    "Web"
+  ],
+  "description": "A workspace where a person and an AI agent share one screen.",
+  "thumbnail": "/media/jour/thumbnail.mp4",
+  "thumbnailWidth": 1080,
+  "thumbnailHeight": 1080,
+  "size": "1x1",
+  "order": 10,
+  "content": [
+    {
+      "sections": [
+        {
+          "type": "image",
+          "size": "f",
+          "src": "/media/jour/screen_work.webp",
+          "alt": "The Jour workspace with to-dos, a status page the agent made, a drawing and a chart"
+        }
+      ]
+    },
+    {
+      "sections": [
+        {
+          "type": "text",
+          "size": "t2",
+          "text": [
+            "Jour replaces the chat window with a screen the agent can build on and work on alongside the user."
+          ]
+        },
+        {
+          "type": "text",
+          "size": "t",
+          "facts": [
+            {
+              "label": "Role",
+              "text": "Concept, product design, interface design, code and implementation"
+            },
+            {
+              "label": "Built with",
+              "text": "TypeScript, plain text files and a bespoke design system"
+            },
+            {
+              "label": "Outcome",
+              "text": "Jour is the tool I use every day. It has replaced Claude Code and the Claude app and website as my primary way of working with AI."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "sections": [
+        {
+          "type": "heading",
+          "size": "f",
+          "text": [
+            "The problem"
+          ]
+        }
+      ]
+    },
+    {
+      "sections": [
+        {
+          "type": "text",
+          "size": "t2",
+          "text": [
+            "AI in chat apps has three major problems today."
+          ]
+        }
+      ]
+    },
+    {
+      "sections": [
+        {
+          "type": "text",
+          "size": "t",
+          "label": "1. Everything is text",
+          "text": [
+            "A question’s response from the AI agent is almost always a massive paragraph in the conversation, even when a visual would be easier to parse. A comparison arrives as sentences where a table would do, and a trend as numbers where a chart would do.",
+            "A request for an action comes back as a description of the action. The user still has to read it through and carry out the steps themselves."
+          ]
+        },
+        {
+          "type": "image",
+          "size": "t2",
+          "src": "/media/jour/concept_norm.webp",
+          "alt": "A document with a chat sidebar. The user types into the panel and the agent stands outside the screen"
+        }
+      ]
+    },
+    {
+      "sections": [
+        {
+          "type": "text",
+          "size": "h",
+          "label": "2. The AI waits to be told",
+          "text": [
+            "The industry seems to be going in one of two ways. One is a reactive agent, where every action the agent takes is a response to an explicit ask by the user in the chat. This means every step the user has taken has to be reported back to the agent, which is a repetitive and menial task for the user.",
+            "The other direction, which the industry has lately been turning to, is a fully proactive agent. The agent takes steps without the user’s knowledge. With no [visibility of system status](https://www.nngroup.com/articles/visibility-system-status/), the user sometimes finds out only when it is too late to undo them."
+          ]
+        }
+      ]
+    },
+    {
+      "sections": [
+        {
+          "type": "text",
+          "size": "h",
+          "label": "3. Disjoint chat memories",
+          "text": [
+            "Each chat keeps its own memory. Keeping chats clean means one topic per chat, and a decision every time about where a thought belongs. A topic that touches two chats is known to only one of them, and as a chat gets longer and is compacted, earlier decisions are forgotten.",
+            "Most foundation models now have some form of shared memory across chats, but it is not robust enough. The user still has to take care that each question goes to the right conversation."
+          ]
+        }
+      ]
+    },
+    {
+      "sections": [
+        {
+          "type": "heading",
+          "size": "f",
+          "text": [
+            "The solution"
+          ]
+        }
+      ]
+    },
+    {
+      "sections": [
+        {
+          "type": "text",
+          "size": "t",
+          "label": "A screen the agent builds",
+          "text": [
+            "Rather than the AI communicating primarily through a text-based conversation, in Jour the AI has a screen where it can lay out UI elements in response to the user’s questions. If an action is needed, it takes the action on the element. If a visual is needed, it shows the visual on the screen. Only if the best response is purely textual does it respond as text in the conversation."
+          ]
+        },
+        {
+          "type": "video",
+          "size": "t2",
+          "src": "/media/jour/film_answers.mp4",
+          "poster": "/media/jour/film_answers_poster.webp",
+          "alt": "A person selects a to-do and asks where it stands, and a page opens. They ask for the times and a chart draws itself. They say the insurance is renewed and the to-do ticks itself off"
+        }
+      ]
+    },
+    {
+      "sections": [
+        {
+          "type": "text",
+          "size": "t",
+          "label": "A shared screen",
+          "text": [
+            "A shared screen allows the user and the AI agent to view and respond to each other’s actions. The agent is able to see the user’s actions on the screen and respond to them within the screen, as UI elements.",
+            "When the user finishes a step, the agent can see that and queue up the next task without being told. The user can always see what the agent is doing, so it is proactive without jumping the gun."
+          ]
+        },
+        {
+          "type": "video",
+          "size": "t2",
+          "src": "/media/jour/film_shared.mp4",
+          "poster": "/media/jour/film_shared_poster.webp",
+          "alt": "One screen with the user and the agent below it. The user ticks a to-do. The agent marks the next one and queues a card for it. The user types a reply in the conversation, and then the agent writes into the page"
+        }
+      ]
+    },
+    {
+      "sections": [
+        {
+          "type": "text",
+          "size": "h",
+          "label": "A personal layout",
+          "text": [
+            "In traditional AI products the layout is fixed. The chat is usually on the left or the right, and that is where it stays. Some products offer minimal personalization, buried deep in settings.",
+            "Jour, on the other hand, allows for near infinite personalization of the layout, with the grid as scaffolding. The user is free to prompt the AI to build widgets in specific places and in specific layouts, as they prefer, and this includes the chat widget itself. Jour retains those preferences, and over time builds new screens and widgets with them in mind."
+          ]
+        }
+      ]
+    },
+    {
+      "sections": [
+        {
+          "type": "text",
+          "size": "t",
+          "label": "One memory",
+          "text": [
+            "Rather than relying on the conversation history, Jour retains its own persistent memory, and proactively adds every decision and piece of information to it.",
+            "This allows Jour’s UI to be one conversation only, without needing the user to select from multiple conversations or to create a new one when talking about a different subject. This retains the convenience of using the conversation history as short-term memory. It knows what “yes, do that” refers to. Everything worth keeping goes into the persistent memory, and the agent fetches only what it needs.",
+            "The memory is a tree of nodes, similar to Obsidian. Every person, project and topic is a node with one parent, and each fact links to the nodes it is about. There is no need to categorize things up front."
+          ]
+        },
+        {
+          "type": "image",
+          "size": "t2",
+          "src": "/media/jour/concept_fact.webp",
+          "alt": "One fact as a line of text, and a tree of nodes with the fact linking two of them"
+        }
+      ]
+    },
+    {
+      "sections": [
+        {
+          "type": "heading",
+          "size": "f",
+          "text": [
+            "Key decisions"
+          ]
+        }
+      ]
+    },
+    {
+      "sections": [
+        {
+          "type": "text",
+          "size": "t",
+          "label": "Layout",
+          "text": [
+            "The agent has to create new layouts without breaking things, and without spending tokens and time on how to organize the screen. The choice was a fixed pixel size per cell or a fixed number of rows and columns.",
+            "Jour takes the best of both. A cell has a fixed size, set so everything stays readable. The height and width of the screen decide how many rows and columns fit. The agent only needs to know how many cells there are and how many its answer takes."
+          ]
+        },
+        {
+          "type": "video",
+          "size": "t2",
+          "src": "/media/jour/film_grid.mp4",
+          "poster": "/media/jour/film_grid_poster.webp",
+          "alt": "Widgets on a grid of cells. A new widget marks its cells and lands on them, and the widgets already there move to make room"
+        }
+      ]
+    },
+    {
+      "sections": [
+        {
+          "type": "text",
+          "size": "t",
+          "label": "Conversation",
+          "text": [
+            "A chat that is always visible makes the product feel like a chatbot, and people stop interacting with the screen, whereas a hidden chat leaves the person with no idea of what the agent is doing.",
+            "In Jour the conversation closes down to one cell on the grid, with a line beside it showing what the agent is doing while it works. It opens as a second layer over the screen. Being proactive does not always mean the agent just does things. It queues up cards in that second layer for the person to see."
+          ]
+        },
+        {
+          "type": "image",
+          "size": "t2",
+          "src": "/media/jour/screen_chat.webp",
+          "alt": "The conversation open as a second layer over the workspace, with queued cards beside it"
+        }
+      ]
+    }
+  ]
+}

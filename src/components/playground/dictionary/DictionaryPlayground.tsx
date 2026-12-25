@@ -69,7 +69,7 @@ function glitchCharRed(textNode: Text, offset: number): (() => void) | null {
 
   const span = document.createElement("span");
   span.textContent = ch;
-  span.style.color = "#da1f26";
+  span.style.color = "#b33a32";
   range.insertNode(span);
 
   return () => {

@@ -8,6 +8,7 @@ import { useVideoVisibility, useVideoRetry } from "./hooks";
 import { loadedMedia, requestLoad, cancelLoad, signalLoaded } from "./mediaLoadStore";
 import styles from "./FeaturedProjects.module.css";
 import cardStyles from "./Card.module.css";
+import CardName from "./CardName";
 
 function FeaturedCard({ project }: { project: Project }) {
   const isVideo = /\.(mp4|webm|ogg)$/i.test(project.thumbnail);
@@ -84,7 +85,7 @@ function FeaturedCard({ project }: { project: Project }) {
         )}
       </div>
       <div className={cardStyles.cardInfo}>
-        <span className={cardStyles.cardName}>{project.name}</span>
+        <CardName name={project.name} />
         <span className={cardStyles.cardYear}>{project.year}</span>
       </div>
       <p className={cardStyles.cardDescription}>{project.description}</p>

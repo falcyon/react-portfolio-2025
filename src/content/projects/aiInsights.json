@@ -1,36 +1,58 @@
 {
-  "name": "AI Powered Insights | Citi",
+  "name": "Citi | COO Dashboard",
   "slug": "aiInsights",
-  "year": 2026,
+  "year": 2025,
   "tags": [
     "Design",
-    "AI/ML",
-    "Web",
-    "Industry"
+    "Product Design",
+    "AI/ML"
   ],
-  "description": "An AI platform for Citi's senior executives that surfaces actionable insights as cards, with conversational AI embedded in every interaction.",
-  "thumbnail": "/media/aiInsights/AI_Ingishts.png",
-  "thumbnailWidth": 1920,
+  "description": "An AI-powered recommendation engine for the COO office.",
+  "thumbnail": "/media/aiInsights/thumbnail.mp4",
+  "thumbnailWidth": 1080,
   "thumbnailHeight": 1080,
   "size": "1x1",
-  "order": 4,
+  "order": 90,
   "featured": false,
-  "locked": true,
   "content": [
     {
       "sections": [
         {
+          "type": "video",
+          "size": "f",
+          "src": "/media/aiInsights/film_chat_flow.mp4",
+          "poster": "/media/aiInsights/film_chat_flow_poster.webp",
+          "alt": "One chat bar under an open card. A question about the card is typed, and it moves into the card with its answer while the card grows and scrolls. A question about something else gets its answer outside the card, above the bar, with a tick and a cross beside it. The tick is clicked, and in one move the card goes back into the grid and the card the question belongs to opens"
+        }
+      ]
+    },
+    {
+      "sections": [
+        {
           "type": "text",
-          "size": "h",
+          "size": "t2",
           "text": [
-            "An enterprise platform serving 500+ senior executives and delegates. It replaced 20+ legacy dashboards with a single AI-powered interface where insights come to the user, not the other way around. Executives receive actionable recommendations via email, expand into detail when ready, and ask follow-up questions through conversational AI, all without waiting for an analyst cycle."
+            "ARD is an AI-powered recommendation engine for the Office of the COO at Citi, used by 50 senior executives and their delegates. It replaced over 20 dashboards with one page of cards. Each card is a recommended action, and each card can be questioned through a chat assistant called Ardy. I led its design."
           ]
         },
         {
-          "type": "image",
-          "size": "h",
-          "src": "/media/aiInsights/AI_Ingishts.png",
-          "alt": "The card-based dashboard showing AI-generated insight cards in a grid layout"
+          "type": "text",
+          "size": "t",
+          "facts": [
+            {
+              "label": "Role",
+              "text": "Design lead"
+            },
+            {
+              "label": "Team",
+              "text": "2 product managers, 4 developers, 1 designer"
+            },
+            {
+              "label": "Duration",
+              "text": "December 2024 to spring 2026"
+            }
+          ],
+          "note": "(The screens here are recreated for this case study to showcase the core themes, with placeholder content. They do not represent the final design.)"
         }
       ]
     },
@@ -40,7 +62,7 @@
           "type": "heading",
           "size": "f",
           "text": [
-            "The Problem"
+            "The brief"
           ]
         }
       ]
@@ -51,14 +73,17 @@
           "type": "text",
           "size": "h",
           "text": [
-            "The old workflow took 8 to 19 days from data signal to executive action. Data lived across fragmented systems. Analysts had to pull reports, build decks, and route them through layers of review. By the time an insight reached a decision-maker, context had degraded and the window for action had often passed. Executives rarely opened dashboards. They lived in their inboxes."
+            "Senior executives and their delegates followed their business through more than 20 dashboards, one for each use case. In practice their teams took the dashboards apart for them. Analysts pulled reports, built decks and routed them through layers of review.",
+            "The path from a signal in the data to an executive’s action took 8 to 19 days. By the time an insight reached a decision maker, its context had degraded and the window for action had often passed.",
+            "The brief was one interface to replace the dashboards, where the insight comes to the executive."
           ]
         },
         {
-          "type": "image",
+          "type": "video",
           "size": "h",
-          "src": "/media/aiInsights/before_after.png",
-          "alt": "Comparison of the old multi-dashboard workflow versus the unified card-based approach"
+          "src": "/media/aiInsights/film_brief.mp4",
+          "poster": "/media/aiInsights/film_brief_poster.webp",
+          "alt": "Before, 20+ dashboards pass through an analyst, a deck and a review and reach the executive in 8 to 19 days. After, one card goes straight to the executive"
         }
       ]
     },
@@ -68,7 +93,42 @@
           "type": "heading",
           "size": "f",
           "text": [
-            "Cards, Not Dashboards"
+            "The challenge"
+          ]
+        }
+      ]
+    },
+    {
+      "sections": [
+        {
+          "type": "text",
+          "size": "h",
+          "label": "1. Stale data across too many dashboards",
+          "text": [
+            "There were more than 20 dashboards, and no executive could keep up with all of them. Their teams read the dashboards for them and passed the findings up. By the time a finding reached the executive, the data behind it was already stale."
+          ]
+        }
+      ]
+    },
+    {
+      "sections": [
+        {
+          "type": "text",
+          "size": "h",
+          "label": "2. One assistant for many conversations",
+          "text": [
+            "Every recommendation needs a conversation of its own, and an executive also asks about data that no recommendation covers. A chat box inside every card would scatter the assistant across the page. A single chat for the whole platform would lose track of what a question is about."
+          ]
+        }
+      ]
+    },
+    {
+      "sections": [
+        {
+          "type": "heading",
+          "size": "f",
+          "text": [
+            "The solution"
           ]
         }
       ]
@@ -78,15 +138,38 @@
         {
           "type": "text",
           "size": "t",
+          "label": "Consolidated recommendations as cards",
           "text": [
-            "The first prototype used a split-panel layout with a list on the left and chat on the right. It failed. Too much wasted space, no hierarchy, no focus. The pivot was to treat each insight as a card, a discrete, manageable unit of attention. The grid view is for scanning (30 seconds). Expanding a card is for deep dives (30 minutes). Cards move through a three-state lifecycle: Actions, Prioritized, and Archived, mapping directly to how executives make decisions."
+            "One page of cards takes the place of the dashboards. Each insight is a card with a heading, a one line finding and its date. The grid is for scanning. Opening a card is for the deep dive, and the answers are written inside the card.",
+            "Cards live on three pages. New cards land in Actions. The ones worth working on move to Prioritized, and the rest go to Archived. Recommendations are also sent by email, so an executive can read them without opening the platform."
           ]
         },
         {
-          "type": "image",
+          "type": "video",
           "size": "t2",
-          "src": "/media/aiInsights/card_expanded.png",
-          "alt": "An expanded insight card showing contextual AI chat and inline artifacts"
+          "src": "/media/aiInsights/film_cards.mp4",
+          "poster": "/media/aiInsights/film_cards_poster.webp",
+          "alt": "The Actions page with six cards in a grid and a plus after them. The Revenue Concentration Risk Alert card is clicked and opens in place of the grid, with its finding and a breakdown written inside it"
+        }
+      ]
+    },
+    {
+      "sections": [
+        {
+          "type": "text",
+          "size": "t",
+          "label": "Self-serve cards",
+          "text": [
+            "The last slot in the grid is always a plus. A question about the data that no card covers becomes a card of its own, tracked like any other.",
+            "Cards generated by the AI and cards the executive asked for look different, so it is clear which is a recommendation and which is their own question."
+          ]
+        },
+        {
+          "type": "video",
+          "size": "t2",
+          "src": "/media/aiInsights/film_self_serve.mp4",
+          "poster": "/media/aiInsights/film_self_serve_poster.webp",
+          "alt": "The plus is clicked and opens an empty card. A question, what is total revenue by country, is typed in the chat bar and the card is written. A click on Actions puts the card back in the grid as Total Revenue by Country, with the plus after it"
         }
       ]
     },
@@ -96,52 +179,7 @@
           "type": "heading",
           "size": "f",
           "text": [
-            "Conversational AI in Context"
-          ]
-        }
-      ]
-    },
-    {
-      "sections": [
-        {
-          "type": "text",
-          "size": "h",
-          "text": [
-            "Chat is tied to individual cards, not a global panel. Every question only makes sense within the context of a specific insight. A multi-agent orchestration system classifies each user message and routes it to the right destination: the current card, another pinned card, a new self-serve query, or a platform action. Responses that do not belong to the current card appear as ephemeral messages above the chat bar and auto-dismiss after 8 seconds."
-          ]
-        },
-        {
-          "type": "image",
-          "size": "h",
-          "src": "/media/aiInsights/chat.png",
-          "alt": "The contextual chat interface with inline chart and table artifacts"
-        }
-      ]
-    },
-    {
-      "sections": [
-        {
-          "type": "text",
-          "size": "h",
-          "text": [
-            "Artifacts like charts, tables, and summaries render inline within the conversation. Each artifact is versioned, so follow-up questions refine the output rather than replacing it. Executives can export any artifact as SVG and drop it directly into board presentations without reformatting."
-          ]
-        },
-        {
-          "type": "image",
-          "size": "h",
-          "src": "/media/aiInsights/artifacts.png",
-          "alt": "Versioned artifacts showing chart refinement through conversation"
-        }
-      ]
-    },
-    {
-      "sections": [
-        {
-          "type": "heading",
-          "size": "f",
-          "text": [
-            "Self-Serve Cards"
+            "Key decisions"
           ]
         }
       ]
@@ -151,15 +189,58 @@
         {
           "type": "text",
           "size": "t",
+          "label": "One chat bar",
           "text": [
-            "Beyond AI-generated recommendations, executives can ask natural language questions that automatically become tracked action cards. This turns the platform from a passive notification system into an active research tool. A 20-card maximum in the Actions view prevents information overload and forces triage, turning a technical constraint into a design feature."
+            "There is one chat bar, and it sits outside the cards. An orchestration agent classifies each question in order. It checks whether the question is about the platform itself, then the open card, then another card, then data that no card covers yet.",
+            "The reply first appears above the chat bar. When the question is about the open card, the question and its answer move into the card. When it is about something else, the answer stays outside the card with an offer to take the user to the right card. An answer that stays outside is temporary, and the next question clears it."
           ]
         },
         {
-          "type": "image",
+          "type": "video",
           "size": "t2",
-          "src": "/media/aiInsights/self_serve.png",
-          "alt": "A self-serve card created from a natural language query"
+          "src": "/media/aiInsights/film_chat_flow.mp4",
+          "poster": "/media/aiInsights/film_chat_flow_poster.webp",
+          "alt": "One chat bar under an open card. A question about the card is typed, and it moves into the card with its answer while the card grows and scrolls. A question about something else gets its answer outside the card, above the bar, with a tick and a cross beside it. The tick is clicked, and in one move the card goes back into the grid and the card the question belongs to opens"
+        }
+      ]
+    },
+    {
+      "sections": [
+        {
+          "type": "text",
+          "size": "t",
+          "label": "Artifacts",
+          "text": [
+            "Charts, tables and summaries are written into the conversation as artifacts. A follow-up question makes a new version of the artifact, and the arrows in its header step between versions.",
+            "Any artifact downloads as an SVG, so it can be pasted into a presentation and still be edited there."
+          ]
+        },
+        {
+          "type": "video",
+          "size": "t2",
+          "src": "/media/aiInsights/film_artifacts.mp4",
+          "poster": "/media/aiInsights/film_artifacts_poster.webp",
+          "alt": "A question is asked and a bar chart is written into the card as an artifact. A second question asks for the 35% threshold to be added. The chart moves down to the newest place in the card and its header reads Version 2 of 2. The arrows are clicked to go back to version 1 and forward to version 2"
+        }
+      ]
+    },
+    {
+      "sections": [
+        {
+          "type": "text",
+          "size": "h",
+          "label": "Cards over a list",
+          "text": [
+            "The first prototype was a list on the left with a chat panel on the right. It left too little room for either, with no hierarchy and no focus. I replaced it with cards, where each insight is one unit of attention."
+          ]
+        },
+        {
+          "type": "text",
+          "size": "h",
+          "label": "A limit of 20 cards",
+          "text": [
+            "The Actions page holds at most 20 cards. The limit began as a technical constraint. I kept it in the design because it makes the executive decide what to prioritize and what to archive."
+          ]
         }
       ]
     }

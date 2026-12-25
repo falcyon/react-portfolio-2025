@@ -1,0 +1,112 @@
+{
+  "name": "Rocket Nozzle Simulation",
+  "slug": "nozzleDesign",
+  "year": 2016,
+  "tags": [
+    "Simulation",
+    "Python",
+    "Engineering",
+    "Creative Technology"
+  ],
+  "description": "Conical and bell rocket nozzles, drawn in code and simulated to compare their flow.",
+  "thumbnail": "/media/nozzleDesign/thumbnail.webp",
+  "thumbnailWidth": 1080,
+  "thumbnailHeight": 1080,
+  "size": "1x1",
+  "order": 320,
+  "content": [
+    {
+      "sections": [
+        {
+          "type": "text",
+          "size": "t2",
+          "text": [
+            "A rocket nozzle turns hot gas at high pressure into a fast jet, and its shape decides how well. This assignment in aerospace propulsion at IIT Bombay, by a group of three in 2016, compared conical and bell nozzles."
+          ]
+        },
+        {
+          "type": "text",
+          "size": "t",
+          "facts": [
+            {
+              "label": "Role",
+              "text": "One of a group of three"
+            },
+            {
+              "label": "Year",
+              "text": "2016"
+            },
+            {
+              "label": "Built with",
+              "text": "Python and ANSYS Fluent"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "sections": [
+        {
+          "type": "heading",
+          "size": "f",
+          "text": [
+            "The approach"
+          ]
+        }
+      ]
+    },
+    {
+      "sections": [
+        {
+          "type": "text",
+          "size": "t",
+          "text": [
+            "Python scripts draw the wall of each nozzle. The conical nozzle is set by its area ratio. The bell nozzle is a parabola, set by its area ratio and by its length as a fraction of the conical one.",
+            "Each wall was solved in ANSYS Fluent as a flow that is the same all the way round its axis, with gas entering at 7 MPa and leaving into one atmosphere."
+          ]
+        },
+        {
+          "type": "image",
+          "size": "t2",
+          "src": "/media/nozzleDesign/mach.webp",
+          "alt": "Contours of Mach number in a conical nozzle. Blue at the throat, running through green and yellow to red at the exit"
+        }
+      ]
+    },
+    {
+      "sections": [
+        {
+          "type": "heading",
+          "size": "f",
+          "text": [
+            "The outcome"
+          ]
+        }
+      ]
+    },
+    {
+      "sections": [
+        {
+          "type": "text",
+          "size": "t",
+          "text": [
+            "Twelve cases were run. Three were conical, with area ratios of 10, 20 and 30. Nine were bell nozzles, with the same three area ratios at length fractions of 0.6, 0.8 and 0.9.",
+            "For every case the report shows the Mach number and static pressure across the nozzle, the stagnation enthalpy and pressure along it, and the Mach number against the area ratio."
+          ]
+        },
+        {
+          "type": "image",
+          "size": "t",
+          "src": "/media/nozzleDesign/pressure.webp",
+          "alt": "Contours of static pressure in the same nozzle. Red at the inlet, falling to blue along the length"
+        },
+        {
+          "type": "image",
+          "size": "t",
+          "src": "/media/nozzleDesign/mach_plot.webp",
+          "alt": "A graph of Mach number against position along the nozzle, rising from below one to above three"
+        }
+      ]
+    }
+  ]
+}

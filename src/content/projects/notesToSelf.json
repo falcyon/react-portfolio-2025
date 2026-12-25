@@ -8,8 +8,8 @@
     "Interactive",
     "Python",
     "Computer Vision",
-    "Conceptual",
-    "Art"
+    "Art",
+    "Creative Technology"
   ],
   "description": "An interactive installation where users engage in a conversation with their digital self",
   "thumbnail": "/media/notesToSelf/live.mp4",
@@ -17,7 +17,7 @@
   "thumbnailHeight": 1280,
   "size": "1x2",
   "position": 3,
-  "order": 8,
+  "order": 190,
   "featured": false,
   "content": [
     {

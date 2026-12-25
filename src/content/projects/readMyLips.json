@@ -9,8 +9,8 @@
     "p5.js",
     "Web",
     "Computer Vision",
-    "Conceptual",
-    "Art"
+    "Art",
+    "Creative Technology"
   ],
   "description": "An interactive installation isolating viewers' lips and predicting their emotions.",
   "interactiveUrl": "https://editor.p5js.org/Falcyon/full/PMDIeJxA_",
@@ -39,5 +39,5 @@
       ]
     }
   ],
-  "order": 19
+  "order": 240
 }

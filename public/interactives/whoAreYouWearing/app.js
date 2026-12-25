@@ -17,6 +17,7 @@ document.getElementById('user-photo-raw').src = window.USER_PHOTO;
 document.getElementById('user-photo-cutout').src = window.USER_CUTOUT;
 
 function onPhotoReady() {
+  buildParts();
   buildGrid();
   buildRouteGrid();
   drawAnnotations();
@@ -55,15 +56,10 @@ function nextStage() {
 function prevStage() {
   if (currentStage <= 1) return;
   if (currentStage === 3) {
-    // Reset carousel state so a fresh 2→3 FLIP starts clean.
     stage3Index = 0;
-    const splitCol = document.getElementById('split-column');
-    if (splitCol) splitCol.classList.remove('carousel-mode');
-    const stack = document.getElementById('split-stack');
-    if (stack) stack.style.transform = '';
-    document.querySelectorAll('.split-cell').forEach(c => c.classList.remove('active'));
-    document.querySelectorAll('#outline-svg [data-el-idx]').forEach(s => s.classList.remove('active'));
-    resetGridTransforms();
+    document.body.classList.remove('exploded');
+    explodeParts(false);
+    document.querySelectorAll('.part').forEach(p => p.classList.remove('active'));
     animatePhotoBoxTo(2);
   } else if (currentStage === 4) {
     resetRouteArrows();
@@ -107,73 +103,61 @@ function animatePhotoBoxTo(newStage, afterFn) {
   });
 }
 
-// ---- 2 -> 3: pulse silhouette outlines, then FLIP the photo-box AND each cutout in parallel ----
-function transitionToGrid() {
-  document.body.classList.add('pulsing');
-  setTimeout(() => {
-    document.body.classList.remove('pulsing');
-
-    // Source rect for the cutout FLIP = the photo's on-screen rect on stage-2, captured
-    // BEFORE the layout reflows for stage-3.
-    const photo = document.getElementById('user-photo-cutout');
-    const photoRect = photo.getBoundingClientRect();
-
-    // Clear any inline opacity left over from a previous stage-3 pass so the
-    // CSS default (opacity:0) hides cutouts until FLIP reveals them.
-    ELEMENTS.forEach((_, i) => {
-      const img = document.getElementById('cutout-' + i);
-      if (img) img.style.opacity = '';
-    });
-
-    // Start the carousel fresh. Keep split-column out of carousel-mode for
-    // now so all cutouts stay visible while they fly out of the photo; we
-    // switch into carousel-mode once the FLIP finishes.
-    stage3Index = 0;
-    const splitCol = document.getElementById('split-column');
-    splitCol.classList.remove('carousel-mode');
-    document.querySelectorAll('.split-cell').forEach(c => c.classList.remove('active'));
-
-    animatePhotoBoxTo(3, () => {
-      flipCutoutsFromPhoto(photoRect);
-      stage3Render();
-      setTimeout(() => {
-        splitCol.classList.add('carousel-mode');
-        updateSplitStackScroll(stage3Coords(stage3Index).orderIdx);
-      }, 1050);
-    });
-  }, 700);
+// ---- The photo in parts ----
+// One picture for each element of the outfit, laid exactly over the photo. They are invisible until stage 3.
+function buildParts() {
+  const box = document.getElementById('photo-box');
+  let layer = document.getElementById('parts-layer');
+  if (!layer) {
+    layer = document.createElement('div');
+    layer.id = 'parts-layer'; layer.className = 'parts-layer';
+    box.insertBefore(layer, document.getElementById('annotation-svg'));
+  }
+  layer.innerHTML = '';
+  ELEMENTS.forEach((el, i) => {
+    if (!el.cutout_path) return;
+    const bb = el.bbox_pct;
+    const img = document.createElement('img');
+    img.className = 'part'; img.id = 'part-' + i; img.src = el.cutout_path; img.alt = '';
+    img.style.left = bb[0] + '%'; img.style.top = bb[1] + '%';
+    img.style.width = (bb[2] - bb[0]) + '%'; img.style.height = (bb[3] - bb[1]) + '%';
+    layer.appendChild(img);
+  });
 }
 
-function flipCutoutsFromPhoto(photoRect) {
+// How far each part travels in the exploded view, as a share of the photo's width and height.
+// An element the table does not name moves straight out from the middle of the photo.
+const PART_PUSH = { 'head': [5, -7], 'upper-clothes': [-16, -2], 'arms': [24, 0], 'pants': [-6, 4], 'shoes': [8, 6] };
+function explodeParts(on) {
+  const box = document.getElementById('photo-box');
   ELEMENTS.forEach((el, i) => {
-    const img = document.getElementById('cutout-' + i);
+    const img = document.getElementById('part-' + i);
     if (!img) return;
-    img.style.transition = 'none';
-    img.style.transform = '';
-    const dstRect = img.getBoundingClientRect();
-
-    const bb = el.bbox_pct;
-    const srcL = photoRect.left + bb[0]/100 * photoRect.width;
-    const srcT = photoRect.top  + bb[1]/100 * photoRect.height;
-    const srcW = (bb[2]-bb[0])/100 * photoRect.width;
-    const srcH = (bb[3]-bb[1])/100 * photoRect.height;
-
-    const dx = srcL - dstRect.left;
-    const dy = srcT - dstRect.top;
-    const sx = srcW / dstRect.width;
-    const sy = srcH / dstRect.height;
-
-    img.style.transform = 'translate(' + dx + 'px,' + dy + 'px) scale(' + sx + ',' + sy + ')';
-    // Reveal the cutout at the source (photo) position. CSS default is opacity:0 so
-    // the cutouts are invisible until this moment — no one-frame flash at destination.
-    img.style.opacity = '1';
-    void img.offsetWidth;
-    requestAnimationFrame(() => {
-      // Match the photo-shrink CSS transition (1s cubic-bezier) so col 1 + col 2 end in sync.
-      img.style.transition = 'transform 1s cubic-bezier(.55,.05,.2,1)';
-      img.style.transform = '';
-    });
+    const p = PART_PUSH[el.key] || [((el.x_pct || 50) - 50) * 0.4, ((el.y_pct || 50) - 50) * 0.4];
+    img.style.transform = on
+      ? 'translate(' + (p[0] / 100 * box.offsetWidth).toFixed(1) + 'px,' + (p[1] / 100 * box.offsetHeight).toFixed(1) + 'px)'
+      : '';
   });
+}
+
+// ---- 2 -> 3: the photo comes apart into its elements, holds for half a second, and closes up again as it slides
+// left. Once it has closed, every element but the one in question goes slightly translucent. ----
+function transitionToGrid() {
+  const body = document.body;
+  body.classList.add('exploded');
+  requestAnimationFrame(() => explodeParts(true));
+  setTimeout(() => {
+    stage3Index = 0;
+    explodeParts(false);
+    animatePhotoBoxTo(3, () => {
+      stage3Render();
+      setTimeout(() => {
+        body.classList.remove('exploded');
+        // the photo was still sliding when the work first laid out, so place its labels again now
+        annotateAllArtCanvases();
+      }, 1000);
+    });
+  }, 950);
 }
 
 function annotateAllArtCanvases() {
@@ -181,15 +165,6 @@ function annotateAllArtCanvases() {
     if (img.complete && img.naturalWidth) annotateArtCanvas(img);
   });
 }
-function resetGridTransforms() {
-  ELEMENTS.forEach((el, i) => {
-    const img = document.getElementById('cutout-' + i);
-    if (!img) return;
-    img.style.transition = 'none';
-    img.style.transform = '';
-  });
-}
-
 // ---- 3 -> 4: photo grows back to full size on the left, route grid fades in on the right ----
 // Bumped on every entry/exit of stage 4 so in-flight sequence awaits can bail.
 let routeSeqId = 0;
@@ -286,6 +261,8 @@ function startFloatLoop() {
       const ax = tr.baseX + dx, ay = tr.baseY + dy;
       tr.line.setAttribute('x2', ax);
       tr.line.setAttribute('y2', ay);
+      tr.lineHalo.setAttribute('x2', ax);
+      tr.lineHalo.setAttribute('y2', ay);
       tr.anchor.setAttribute('cx', ax);
       tr.anchor.setAttribute('cy', ay);
     }
@@ -317,14 +294,21 @@ function drawAnnotations() {
     // awkward now that all leader lines exit to the right.
     const leftX = (el.bbox_pct[0] / 100) * dispW;
     const rightX = (el.bbox_pct[2] / 100) * dispW;
-    const cx = leftX + (rightX - leftX) * 0.75;
-    const cy = (el.y_pct / 100) * dispH;
+    // The data can say exactly where on the photo the element is (anchor_pct). Without it the point is a guess
+    // from the element's box, which can land beside the thing it names.
+    const cx = el.anchor_pct ? (el.anchor_pct[0] / 100) * dispW : leftX + (rightX - leftX) * 0.75;
+    const cy = el.anchor_pct ? (el.anchor_pct[1] / 100) * dispH : (el.y_pct / 100) * dispH;
 
     const labelY = (slot + 0.5) * (dispH / n);
     const anchorX = dispW + 40;
     const anchorY = labelY;
 
     // Ring at element center (fixed — this is the image-side endpoint)
+    // A pale ring under the dark one, so the mark shows on dark clothes as well as light.
+    const halo = document.createElementNS('http://www.w3.org/2000/svg', 'circle');
+    halo.setAttribute('cx', cx); halo.setAttribute('cy', cy);
+    halo.setAttribute('r', 9); halo.setAttribute('class', 'anno-halo');
+    svg.appendChild(halo);
     const ring = document.createElementNS('http://www.w3.org/2000/svg', 'circle');
     ring.setAttribute('cx', cx); ring.setAttribute('cy', cy);
     ring.setAttribute('r', 9); ring.setAttribute('class', 'anno-ring');
@@ -339,11 +323,16 @@ function drawAnnotations() {
     const angle = Math.atan2(anchorY - cy, anchorX - cx);
     const x1 = cx + Math.cos(angle) * 9;
     const y1 = cy + Math.sin(angle) * 9;
-    const line = document.createElementNS('http://www.w3.org/2000/svg', 'line');
-    line.setAttribute('x1', x1); line.setAttribute('y1', y1);
-    line.setAttribute('x2', anchorX); line.setAttribute('y2', anchorY);
-    line.setAttribute('class', 'anno-line');
-    svg.appendChild(line);
+    const mk = cls => {
+      const l = document.createElementNS('http://www.w3.org/2000/svg', 'line');
+      l.setAttribute('x1', x1); l.setAttribute('y1', y1);
+      l.setAttribute('x2', anchorX); l.setAttribute('y2', anchorY);
+      l.setAttribute('class', cls);
+      svg.appendChild(l);
+      return l;
+    };
+    const lineHalo = mk('anno-line-halo');
+    const line = mk('anno-line');
 
     const anchor = document.createElementNS('http://www.w3.org/2000/svg', 'circle');
     anchor.setAttribute('cx', anchorX); anchor.setAttribute('cy', anchorY);
@@ -352,13 +341,13 @@ function drawAnnotations() {
 
     const box = document.createElement('div');
     box.className = 'label-pill';
-    box.style.top = (labelY - 12) + 'px';
+    box.style.top = (labelY - 17) + 'px';
     box.style.left = (dispW + 46) + 'px';
     box.innerHTML = '<strong>' + el.name + '</strong>' + el.keywords.slice(0, 5).join(' · ');
     layer.appendChild(box);
 
     floatTrackers.push({
-      pill: box, line, anchor,
+      pill: box, line, lineHalo, anchor,
       baseX: anchorX, baseY: anchorY,
       phase: slot * 0.9,
     });
@@ -367,7 +356,7 @@ function drawAnnotations() {
   startFloatLoop();
 }
 
-// ---- Silhouette outlines on photo (pulse on 2→3, persistent on stage 4) ----
+// ---- Silhouette outlines on photo (stage 4) ----
 function drawOutlines() {
   const photo = document.getElementById('user-photo-cutout');
   const svg = document.getElementById('outline-svg');
@@ -398,70 +387,32 @@ function drawOutlines() {
   });
 }
 
-// ---- Stage 3: carousel through artworks, one at a time ----
-// lineage-column shows one artwork at a time; split-column shows only the
-// body part that artwork belongs to. Advance with the prev/next buttons or
-// ←/→ keys. When you cross into a new element, the split-column cutout
-// crossfades too.
+// ---- Stage 3: one work for each element of the outfit ----
+// The photo stays where it is, at full size, with the element in question solid and the rest translucent. The lineage column
+// shows that element's work. Prev/next or the arrow keys step from one element to the next, top to bottom.
+// An element can carry several matches in the data. Only the first is shown.
 let stage3Index = 0;
-
-// Display order for split-column cells and the carousel iteration. Sorted
-// top-to-bottom by each element's vertical centroid, so e.g. arms naturally
-// fall between upper-clothes and pants.
 let stage3Order = [];
+
+function shownMatch(el) { return (el && el.matches && el.matches[0]) || null; }
 
 function initStage3Order() {
   stage3Order = ELEMENTS
     .map((_, i) => i)
+    .filter(i => shownMatch(ELEMENTS[i]))
     .sort((a, b) => ((ELEMENTS[a].y_pct || 0) - (ELEMENTS[b].y_pct || 0)));
 }
 
-function totalStage3Artworks() {
-  return ELEMENTS.reduce((sum, el) => sum + ((el.matches && el.matches.length) || 0), 0);
-}
-// Given a flat index, walk stage3Order to find { ei: ELEMENTS index,
-// mi: match index, orderIdx: position in stage3Order (= split-cell row) }.
+function totalStage3Artworks() { return stage3Order.length; }
 function stage3Coords(idx) {
-  let count = 0;
-  for (let k = 0; k < stage3Order.length; k++) {
-    const ei = stage3Order[k];
-    const m = (ELEMENTS[ei].matches && ELEMENTS[ei].matches.length) || 0;
-    if (idx < count + m) return { ei, mi: idx - count, orderIdx: k };
-    count += m;
-  }
-  return { ei: stage3Order[0] || 0, mi: 0, orderIdx: 0 };
+  return { ei: stage3Order[Math.max(0, Math.min(idx, stage3Order.length - 1))] || 0, mi: 0 };
 }
 
 function buildGrid() {
-  const splitCol = document.getElementById('split-column');
   const lineageCol = document.getElementById('lineage-column');
-  splitCol.innerHTML = '';
   lineageCol.innerHTML = '';
-
-  // Split column: one cell per element, wrapped in a .split-stack that
-  // translates vertically so the active element is centered in the column's
-  // visible window (updateSplitStackScroll). Cells are appended in
-  // top-to-bottom body-part order (stage3Order), so arms naturally fall
-  // between upper-clothes and pants. cutout-<i> IDs still use the original
-  // ELEMENTS index so the 2→3 FLIP keeps working.
   initStage3Order();
-  const stack = document.createElement('div');
-  stack.className = 'split-stack';
-  stack.id = 'split-stack';
-  stage3Order.forEach(i => {
-    const el = ELEMENTS[i];
-    const splitCell = document.createElement('div');
-    splitCell.className = 'split-cell';
-    splitCell.dataset.elIdx = i;
-    const cutoutHtml = el.cutout_path
-      ? '<div class="split-img-wrap"><img id="cutout-' + i + '" src="' + el.cutout_path + '" alt="' + el.name + '"></div>'
-      : '';
-    splitCell.innerHTML = cutoutHtml + '<div class="el-name">' + el.name + '</div>';
-    stack.appendChild(splitCell);
-  });
-  splitCol.appendChild(stack);
 
-  // Lineage column: a single carousel card with prev/next at the bottom.
   const card = document.createElement('div');
   card.className = 'carousel-card';
   card.innerHTML =
@@ -471,6 +422,7 @@ function buildGrid() {
       '<div class="art-labels carousel-labels"></div>' +
     '</div>' +
     '<div class="carousel-info">' +
+      '<div class="carousel-element" id="carousel-element"></div>' +
       '<div class="carousel-title" id="carousel-title"></div>' +
       '<div class="carousel-rationale" id="carousel-rationale"></div>' +
       '<div class="carousel-counter" id="carousel-counter"></div>' +
@@ -483,8 +435,7 @@ function buildGrid() {
 
   const carouselImg = document.getElementById('carousel-img');
   carouselImg.addEventListener('click', () => {
-    const { ei, mi } = stage3Coords(stage3Index);
-    const m = ELEMENTS[ei] && ELEMENTS[ei].matches && ELEMENTS[ei].matches[mi];
+    const m = shownMatch(ELEMENTS[stage3Coords(stage3Index).ei]);
     if (m) openModal(m);
   });
   carouselImg.addEventListener('load', () => {
@@ -500,51 +451,26 @@ function stage3Prev() {
   if (stage3Index > 0) { stage3Index--; stage3Render(); }
 }
 
-// Translate the .split-stack so the active element's cell sits in the visible
-// window. Only meaningful once carousel-mode is on — before that, cells share
-// the column with `flex: 1 1 0` and a translate would scroll most of them
-// right out of view. Takes the cell's position in the visual stack (orderIdx,
-// from stage3Order), not the ELEMENTS index, since cells are appended in
-// stage3Order.
-function updateSplitStackScroll(orderIdx) {
-  const col = document.getElementById('split-column');
-  const stack = document.getElementById('split-stack');
-  if (!col || !stack) return;
-  if (!col.classList.contains('carousel-mode')) {
-    stack.style.transform = '';
-    return;
-  }
-  const h = col.getBoundingClientRect().height;
-  stack.style.transform = 'translateY(' + (-orderIdx * h) + 'px)';
-}
-
 function stage3Render() {
   const total = totalStage3Artworks();
   if (total === 0) return;
-  const { ei, mi, orderIdx } = stage3Coords(stage3Index);
+  const { ei } = stage3Coords(stage3Index);
   const el = ELEMENTS[ei];
-  const match = el && el.matches && el.matches[mi];
+  const match = shownMatch(el);
   if (!match) return;
 
-  document.querySelectorAll('.split-cell').forEach(cell => {
-    cell.classList.toggle('active', parseInt(cell.dataset.elIdx, 10) === ei);
-  });
-  updateSplitStackScroll(orderIdx);
-
-  // Light up the active element's outline on the photo in green for extra
-  // oomph; drawOutlines tagged each shape with dataset.elIdx.
-  document.querySelectorAll('#outline-svg [data-el-idx]').forEach(shape => {
-    shape.classList.toggle('active', parseInt(shape.dataset.elIdx, 10) === ei);
-  });
+  // The element in question stays solid on the photo. The rest of the photo is translucent (see .part in the stylesheet).
+  document.querySelectorAll('.part').forEach(p => p.classList.toggle('active', p.id === 'part-' + ei));
 
   const img = document.getElementById('carousel-img');
-  if (img.src !== match.img) img.src = match.img;
   img._tags = Array.isArray(match.tags) ? match.tags : [];
+  if (img.getAttribute('src') !== match.img) img.src = match.img;
 
+  document.getElementById('carousel-element').textContent = el.name || '';
   document.getElementById('carousel-title').textContent = match.title || 'Untitled';
   document.getElementById('carousel-rationale').textContent = match.rationale || '';
   document.getElementById('carousel-counter').textContent =
-    (stage3Index + 1) + ' / ' + total + ' · ' + (el.name || '');
+    (stage3Index + 1) + ' / ' + total + ' · Gallery ' + (match.gallery_number || '');
 
   const prev = document.querySelector('.carousel-prev');
   const next = document.querySelector('.carousel-next');
@@ -575,10 +501,12 @@ function annotateArtCanvas(imgEl) {
   const cw = canvasRect.width, ch = canvasRect.height;
   if (cw < 40 || ch < 40) return;
 
-  const natural = { w: imgEl.naturalWidth || 1, h: imgEl.naturalHeight || 1 };
-  const scale = Math.min(cw / natural.w, ch / natural.h);
-  const renderedW = natural.w * scale, renderedH = natural.h * scale;
-  const offsetX = (cw - renderedW) / 2, offsetY = (ch - renderedH) / 2;
+  // Where the picture really sits in the canvas. It is never drawn larger than its own pixels, so working this
+  // out from the canvas size put the dots off the work whenever the picture was smaller than the canvas.
+  const ir = imgEl.getBoundingClientRect();
+  const renderedW = ir.width, renderedH = ir.height;
+  const offsetX = ir.left - canvasRect.left, offsetY = ir.top - canvasRect.top;
+  if (renderedW < 20 || renderedH < 20) return;
   svg.setAttribute('viewBox', '0 0 ' + cw + ' ' + ch);
 
   // Sort by dot-y so pills stack top→bottom in the same order as their dots,
@@ -609,7 +537,7 @@ function annotateArtCanvas(imgEl) {
     pill.textContent = t.label;
     pill.style.right = RIGHT_INSET + 'px';
     pill.style.left = 'auto';
-    pill.style.top = Math.round((slot + 0.5) * (ch / n) - 7) + 'px';
+    pill.style.top = Math.round((slot + 0.5) * (ch / n) - 12) + 'px';
     labels.appendChild(pill);
 
     const r = pill.getBoundingClientRect();
@@ -621,21 +549,30 @@ function annotateArtCanvas(imgEl) {
 
     // Leader from the pill's left edge to the dot.
     const pillLeft = cw - RIGHT_INSET - pw;
-    const lineStartX = pillLeft - 2;
+    const lineStartX = pillLeft;
     const lineStartY = ly + ph / 2;
-    const line = document.createElementNS('http://www.w3.org/2000/svg', 'line');
-    line.setAttribute('x1', lineStartX); line.setAttribute('y1', lineStartY);
-    line.setAttribute('x2', px); line.setAttribute('y2', py);
-    svg.insertBefore(line, dot); // line below dot
+    // A pale line under the dark one, so it still reads where it crosses a dark work.
+    ['art-line-halo', 'art-line'].forEach(cls => {
+      const line = document.createElementNS('http://www.w3.org/2000/svg', 'line');
+      line.setAttribute('x1', lineStartX); line.setAttribute('y1', lineStartY);
+      line.setAttribute('x2', px); line.setAttribute('y2', py);
+      line.setAttribute('class', cls);
+      svg.insertBefore(line, dot); // lines below the dot
+    });
   });
 }
 
 // ---- Stage 4 route zigzag: row 0 L→R, row 1 R→L, row 2 L→R, ... ----
+// Only the works stage 3 shows are on the route, in the order the data gives (gallery order).
+function routeStops() {
+  const ids = new Set(ELEMENTS.map(shownMatch).filter(Boolean).map(m => m.object_id));
+  return ROUTE.filter(s => ids.has(s.object_id));
+}
 function buildRouteGrid() {
   const routeGrid = document.getElementById('route-grid');
   routeGrid.innerHTML = '';
   const perRow = 3;
-  ROUTE.forEach((stop, idx) => {
+  routeStops().forEach((stop, idx) => {
     // logical index 'idx' is route order; compute visual column with boustrophedon flip
     const ri = Math.floor(idx / perRow);
     const colInRow = idx % perRow;
@@ -753,7 +690,7 @@ function markCurrentFound() {
   btn.textContent = 'Found ✓'; btn.className = 'mark-found-btn done';
   const cell = document.getElementById('route-' + currentModalOid);
   if (cell) cell.classList.add('found');
-  if (foundSet.size === ROUTE.length) {
+  if (foundSet.size === routeStops().length) {
     const sub = document.getElementById('subtitle');
     if (sub) sub.textContent = 'You found them all. Your history, complete.';
   }

@@ -1,9 +1,16 @@
 import { z } from "zod";
 
 const sectionSchema = z.object({
-  type: z.enum(["text", "image", "video", "heading"]),
+  // placeholder: a blank rectangle holding the place of a picture still to come
+  type: z.enum(["text", "image", "video", "heading", "placeholder"]),
   size: z.enum(["h", "f", "t", "t2", "q", "s", "1"]),
+  // label: a small heading over a text block
+  label: z.string().optional(),
   text: z.array(z.string()).optional(),
+  // facts: short labelled lines in a text block (Role, Duration), the label in bold on its own line
+  facts: z.array(z.object({ label: z.string().min(1), text: z.string().min(1) })).optional(),
+  // note: a closing aside in a text block, set in italic
+  note: z.string().optional(),
   src: z.string().optional(),
   alt: z.string().optional(),
   style: z.string().optional(),

@@ -1,0 +1,123 @@
+{
+  "name": "One-Dimensional Wave Equation",
+  "slug": "waveEquation",
+  "year": 2016,
+  "tags": [
+    "Simulation",
+    "Engineering",
+    "Creative Technology"
+  ],
+  "description": "A wave solver written three ways, one on a single processor and two on a graphics card, to measure what the card buys.",
+  "thumbnail": "/media/waveEquation/thumbnail.mp4",
+  "thumbnailWidth": 1080,
+  "thumbnailHeight": 1080,
+  "size": "1x1",
+  "order": 310,
+  "content": [
+    {
+      "sections": [
+        {
+          "type": "video",
+          "size": "f",
+          "src": "/media/waveEquation/wave.mp4",
+          "poster": "/media/waveEquation/wave_poster.webp",
+          "alt": "Three graphs against position, drawn from the solver’s own output files. A step travels to the right. A sine wave travels to the right and comes back in on the left. A box travels to the right with its corners rounding off"
+        }
+      ]
+    },
+    {
+      "sections": [
+        {
+          "type": "text",
+          "size": "t2",
+          "text": [
+            "The one-dimensional wave equation maps a wave form as it travels along one direction over time. This project for High Performance Scientific Computing (ME 766) at IIT Bombay, by a group of three in 2016, solved it once on a single processor and twice on a graphics card, and measured the difference."
+          ]
+        },
+        {
+          "type": "text",
+          "size": "t",
+          "facts": [
+            {
+              "label": "Role",
+              "text": "One of a group of three"
+            },
+            {
+              "label": "Year",
+              "text": "2016"
+            },
+            {
+              "label": "Built with",
+              "text": "C++, CUDA and Python"
+            },
+            {
+              "label": "Machine",
+              "text": "The aerospace CFD lab server, an Intel Xeon E5620 with four Tesla C2050 GPUs"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "sections": [
+        {
+          "type": "heading",
+          "size": "f",
+          "text": [
+            "The approach"
+          ]
+        }
+      ]
+    },
+    {
+      "sections": [
+        {
+          "type": "text",
+          "size": "h",
+          "text": [
+            "The solver uses a forward-time, backward-space (FTBS) scheme, the most stable one for this problem. Each new value at a point is a blend of the old value at that point and the old value at the point behind it.",
+            "It was written three ways. A serial version runs on one processor. One CUDA version puts every point in space on its own thread in a single block. A second CUDA version splits the points over ten blocks."
+          ]
+        },
+        {
+          "type": "text",
+          "size": "h",
+          "text": [
+            "Three inputs were run. For the step, the left edge is held at one. For the sine and the box, whatever leaves on the right comes back in on the left.",
+            "The program writes every time step to a text file. A Python script reads the file and plots the wave against position, as a graph that changes over time."
+          ]
+        }
+      ]
+    },
+    {
+      "sections": [
+        {
+          "type": "heading",
+          "size": "f",
+          "text": [
+            "The outcome"
+          ]
+        }
+      ]
+    },
+    {
+      "sections": [
+        {
+          "type": "text",
+          "size": "t",
+          "text": [
+            "The graphics card did not win by much. On small grids the CUDA versions were mostly slower than the serial one, because every time step copies the whole array to the card and back.",
+            "Between 2,000 and 3,000 grid points the card pulled ahead, and at its best it was 1.2 times as fast. The single block was a little faster than ten blocks in most runs.",
+            "The largest sine run, 10,000 points over 50,000 time steps, took the serial version just under four minutes."
+          ]
+        },
+        {
+          "type": "image",
+          "size": "t2",
+          "src": "/media/waveEquation/speedup.webp",
+          "alt": "A chart of speed-up against grid points for the step, sine and box inputs. All three sit below one for small grids and rise to between 1.1 and 1.2 from about 2,000 points"
+        }
+      ]
+    }
+  ]
+}

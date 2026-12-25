@@ -5,8 +5,9 @@
   "tags": [
     "Physical",
     "Arduino",
-    "Conceptual",
-    "Art"
+    "Robotics",
+    "Art",
+    "Creative Technology"
   ],
   "description": "An installation reflecting on humanity's grapple with legacy",
   "thumbnail": "/media/ephemera/ephemera.mp4",
@@ -14,7 +15,7 @@
   "thumbnailHeight": 1080,
   "size": "2x2",
   "position": 2,
-  "order": 2,
+  "order": 70,
   "featured": true,
   "featuredOrder": 0,
   "content": [
@@ -61,7 +62,9 @@
         {
           "type": "heading",
           "size": "f",
-          "text": ["The Exhibition"]
+          "text": [
+            "Currents New Media"
+          ]
         }
       ]
     },
@@ -71,7 +74,58 @@
           "type": "text",
           "size": "t",
           "text": [
-            "This installation was showcased at 2025 New York Design Week as part of the 'What Comes After No One' exhibition. The warm copper glow and color field composition drew comparisons to Rothko from visitors, an unintended resonance that reinforced the piece's meditation on presence and absence."
+            "In June 2026 Ephemera travelled to Santa Fe, New Mexico, for the Currents New Media Festival. Its electronics were rebuilt there so the piece could run eight hours a day through the festival."
+          ]
+        },
+        {
+          "type": "image",
+          "size": "t2",
+          "src": "/media/ephemera/currents_wall.webp",
+          "alt": "Ephemera glowing on a dark wall at Currents New Media in Santa Fe, its label lit beside it"
+        }
+      ]
+    },
+    {
+      "sections": [
+        {
+          "type": "image",
+          "size": "t",
+          "src": "/media/ephemera/currents_visitor.webp",
+          "alt": "A visitor in silhouette reads the label beside the glowing piece"
+        },
+        {
+          "type": "image",
+          "size": "t",
+          "src": "/media/ephemera/currents_mist.webp",
+          "alt": "The enclosure filled with lit mist, on its pedestal"
+        },
+        {
+          "type": "image",
+          "size": "t",
+          "src": "/media/ephemera/currents_copper.webp",
+          "alt": "The mist drawn back, the copper plate dark inside the enclosure"
+        }
+      ]
+    },
+    {
+      "sections": [
+        {
+          "type": "heading",
+          "size": "f",
+          "text": [
+            "NYCxDesign"
+          ]
+        }
+      ]
+    },
+    {
+      "sections": [
+        {
+          "type": "text",
+          "size": "t",
+          "text": [
+            "Ephemera was first shown in May 2025 at New York Design Week, in “What Comes After No One? Future Artifacts for a Final Generation”, an official NYCxDesign exhibition. The show was co-produced with six other speculative futures artists.",
+            "The warm copper glow and color field composition drew comparisons to Rothko from visitors, an unintended resonance that reinforced the piece's meditation on presence and absence."
           ]
         },
         {
@@ -109,7 +163,9 @@
         {
           "type": "heading",
           "size": "f",
-          "text": ["Making"]
+          "text": [
+            "Making"
+          ]
         }
       ]
     },

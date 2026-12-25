@@ -14,24 +14,13 @@ import TerminalPlayground from "./terminal/TerminalPlayground";
 import PhysicsPlayground from "./physics/PhysicsPlayground";
 import WordSearchPlayground from "./wordsearch/WordSearchPlayground";
 
+// The order they are shown in. The site opens on the first, and the corner button steps to the next.
 export const playgroundRegistry: PlaygroundMeta[] = [
-  {
-    id: "explosion",
-    name: "Explosion",
-    label: "Animated rectangles forming LEFFIN",
-    component: ExplosionPlayground,
-  },
   {
     id: "dictionary",
     name: "Dictionary",
     label: "Dictionary definition of Leffin",
     component: DictionaryPlayground,
-  },
-  {
-    id: "terminal",
-    name: "Terminal",
-    label: "Terminal CLI typing Leffin",
-    component: TerminalPlayground,
   },
   {
     id: "physics",
@@ -44,5 +33,17 @@ export const playgroundRegistry: PlaygroundMeta[] = [
     name: "Word Search",
     label: "Word search puzzle with identity words",
     component: WordSearchPlayground,
+  },
+  {
+    id: "explosion",
+    name: "Explosion",
+    label: "Animated rectangles forming LEFFIN",
+    component: ExplosionPlayground,
+  },
+  {
+    id: "terminal",
+    name: "Terminal",
+    label: "Terminal CLI typing Leffin",
+    component: TerminalPlayground,
   },
 ];

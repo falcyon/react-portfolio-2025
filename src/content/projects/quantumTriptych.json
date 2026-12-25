@@ -1,0 +1,119 @@
+{
+  "name": "Quantum Triptych",
+  "slug": "quantumTriptych",
+  "year": 2021,
+  "tags": [
+    "Film",
+    "Quantum",
+    "Art",
+    "Creative Technology"
+  ],
+  "description": "Using IBM’s Quantum Composer to act as an editor for a short film.",
+  "thumbnail": "/media/quantumTriptych/thumbnail.mp4",
+  "thumbnailWidth": 1080,
+  "thumbnailHeight": 1080,
+  "size": "1x1",
+  "order": 265,
+  "interactiveUrl": "https://editor.p5js.org/Falcyon/full/VbNi3YKbO",
+  "content": [
+    {
+      "sections": [
+        {
+          "type": "video",
+          "size": "f",
+          "src": "/media/quantumTriptych/film_triptych.mp4",
+          "poster": "/media/quantumTriptych/film_triptych_poster.webp",
+          "alt": "A film in three tall panels side by side. Each panel plays a high-contrast clip in its own tint, such as a swing set in violet beside an aircraft tail in green and again in blue"
+        }
+      ]
+    },
+    {
+      "sections": [
+        {
+          "type": "text",
+          "size": "t2",
+          "text": [
+            "Quantum Triptych is a short film in three panels that a quantum computer edited. The same sixteen clips play in every panel. Which clip comes when, how long it lasts, what colour it takes and how hard its contrast is were all read from the results of a quantum circuit.",
+            "It was made at the Quantum Design Jam of The New School and IBM Quantum in October 2021."
+          ]
+        },
+        {
+          "type": "text",
+          "size": "t",
+          "facts": [
+            {
+              "label": "Event",
+              "text": "Quantum Design Jam, October 2021"
+            },
+            {
+              "label": "Built with",
+              "text": "IBM Quantum Composer, Python and MoviePy"
+            },
+            {
+              "label": "Length",
+              "text": "1 minute 40 seconds"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "sections": [
+        {
+          "type": "heading",
+          "size": "f",
+          "text": [
+            "How it works"
+          ]
+        }
+      ]
+    },
+    {
+      "sections": [
+        {
+          "type": "text",
+          "size": "t",
+          "text": [
+            "A circuit built in IBM’s Quantum Composer is run and measured, and its results come back as strings of ones and zeros.",
+            "A Python notebook turns those strings into edits. One string of sixteen bits decides the order of a panel’s clips, by swapping two neighbours wherever a bit is one. Three bits for each clip set its tint, one bit sets its contrast, and a number sets how many seconds of it play."
+          ]
+        },
+        {
+          "type": "image",
+          "size": "t2",
+          "src": "/media/quantumTriptych/notebook.webp",
+          "alt": "The notebook. Lists of bit strings for sequence, tint and contrast and a list of durations, followed by a loop that trims, tints and orders each clip and lays the three panels side by side"
+        }
+      ]
+    },
+    {
+      "sections": [
+        {
+          "type": "heading",
+          "size": "f",
+          "text": [
+            "Entangled durations"
+          ]
+        }
+      ]
+    },
+    {
+      "sections": [
+        {
+          "type": "text",
+          "size": "t",
+          "text": [
+            "The three panels are tied to one another. A clip that runs long in one panel tends to run long in the other two, and a clip that is cut short is short in all three.",
+            "The chart shows the seconds each of the sixteen clips plays, panel by panel. The same shape repeats three times."
+          ]
+        },
+        {
+          "type": "image",
+          "size": "t2",
+          "src": "/media/quantumTriptych/durations.webp",
+          "alt": "A bar chart titled Entangled Durations. Sixteen bars for each of three panels, labelled by clip from 0000 to 1111. In every panel the first six bars and the last two are tall and the rest are short"
+        }
+      ]
+    }
+  ]
+}

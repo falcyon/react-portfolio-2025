@@ -23,6 +23,11 @@
   color: var(--accent);
 }
 
+.cardLink:hover .cardName,
+.cardLink:hover .cardYear {
+  opacity: 1;
+}
+
 .cardLocked {
   cursor: default;
 }
@@ -69,8 +74,7 @@
   font-family: var(--font-sans);
   font-size: 0.65rem;
   font-weight: 700;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
+  letter-spacing: 0.01em;
   color: var(--background);
   background: var(--accent);
   padding: 3px 8px;
@@ -126,8 +130,14 @@
   font-family: var(--font-sans);
   font-style: normal;
   font-weight: 700;
-  font-size: 0.95rem;
+  font-size: 0.78rem;
+  text-transform: uppercase;
   letter-spacing: 0.02em;
+  opacity: 0.6;
+}
+
+.cardNamePipe {
+  font-weight: 400;
 }
 
 .cardYear {
@@ -140,11 +150,12 @@
 }
 
 .cardDescription {
-  font-size: 0.85rem;
-  font-weight: 300;
-  margin: 4px 0 0;
-  opacity: 0.6;
-  line-height: 1.4;
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-size: 1.07rem;
+  font-weight: 400;
+  margin: 7px 0 0;
+  line-height: 1.25;
 }
 
 .cardTags {
@@ -152,7 +163,7 @@
   flex-wrap: wrap;
   align-items: center;
   gap: var(--space-xs);
-  margin-top: 6px;
+  margin-top: 10px;
 }
 
 .cardTag {
@@ -160,12 +171,12 @@
   font-family: var(--font-sans);
   font-style: normal;
   font-weight: 400;
-  font-size: 0.75rem;
+  font-size: 0.68rem;
   letter-spacing: 0.03em;
-  padding: 3px 10px;
-  border: 1px solid var(--foreground);
+  padding: 2px 8px;
+  border: 1px solid color-mix(in srgb, var(--foreground) 35%, transparent);
   background: var(--background);
-  color: var(--foreground);
+  color: color-mix(in srgb, var(--foreground) 60%, transparent);
   cursor: pointer;
   transition: color var(--duration-base), border-color var(--duration-base);
 }
@@ -183,8 +194,7 @@
   transform: translateY(-4px);
   font-family: var(--font-sans);
   font-size: 0.65rem;
-  letter-spacing: 0.03em;
-  text-transform: uppercase;
+  letter-spacing: 0.01em;
   color: var(--disabled);
   white-space: nowrap;
   pointer-events: none;
@@ -215,11 +225,11 @@
 
 @media (max-width: 700px) {
   .cardName {
-    font-size: 0.75rem;
+    font-size: 0.68rem;
   }
 
   .cardDescription {
-    font-size: 0.7rem;
+    font-size: 0.9rem;
   }
 
   .cardTags {

@@ -4,6 +4,8 @@
 
 Personal portfolio for Leffin, a multidisciplinary New Media Artist. Deployed at **leff.in** on Vercel.
 
+**Previews run on cube, not Vercel.** `vercel.json` turns Vercel builds off for `preview/*` branches. The working copy on cube (`/mnt/WD1/projects/react-portfolio-2025`) is served at `http://cube:3020` on Tailscale by the user service `portfolio-preview` (nixos-config). After a change there, `npm run build`, then `systemctl --user restart portfolio-preview`. `vercel.json` does not apply on cube, so its redirects and the `/stats` tracker path are missing there. The jour case study's diagrams and screens are made in `/mnt/WD1/projects/jour-demo` (a copy of jour with invented data, see its README).
+
 ## Tech Stack
 
 - **Framework**: Next.js 16 (App Router), React 19
@@ -26,12 +28,13 @@ All editable content lives in `src/content/`:
 - **Projects**: `src/content/projects/[slug].json` — unified metadata + content per project
 - **About**: `src/content/about.json` — bio, credentials, exhibitions, speaking, press
 - **News**: `src/content/news.json` — news ticker items (with explicit `expires` date)
-- **Lab**: `src/content/lab.json` — lab experiments list
 - **`src/data/projects.ts`**: AUTO-GENERATED from project JSONs. **Never edit manually.**
 - **Build script**: `"build": "node scripts/generate-projects-array.mjs && next build"` — auto-regenerates before every build
 - Client components import `projectsArray` from `data/projects.ts` (static, bundleable)
 - Server components can use `src/lib/projects.ts` (fs-based loader with Zod validation)
 - Zod schema at `src/lib/projectSchema.ts`
+- A content section of type `placeholder` is a blank 16 by 9 rectangle holding the place of a picture still to come (its `alt` says which picture). `public/media/placeholder/blank_16x9.png` is the same for a display picture
+- No project is locked. The `locked` field and the card's lock still exist in the code, unused
 
 ## Media Organization
 
@@ -63,11 +66,11 @@ The hero section uses shuffleable visual identity cards called **Playground** it
 ## Site Structure
 
 - `/` — Landing page (PlaygroundHost → NewsSection → FeaturedProjects)
-- `/projects` — Projects grid
+- `/case-studies` and `/art` — the two sections, in the menu as Case Studies and Art + Tech. Each is the projects grid with the projects tagged `Design` or `Art` (a project can be in both). `/design` redirects to the first and `/creative-tech` to the second, so a link can carry the word its reader hopes for
+- `/projects` — every project in one grid, with presets for All and the two sections. Not in the menu (the landing page's "view all" and a project page's close button lead here)
 - `/projects/[slug]` — Individual project pages (SSG from JSON, shows thumbnail in header)
 - `/about` — Bio, exhibitions, speaking, press (from `content/about.json`)
-- `/lab` — p5.js sketches and interactive experiments (from `content/lab.json`)
-- `/lab/dinoRevenge` — Proxied via Vercel rewrite
+- `/interactives/dinoRevenge`, `/interactives/emergence`, `/interactives/whoAreYouWearing` — the live pieces (proxied or served from `public/`). There is no Interactives page: a project page links to its live version (`interactiveUrl`), and `/interactives` redirects to `/art`
 - `not-found.tsx` — Custom 404 page with falling dot animation (CSS keyframes, no JS)
 
 ## Commands

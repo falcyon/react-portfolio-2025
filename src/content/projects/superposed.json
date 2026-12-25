@@ -1,0 +1,145 @@
+{
+  "name": "MIT Reality Hack | Superposed",
+  "slug": "superposed",
+  "year": 2023,
+  "tags": [
+    "Interactive",
+    "Mixed Reality",
+    "Creative Technology"
+  ],
+  "description": "A shared canvas in mixed reality, where people in one room draw in the air together.",
+  "thumbnail": "/media/superposed/thumbnail.mp4",
+  "thumbnailWidth": 1080,
+  "thumbnailHeight": 1080,
+  "size": "1x1",
+  "order": 135,
+  "content": [
+    {
+      "sections": [
+        {
+          "type": "video",
+          "size": "f",
+          "src": "/media/superposed/film_hello.mp4",
+          "poster": "/media/superposed/film_hello_poster.webp",
+          "alt": "The view through a headset. The room and the people in it show in blue and white, and over them float strokes of colour drawn in the air. A ring, a smiling face in a frame, and the word hello"
+        }
+      ]
+    },
+    {
+      "sections": [
+        {
+          "type": "text",
+          "size": "t2",
+          "text": [
+            "Superposed turns a room into a canvas that everyone in it shares. Each person wears a headset, sees the real room through it, and draws in three dimensions in the space between them. It was built at MIT Reality Hack in January 2023 by a team of five."
+          ]
+        },
+        {
+          "type": "text",
+          "size": "t",
+          "facts": [
+            {
+              "label": "Role",
+              "text": "Team lead and lead developer"
+            },
+            {
+              "label": "Team",
+              "text": "Five people"
+            },
+            {
+              "label": "Event",
+              "text": "MIT Reality Hack, January 2023"
+            },
+            {
+              "label": "Built with",
+              "text": "Unity, Meta Quest passthrough and Normcore"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "sections": [
+        {
+          "type": "heading",
+          "size": "f",
+          "text": [
+            "The idea"
+          ]
+        }
+      ]
+    },
+    {
+      "sections": [
+        {
+          "type": "text",
+          "size": "h",
+          "text": [
+            "Passthrough was very new at the time. A headset could show its wearer the real room in place of a virtual one, and few things had been made for it.",
+            "The idea was to use that for being together. People who share a room would also share one virtual canvas laid over it, and could draw in it side by side."
+          ]
+        }
+      ]
+    },
+    {
+      "sections": [
+        {
+          "type": "heading",
+          "size": "f",
+          "text": [
+            "How it works"
+          ]
+        }
+      ]
+    },
+    {
+      "sections": [
+        {
+          "type": "text",
+          "size": "t",
+          "text": [
+            "A stroke is a ribbon that follows the hand through the air. It stays where it was drawn, so a person can walk round it or through it.",
+            "Every stroke is sent to the other headsets as it is drawn, so each person sees what the others are making while they make it. The dark shapes that move about in the films are the other people’s heads and hands."
+          ]
+        },
+        {
+          "type": "video",
+          "size": "t2",
+          "src": "/media/superposed/film_colour.mp4",
+          "poster": "/media/superposed/film_colour_poster.webp",
+          "alt": "Strokes of several colours hang over a table of laptops, with small yellow dots drifting through the room. A dark oval, another person’s head, moves past on the right"
+        }
+      ]
+    },
+    {
+      "sections": [
+        {
+          "type": "heading",
+          "size": "f",
+          "text": [
+            "Over the hackathon"
+          ]
+        }
+      ]
+    },
+    {
+      "sections": [
+        {
+          "type": "text",
+          "size": "t",
+          "text": [
+            "The first working build drew plain ribbons in one colour, with a few coloured cubes fixed in the room.",
+            "By the final afternoon the strokes had colour and a toothed edge, and people were writing words and drawing faces in the air for each other."
+          ]
+        },
+        {
+          "type": "video",
+          "size": "t2",
+          "src": "/media/superposed/film_early.mp4",
+          "poster": "/media/superposed/film_early_poster.webp",
+          "alt": "An early build. A plain dark ribbon is drawn in the air under a ceiling of glass globes, with a dark oval marking another person"
+        }
+      ]
+    }
+  ]
+}

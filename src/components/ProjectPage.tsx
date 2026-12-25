@@ -1,3 +1,4 @@
+import { Fragment } from "react";
 import Image from "next/image";
 import styles from "./ProjectPage.module.css";
 import UnderConstruction from "./UnderConstruction";
@@ -5,11 +6,24 @@ import CloseButton from "./CloseButton";
 import PagePreloader from "./PagePreloader";
 import ResponsiveVideo from "./ResponsiveVideo";
 import ExternalIcon from "./ExternalIcon";
+import { HIDDEN_TAGS } from "@/data/groups";
+
+/** A paragraph of copy. "[words](https://…)" becomes a link that opens in a new tab. */
+function renderText(text: string) {
+    const parts = text.split(/(\[[^\]]+\]\(https?:\/\/[^)\s]+\))/g);
+    return parts.map((part, i) => {
+        const link = part.match(/^\[([^\]]+)\]\((https?:\/\/[^)\s]+)\)$/);
+        return link ? <a key={i} href={link[2]} target="_blank" rel="noopener noreferrer">{link[1]}</a> : part;
+    });
+}
 
 interface Section {
-    type: "text" | "image" | "video" | "heading";
+    type: "text" | "image" | "video" | "heading" | "placeholder";
     size: "h" | "f" | "t" | "t2" | "q" | "s";
+    label?: string;
     text?: string[];
+    facts?: { label: string; text: string }[];
+    note?: string;
     src?: string;
     alt?: string;
     style?: string;
@@ -21,7 +35,9 @@ interface Exhibition {
     venue: string;
     location: string;
     year: string;
-    href: string;
+    href?: string;
+    // "hackathon": the work was built there, it was not shown there
+    kind?: string;
 }
 
 interface Credit {
@@ -60,13 +76,21 @@ export default function ProjectPage({ project, exhibitions }: ProjectProps) {
             <div className={styles.projectPageDiv}>
                 <CloseButton />
                 <div className={styles.tagsContainer}>
-                    {project.tags.map((tag, index) => (
+                    {project.tags.filter((tag) => !HIDDEN_TAGS.has(tag)).map((tag, index) => (
                         <span key={index} className={styles.tag}>{tag}</span>
                     ))}
                 </div>
                 <div className={styles.projectHeader}>
                     <div className={styles.headerText}>
-                        <h1>{project.name}</h1>
+                        {/* The name as its card shows it: capitals, with the "|" in the regular weight */}
+                        <h1>
+                            {project.name.split("|").map((part, i) => (
+                                <Fragment key={i}>
+                                    {i > 0 && <span className={styles.namePipe}>|</span>}
+                                    {part}
+                                </Fragment>
+                            ))}
+                        </h1>
                         <h2>{project.description}</h2>
                         <h2>[{project.year}]</h2>
                         {(project.interactiveUrl || sourceUrl) && (
@@ -93,10 +117,13 @@ export default function ProjectPage({ project, exhibitions }: ProjectProps) {
                                 )}
                             </div>
                         )}
-                        {exhibitions && exhibitions.length > 0 && (
-                            <div className={styles.exhibitions}>
-                                <span className={styles.exhibitionsLabel}>Exhibited at</span>
-                                {exhibitions.map((ex, i) => (
+                        {[
+                            { label: "Exhibited at", list: (exhibitions ?? []).filter((ex) => ex.kind !== "hackathon") },
+                            { label: "Built at", list: (exhibitions ?? []).filter((ex) => ex.kind === "hackathon") },
+                        ].map(({ label, list }) => list.length > 0 && (
+                            <div key={label} className={styles.exhibitions}>
+                                <span className={styles.exhibitionsLabel}>{label}</span>
+                                {list.map((ex, i) => ex.href ? (
                                     <a
                                         key={i}
                                         href={ex.href}
@@ -106,9 +133,13 @@ export default function ProjectPage({ project, exhibitions }: ProjectProps) {
                                     >
                                         {ex.venue}, {ex.location} ({ex.year})
                                     </a>
+                                ) : (
+                                    <span key={i} className={styles.exhibition}>
+                                        {ex.venue}, {ex.location} ({ex.year})
+                                    </span>
                                 ))}
                             </div>
-                        )}
+                        ))}
                         {project.credits && project.credits.length > 0 && (
                             <div className={styles.credits}>
                                 <span className={styles.creditsLabel}>Credits</span>
@@ -137,14 +168,23 @@ export default function ProjectPage({ project, exhibitions }: ProjectProps) {
                                         case "text":
                                             return (
                                                 <div key={idx} className={`${styles[section.size]} ${styles.textSection}`}>
-                                                    {section.text?.map((paragraph, pIndex) => (
-                                                        <p key={pIndex}>{paragraph}</p>
+                                                    {section.label && <h4>{section.label}</h4>}
+                                                    {section.facts?.map((fact, fIndex) => (
+                                                        <div key={fIndex} className={styles.fact}>
+                                                            <h4>{fact.label}</h4>
+                                                            <p>{renderText(fact.text)}</p>
+                                                        </div>
                                                     ))}
+                                                    {section.text?.map((paragraph, pIndex) => (
+                                                        <p key={pIndex}>{renderText(paragraph)}</p>
+                                                    ))}
+                                                    {section.note && <p className={styles.note}>{section.note}</p>}
                                                 </div>
                                             );
                                         case "image":
                                             return (
                                                 <div key={idx} className={`${styles[section.size]} ${styles.imageSection}`}>
+                                                    <div className={styles.frame}>
                                                     <Image
                                                         src={section.src || ""}
                                                         alt={section.alt ?? ""}
@@ -153,12 +193,19 @@ export default function ProjectPage({ project, exhibitions }: ProjectProps) {
                                                         className={styles.image}
                                                         style={section.style ? Object.fromEntries(section.style.split(";").filter(Boolean).map(s => { const [k, v] = s.split(":").map(x => x.trim()); return [k, v]; })) : undefined}
                                                     />
+                                                    </div>
                                                 </div>
                                             );
                                         case "video":
                                             return (
                                                 <div key={idx} className={`${styles[section.size]} ${styles.videoSection}`}>
-                                                    <ResponsiveVideo src={section.src || ""} controls={section.controls} poster={section.poster} />
+                                                    <div className={styles.frame}><ResponsiveVideo src={section.src || ""} controls={section.controls} poster={section.poster} /></div>
+                                                </div>
+                                            );
+                                        case "placeholder":
+                                            return (
+                                                <div key={idx} className={`${styles[section.size]} ${styles.placeholderSection}`}>
+                                                    <div className={styles.placeholder} role="img" aria-label={section.alt ?? "Image to come"} />
                                                 </div>
                                             );
                                         case "heading":

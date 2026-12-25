@@ -4,7 +4,6 @@
   "year": 2022,
   "tags": [
     "Physical",
-    "Conceptual",
     "Art"
   ],
   "description": "A sculpture made up of conversations about nihilism.",
@@ -37,12 +36,12 @@
         {
           "type": "image",
           "size": "h",
-          "src": "/media/conversationSculpture/convo1.png"
+          "src": "/media/conversationSculpture/convo1.webp"
         },
         {
           "type": "image",
           "size": "h",
-          "src": "/media/conversationSculpture/convo3.png"
+          "src": "/media/conversationSculpture/convo3.webp"
         }
       ]
     },
@@ -72,5 +71,5 @@
       ]
     }
   ],
-  "order": 22
+  "order": 180
 }

@@ -48,6 +48,14 @@
       "href": "https://currentsnewmedia.org"
     },
     {
+      "venue": "Anthropic × The Met Hackathon",
+      "work": "Who Are You Wearing?",
+      "slug": "whoAreYouWearing",
+      "location": "New York, NY",
+      "year": "Apr 2026",
+      "kind": "hackathon"
+    },
+    {
       "venue": "NYCxDesign",
       "work": "Ephemera",
       "slug": "ephemera",
@@ -57,15 +65,15 @@
     },
     {
       "venue": "LUMA Festival",
-      "work": "\u2026But Words Will Echo in My Soul",
+      "work": "…But Words Will Echo in My Soul",
       "slug": "andWordsWillEchoInMySoul",
       "location": "Binghamton, NY",
       "year": "Sep 2024",
       "href": "https://lumafestival.com/feature/but-words-will-echo-in-my-soul/"
     },
     {
-      "venue": "Parsons \u00d7 LG AI Research",
-      "work": "\u2026But Words Will Echo in My Soul",
+      "venue": "Parsons × LG AI Research",
+      "work": "…But Words Will Echo in My Soul",
       "slug": "andWordsWillEchoInMySoul",
       "location": "New York, NY",
       "year": "Dec 2023",
@@ -94,9 +102,33 @@
       "location": "New York, NY",
       "year": "Apr 2023",
       "href": "https://amtmovingimagefetival2023.webflow.io/"
+    },
+    {
+      "venue": "MIT Reality Hack",
+      "work": "Superposed",
+      "slug": "superposed",
+      "location": "Cambridge, MA",
+      "year": "Jan 2023",
+      "href": "https://www.realityhackatmit.com/",
+      "kind": "hackathon"
+    },
+    {
+      "venue": "IBM Quantum Design Jam",
+      "work": "Quantum Triptych",
+      "slug": "quantumTriptych",
+      "location": "New York, NY",
+      "year": "Oct 2021",
+      "href": "https://innovationcenter.newschool.edu/quantum-lab/",
+      "kind": "hackathon"
     }
   ],
   "speaking": [
+    {
+      "event": "MIT Reality Hack",
+      "role": "Mentor, Hardware Track",
+      "year": "Jan 2024",
+      "href": "https://www.realityhackatmit.com/"
+    },
     {
       "event": "Parsons School of Design",
       "role": "Guest Lecturer, BFA Design & Technology",
@@ -104,19 +136,13 @@
       "href": "https://www.newschool.edu/parsons/"
     },
     {
-      "event": "MIT Reality Hack",
-      "role": "Mentor, Hardware Track",
-      "year": "Jan 2023",
-      "href": "https://www.realityhackatmit.com/"
-    },
-    {
-      "event": "The New School \u00d7 IBM Quantum",
+      "event": "The New School × IBM Quantum",
       "role": "Speaker & Mentor, Quantum Design Jam",
       "year": "Oct 2023",
       "href": "https://innovationcenter.newschool.edu/speakers-and-mentors/"
     },
     {
-      "event": "The New School \u00d7 IBM Quantum",
+      "event": "The New School × IBM Quantum",
       "role": "Mentor, Quantum Design Jam",
       "year": "Oct 2022",
       "href": "https://innovationcenter.newschool.edu/quantum-lab/"
@@ -153,22 +179,22 @@
   ],
   "experience": [
     {
+      "title": "Creative Technologist",
+      "description": "Interactive installations and immersive experiences",
+      "company": "leff.in",
+      "period": "2021 - Present"
+    },
+    {
       "title": "VP, AI Design Product Lead",
-      "description": "Building a Democratic, Mutable, Machine Readable Design System",
+      "description": "Building a design operating system",
       "company": "Citibank",
       "period": "2026 - Present"
     },
     {
       "title": "VP, Experience Design Lead",
-      "description": "Led design of an enterprise AI platform",
+      "description": "Designed new interaction patterns for AI",
       "company": "Citibank",
       "period": "2024 - 2026"
-    },
-    {
-      "title": "New Media Artist",
-      "description": "Interactive installations and immersive experiences",
-      "company": "leff.in",
-      "period": "2021 - Present"
     },
     {
       "title": "Product Manager",
@@ -177,13 +203,13 @@
       "period": "2023 - 2024"
     },
     {
-      "title": "Creative Director",
+      "title": "Brand and Editorial Designer",
       "description": "Brand identity systems and visual design for startups",
       "company": "Freelance",
       "period": "2023"
     },
     {
-      "title": "Graduate Researcher",
+      "title": "Graduate Research and Teaching Assistant",
       "description": "AI and interactive design research",
       "company": "Parsons School of Design",
       "period": "2021 - 2023"
@@ -195,7 +221,7 @@
       "period": "2016 - 2021"
     },
     {
-      "title": "Plane Design and Optimization Intern",
+      "title": "Engineering Intern",
       "description": "MAV to harness high-altitude wind energy",
       "company": "Jetstream Electric",
       "period": "2015"

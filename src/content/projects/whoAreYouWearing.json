@@ -1,0 +1,218 @@
+{
+  "name": "Anthropic x The Met | Who Are You Wearing?",
+  "slug": "whoAreYouWearing",
+  "year": 2026,
+  "tags": [
+    "AI/ML",
+    "Interactive",
+    "Web",
+    "Creative Technology"
+  ],
+  "description": "An interactive installation for museum goers to explore art pieces.",
+  "thumbnail": "/media/whoAreYouWearing/thumbnail.mp4",
+  "thumbnailWidth": 1080,
+  "thumbnailHeight": 1080,
+  "size": "1x1",
+  "order": 50,
+  "interactiveUrl": "https://leff.in/interactives/whoAreYouWearing",
+  "githubUrl": "https://github.com/falcyon/who-are-you-wearing",
+  "content": [
+    {
+      "sections": [
+        {
+          "type": "video",
+          "size": "f",
+          "src": "/media/whoAreYouWearing/film_walk.mp4",
+          "poster": "/media/whoAreYouWearing/film_walk_poster.webp",
+          "alt": "The walkthrough at its real speed. A photo of a visitor, then each piece of the outfit outlined and named, then each piece beside a work from the collection, then a route of five works through the galleries"
+        }
+      ]
+    },
+    {
+      "sections": [
+        {
+          "type": "text",
+          "size": "t2",
+          "text": [
+            "Who are you wearing? It is the question asked on the Met Gala red carpet, and this piece answers it with art history. A visitor’s photo is read garment by garment, and each garment is traced to works on view in the Asian art galleries of [The Met](https://www.metmuseum.org) that it descends from in spirit. The matches then become a walking route to go and find them.",
+            "It was built in one day at Build with AI at The Met, an invite-only hackathon at The Metropolitan Museum of Art in April 2026, sponsored by [Anthropic](https://www.anthropic.com). About forty technologists were invited to reimagine how audiences meet the museum’s Asian art collection."
+          ]
+        },
+        {
+          "type": "text",
+          "size": "t",
+          "facts": [
+            {
+              "label": "Role",
+              "text": "Concept, design and build"
+            },
+            {
+              "label": "Event",
+              "text": "Build with AI at The Met, April 2026"
+            },
+            {
+              "label": "Built with",
+              "text": "Segformer, Claude, Python and JavaScript"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "sections": [
+        {
+          "type": "heading",
+          "size": "f",
+          "text": [
+            "The insight"
+          ]
+        }
+      ]
+    },
+    {
+      "sections": [
+        {
+          "type": "text",
+          "size": "h",
+          "text": [
+            "The most powerful word for any audience is “you”.",
+            "A museum holds thousands of works, and a visitor gives each one a few seconds. The works they stay with are the ones that seem to say something about them."
+          ]
+        }
+      ]
+    },
+    {
+      "sections": [
+        {
+          "type": "heading",
+          "size": "f",
+          "text": [
+            "The concept"
+          ]
+        }
+      ]
+    },
+    {
+      "sections": [
+        {
+          "type": "text",
+          "size": "h",
+          "text": [
+            "The piece reads a visitor through what they are wearing. Their clothes and accessories become the way into the collection.",
+            "A visitor will care about a work they believe relates to them, even when the link is a loose one. A pair of colour-block sneakers becomes a reason to cross the museum for a porcelain dog."
+          ]
+        }
+      ]
+    },
+    {
+      "sections": [
+        {
+          "type": "heading",
+          "size": "f",
+          "text": [
+            "The experience"
+          ]
+        }
+      ]
+    },
+    {
+      "sections": [
+        {
+          "type": "text",
+          "size": "h",
+          "text": [
+            "As a visitor walks into The Met, they take a picture of themselves with this platform. Everything else follows from that one photo. The piece reads what they are wearing, finds the works in the galleries that it descends from, and sends them off to find those works."
+          ]
+        }
+      ]
+    },
+    {
+      "sections": [
+        {
+          "type": "text",
+          "size": "t",
+          "label": "What you are wearing",
+          "text": [
+            "The visitor first sees their own photo. Then the background falls away and each element of the outfit is outlined and named, with the words the piece will search the collection for."
+          ]
+        },
+        {
+          "type": "video",
+          "size": "t2",
+          "src": "/media/whoAreYouWearing/film_wearing.mp4",
+          "poster": "/media/whoAreYouWearing/film_wearing_poster.webp",
+          "alt": "The photo loses its background. Lines run from the hair, the shirt and tie, the watch, the trousers and the sneakers to a name and a few keywords for each"
+        }
+      ]
+    },
+    {
+      "sections": [
+        {
+          "type": "text",
+          "size": "t",
+          "label": "Your threads",
+          "text": [
+            "The photo comes apart into the elements of the outfit, holds for a moment, and closes up again. Then each element in turn stays solid while the rest of the photo fades back, and beside it sits a work from the collection, with one sentence written to the visitor about the thread that links the two.",
+            "Labels point at the details that carry the thread, such as the curls on a stone head or the patches of colour on a porcelain dog."
+          ]
+        },
+        {
+          "type": "video",
+          "size": "t2",
+          "src": "/media/whoAreYouWearing/film_threads.mp4",
+          "poster": "/media/whoAreYouWearing/film_threads_poster.webp",
+          "alt": "The photo comes apart into hair, shirt, arms, trousers and sneakers, then closes up. Five works follow in turn beside it. A stone head of a Buddha with tight curls for the hair, a purple wine pot with a blue spout for the shirt and tie, a hinged gold armlet for the watch, a slim black vase for the trousers and a white porcelain dog with coloured patches for the sneakers. Each has labels on its details and a sentence below it"
+        }
+      ]
+    },
+    {
+      "sections": [
+        {
+          "type": "text",
+          "size": "t",
+          "label": "Your route",
+          "text": [
+            "The matched works are joined into a walking route in gallery order. The visitor marks each one as found when they reach it."
+          ]
+        },
+        {
+          "type": "video",
+          "size": "t2",
+          "src": "/media/whoAreYouWearing/film_route.mp4",
+          "poster": "/media/whoAreYouWearing/film_route_poster.webp",
+          "alt": "The five works appear one by one beside the visitor, joined by arrows into a route, each with its gallery number"
+        }
+      ]
+    },
+    {
+      "sections": [
+        {
+          "type": "heading",
+          "size": "f",
+          "text": [
+            "How it works"
+          ]
+        }
+      ]
+    },
+    {
+      "sections": [
+        {
+          "type": "text",
+          "size": "t",
+          "text": [
+            "A segmentation model, Segformer, parses the photo into hair, garments and shoes. Claude then looks again for what that model cannot see, such as a watch or a tattoo, and gives each element a specific name and a handful of keywords.",
+            "The keywords shortlist 25 candidates for each element from the 1,550 works on display. From each shortlist Claude picks three conceptual ancestors and writes one sentence to the visitor about why. The walkthrough on this page shows one work for each element, chosen by hand from those on display.",
+            "The matches are meant as a lineage across thousands of years. A material, a pattern, a motif or a technique has to echo the garment, and works that only share a word are rejected."
+          ]
+        },
+        {
+          "type": "image",
+          "size": "t2",
+          "src": "/media/whoAreYouWearing/pipeline.webp",
+          "alt": "The pipeline as drawings on torn paper. A photo, then Segformer splitting it into head, shirt and trousers, then three steps by Claude named vision, smart shortlist, and ranking and rationale"
+        }
+      ]
+    }
+  ]
+}

@@ -6,11 +6,10 @@ window.ELEMENTS = [
   "name": "wavy black hair",
   "keywords": [
    "black",
-   "ink",
-   "lacquer",
-   "glossy",
-   "portrait",
-   "youthful"
+   "curls",
+   "wavy",
+   "dark",
+   "head"
   ],
   "x_pct": 54.19354838709678,
   "y_pct": 14.439461883408072,
@@ -149,86 +148,36 @@ window.ELEMENTS = [
   "cutout_path": "run3/cutouts/element_00_head.png",
   "matches": [
    {
-    "object_id": 58415,
-    "title": "Writing Box (Suzuribako) in the Shape of a Piece of Bamboo",
-    "culture": "Japan",
-    "object_date": "early 20th century",
-    "medium": "Lacquered wood with black takamaki-e on black lacquer ground (all black kuromaki-e)",
-    "gallery_number": "226",
-    "rationale": "Your wavy black hair has the quiet depth of this writing box, where black bamboo is raised on black lacquer and only the light tells the two apart.",
-    "tags": [
-     {
-      "label": "polished black",
-      "x_pct": 28.0,
-      "y_pct": 22.0
-     },
-     {
-      "label": "black on black",
-      "x_pct": 72.0,
-      "y_pct": 48.0
-     },
-     {
-      "label": "soft sheen",
-      "x_pct": 42.0,
-      "y_pct": 80.0
-     }
-    ],
-    "img": "artworks/58415.webp"
-   },
-   {
-    "object_id": 50211,
-    "title": "Bottle in meiping shape with \u201ctortoiseshell\u201d glaze",
-    "culture": "China",
-    "object_date": "14th century",
-    "medium": "Stoneware with iron glaze (Jizhou ware)\r\n\r\n",
-    "gallery_number": "210",
-    "rationale": "The glossy black glaze that wraps the high rounded shoulders of this bottle sits the way your hair crowns your head.",
-    "tags": [
-     {
-      "label": "deep black",
-      "x_pct": 28.0,
-      "y_pct": 22.0
-     },
-     {
-      "label": "rounded crown",
-      "x_pct": 72.0,
-      "y_pct": 48.0
-     },
-     {
-      "label": "glossy glaze",
-      "x_pct": 42.0,
-      "y_pct": 80.0
-     }
-    ],
-    "img": "artworks/50211.webp"
-   },
-   {
-    "object_id": 49559,
-    "title": "Covered jar",
-    "culture": "China",
+    "object_id": 38169,
+    "title": "Head of a Buddha",
+    "culture": "Thailand",
     "object_date": "8th century",
-    "medium": "Earthenware with dappled black glaze",
-    "gallery_number": "207",
-    "rationale": "Twelve centuries ago a potter let light patches break up a dark glossy glaze on this domed jar, the same play of shine you carry in your hair.",
+    "medium": "Stone",
+    "gallery_number": "246",
+    "rationale": "Your black hair falls in waves, and an eighth-century sculptor in Thailand gave this Buddha the same crown, cutting it curl by curl into dark stone.",
     "tags": [
      {
-      "label": "dark gloss",
-      "x_pct": 28.0,
-      "y_pct": 22.0
+      "label": "rows of tight curls",
+      "x_pct": 52,
+      "y_pct": 9
      },
      {
-      "label": "domed top",
-      "x_pct": 72.0,
-      "y_pct": 48.0
+      "label": "hairline",
+      "x_pct": 50,
+      "y_pct": 34
      },
      {
-      "label": "dappled light",
-      "x_pct": 42.0,
-      "y_pct": 80.0
+      "label": "dark stone",
+      "x_pct": 28,
+      "y_pct": 62
      }
     ],
-    "img": "artworks/49559.webp"
+    "img": "artworks/38169.webp"
    }
+  ],
+  "anchor_pct": [
+   54,
+   9
   ]
  },
  {
@@ -236,11 +185,10 @@ window.ELEMENTS = [
   "name": "purple shirt, navy tie",
   "keywords": [
    "purple",
-   "violet",
    "aubergine",
-   "silk",
    "blue",
-   "cotton"
+   "deep",
+   "glaze"
   ],
   "x_pct": 55.04032258064516,
   "y_pct": 34.30493273542601,
@@ -575,86 +523,36 @@ window.ELEMENTS = [
   "cutout_path": "run3/cutouts/element_01_upper-clothes.png",
   "matches": [
    {
-    "object_id": 39621,
-    "title": "Jar with floral scrolls and wrapped-cloth design (one of a pair)",
+    "object_id": 49854,
+    "title": "Wine Pot in Shape of a Peach",
     "culture": "China",
-    "object_date": "mid-18th century",
-    "medium": "Painted enamel on copper alloy",
-    "gallery_number": "221",
-    "rationale": "This jar wears a painted cloth tied in a knot around its middle, dressed for the occasion the same way your tie dresses your shirt.",
+    "object_date": "early 18th century",
+    "medium": "Porcelain with raised decoration and colored glazes (Jingdezhen ware)",
+    "gallery_number": "201",
+    "rationale": "This wine pot wears a deep purple glaze with a single run of blue down its front, the pairing you made with a purple shirt and a navy tie.",
     "tags": [
      {
-      "label": "knotted cloth",
-      "x_pct": 28.0,
-      "y_pct": 22.0
+      "label": "leaves at the collar",
+      "x_pct": 62,
+      "y_pct": 14
      },
      {
-      "label": "a band of colour",
-      "x_pct": 72.0,
-      "y_pct": 48.0
+      "label": "blue spout",
+      "x_pct": 7,
+      "y_pct": 45
      },
      {
-      "label": "dressed up",
-      "x_pct": 42.0,
-      "y_pct": 80.0
+      "label": "deep purple glaze",
+      "x_pct": 52,
+      "y_pct": 62
      }
     ],
-    "img": "artworks/39621.webp"
-   },
-   {
-    "object_id": 47258,
-    "title": "Sake Bottle (Tokkuri) in the Shape of an Eggplant",
-    "culture": "Japan",
-    "object_date": "second half 19th century",
-    "medium": "Stoneware with iridescent iron glaze and rice straw ash (Bairin ware)",
-    "gallery_number": "231",
-    "rationale": "This bottle is shaped like an eggplant, the vegetable your shirt takes its colour from, made by a potter who clearly enjoyed the joke.",
-    "tags": [
-     {
-      "label": "eggplant form",
-      "x_pct": 28.0,
-      "y_pct": 22.0
-     },
-     {
-      "label": "iridescent glaze",
-      "x_pct": 72.0,
-      "y_pct": 48.0
-     },
-     {
-      "label": "a playful shape",
-      "x_pct": 42.0,
-      "y_pct": 80.0
-     }
-    ],
-    "img": "artworks/47258.webp"
-   },
-   {
-    "object_id": 65006,
-    "title": "Daoist deity Zhenwu with two attendants",
-    "culture": "China",
-    "object_date": "17th century",
-    "medium": "Porcelain with turquoise and aubergine glazes (Jingdezhen ware)",
-    "gallery_number": "218",
-    "rationale": "The potter who made this deity set aubergine glaze beside a cool blue-green, close to the pairing you made with a purple shirt and a navy tie.",
-    "tags": [
-     {
-      "label": "aubergine glaze",
-      "x_pct": 28.0,
-      "y_pct": 22.0
-     },
-     {
-      "label": "purple beside blue-green",
-      "x_pct": 72.0,
-      "y_pct": 48.0
-     },
-     {
-      "label": "draped robe",
-      "x_pct": 42.0,
-      "y_pct": 80.0
-     }
-    ],
-    "img": "artworks/65006.webp"
+    "img": "artworks/49854.webp"
    }
+  ],
+  "anchor_pct": [
+   64,
+   30
   ]
  },
  {
@@ -662,11 +560,10 @@ window.ELEMENTS = [
   "name": "black slim trousers",
   "keywords": [
    "black",
-   "dark",
-   "matte",
+   "slim",
    "plain",
-   "ink",
-   "trousers"
+   "long",
+   "dark"
   ],
   "x_pct": 48.83064516129032,
   "y_pct": 66.90582959641256,
@@ -953,86 +850,36 @@ window.ELEMENTS = [
   "cutout_path": "run3/cutouts/element_02_pants.png",
   "matches": [
    {
-    "object_id": 53450,
-    "title": "Window onto Bamboo on a Rainy Day",
-    "culture": "Japan",
-    "object_date": "first half 18th century",
-    "medium": "Hanging scroll; ink on paper",
-    "gallery_number": "227",
-    "rationale": "Your black trousers read as two long strokes of ink, like the bamboo stalks brushed upright on this scroll.",
-    "tags": [
-     {
-      "label": "ink black",
-      "x_pct": 28.0,
-      "y_pct": 22.0
-     },
-     {
-      "label": "long upright strokes",
-      "x_pct": 72.0,
-      "y_pct": 48.0
-     },
-     {
-      "label": "plain ground",
-      "x_pct": 42.0,
-      "y_pct": 80.0
-     }
-    ],
-    "img": "artworks/53450.webp"
-   },
-   {
-    "object_id": 53120,
-    "title": "Rock in the Form of a Fantastic Mountain",
+    "object_id": 42208,
+    "title": "Vase",
     "culture": "China",
-    "object_date": "18th\u201319th century (?)",
-    "medium": "Black Lingbi limestone; wood stand",
-    "gallery_number": "209",
-    "rationale": "This scholar's rock is the same matte black as your trousers, a dark shape that keeps its interest in the folds.",
+    "object_date": "late 17th–early 18th century",
+    "medium": "Porcelain with black glaze (Jingdezhen ware)",
+    "gallery_number": "200",
+    "rationale": "This vase is glazed a plain black and drawn up long and slim, the same line your black trousers make.",
     "tags": [
      {
-      "label": "matte black",
-      "x_pct": 28.0,
-      "y_pct": 22.0
+      "label": "white rim",
+      "x_pct": 50,
+      "y_pct": 1.5
      },
      {
-      "label": "upright forms",
-      "x_pct": 72.0,
-      "y_pct": 48.0
+      "label": "long, slim neck",
+      "x_pct": 50,
+      "y_pct": 30
      },
      {
-      "label": "fine pale lines",
-      "x_pct": 42.0,
-      "y_pct": 80.0
+      "label": "plain black glaze",
+      "x_pct": 38,
+      "y_pct": 78
      }
     ],
-    "img": "artworks/53120.webp"
-   },
-   {
-    "object_id": 49369,
-    "title": "Ritual object (Cong)",
-    "culture": "China",
-    "object_date": "13th\u201312th century BCE",
-    "medium": "Jade (nephrite)",
-    "gallery_number": "207",
-    "rationale": "Three thousand years ago this grey-black jade was cut into a plain straight column, the same restraint as a pair of slim black trousers.",
-    "tags": [
-     {
-      "label": "dark stone",
-      "x_pct": 28.0,
-      "y_pct": 22.0
-     },
-     {
-      "label": "straight column",
-      "x_pct": 72.0,
-      "y_pct": 48.0
-     },
-     {
-      "label": "plain surface",
-      "x_pct": 42.0,
-      "y_pct": 80.0
-     }
-    ],
-    "img": "artworks/49369.webp"
+    "img": "artworks/42208.webp"
    }
+  ],
+  "anchor_pct": [
+   58,
+   66
   ]
  },
  {
@@ -1043,8 +890,7 @@ window.ELEMENTS = [
    "navy",
    "turquoise",
    "coral",
-   "panels",
-   "shoes"
+   "panels"
   ],
   "x_pct": 49.79838709677419,
   "y_pct": 90.8968609865471,
@@ -1231,98 +1077,52 @@ window.ELEMENTS = [
   "cutout_path": "run3/cutouts/element_03_shoes.png",
   "matches": [
    {
-    "object_id": 40727,
-    "title": "Vase from a five-piece altar set",
-    "culture": "China",
-    "object_date": "second half 18th century",
-    "medium": "Cloisonn\u00e9 enamel",
-    "gallery_number": "220",
-    "rationale": "Cloisonn\u00e9 holds each colour in its own outlined cell, which is exactly how your sneakers are built, panel by panel.",
+    "object_id": 57156,
+    "title": "Model of a Dog",
+    "culture": "Japan",
+    "object_date": "late 17th century",
+    "medium": "Porcelain with polychrome enamels over transparent glaze (Hizen ware, Kakiemon type)",
+    "gallery_number": "232",
+    "rationale": "The potter left this dog white and set patches of red, blue and turquoise across it, which is how your sneakers are built, panel by panel.",
     "tags": [
      {
-      "label": "colour in cells",
-      "x_pct": 28.0,
-      "y_pct": 22.0
+      "label": "red patch",
+      "x_pct": 52,
+      "y_pct": 14
      },
      {
-      "label": "turquoise ground",
-      "x_pct": 72.0,
-      "y_pct": 48.0
+      "label": "blue patch",
+      "x_pct": 73,
+      "y_pct": 16
      },
      {
-      "label": "fine outlines",
-      "x_pct": 42.0,
-      "y_pct": 80.0
+      "label": "white ground",
+      "x_pct": 73,
+      "y_pct": 44
+     },
+     {
+      "label": "turquoise patch",
+      "x_pct": 31,
+      "y_pct": 67
      }
     ],
-    "img": "artworks/40727.webp"
-   },
-   {
-    "object_id": 49222,
-    "title": "Bottle with lotuses\r\n\r\n",
-    "culture": "China",
-    "object_date": "late 15th century",
-    "medium": "Porcelain with raised slip and enamels (Jingdezhen fahua ware)\r\n",
-    "gallery_number": "220",
-    "rationale": "On this bottle raised lines of slip keep one glaze from running into the next, the same job the seams do between the colours of your shoes.",
-    "tags": [
-     {
-      "label": "raised outlines",
-      "x_pct": 28.0,
-      "y_pct": 22.0
-     },
-     {
-      "label": "blocks of glaze",
-      "x_pct": 72.0,
-      "y_pct": 48.0
-     },
-     {
-      "label": "blue and white",
-      "x_pct": 42.0,
-      "y_pct": 80.0
-     }
-    ],
-    "img": "artworks/49222.webp"
-   },
-   {
-    "object_id": 64920,
-    "title": "Ornamental Plaque",
-    "culture": "China",
-    "object_date": "4th\u20135th century",
-    "medium": "Gilt bronze, gold, lapis lazuli, turquoise, and white coral",
-    "gallery_number": "207",
-    "rationale": "Turquoise, white and dark blue stones are set side by side in this plaque, the same three colours stitched together on your sneakers.",
-    "tags": [
-     {
-      "label": "inlaid colour",
-      "x_pct": 28.0,
-      "y_pct": 22.0
-     },
-     {
-      "label": "turquoise accents",
-      "x_pct": 72.0,
-      "y_pct": 48.0
-     },
-     {
-      "label": "white and dark blue",
-      "x_pct": 42.0,
-      "y_pct": 80.0
-     }
-    ],
-    "img": "artworks/64920.webp"
+    "img": "artworks/57156.webp"
    }
+  ],
+  "anchor_pct": [
+   63,
+   92
   ]
  },
  {
   "key": "arms",
   "name": "steel bracelet watch",
   "keywords": [
-   "silver",
    "steel",
-   "metal",
+   "bracelet",
+   "hinge",
    "links",
-   "dial",
-   "bracelet"
+   "band"
   ],
   "x_pct": 53.91129032258064,
   "y_pct": 43.18385650224215,
@@ -1417,508 +1217,183 @@ window.ELEMENTS = [
   "cutout_path": "run3/cutouts/element_04_arms.png",
   "matches": [
    {
-    "object_id": 49591,
-    "title": "Mirror Back with Birds and Animals in Repouss\u00e9",
-    "culture": "China",
-    "object_date": "8th century",
-    "medium": "Silver",
-    "gallery_number": "207",
-    "rationale": "The face of your watch is a silver circle read from the centre outward, just as this mirror back is laid out in rings around its central boss.",
+    "object_id": 39322,
+    "title": "Hinged Armlet",
+    "culture": "Pakistan (ancient region of Gandahara, Sirkap)",
+    "object_date": "1st century",
+    "medium": "Gold with the remains of a core of lac (resin) or mastic",
+    "gallery_number": "235",
+    "rationale": "In the first century this gold band opened on a hinge and closed around an arm, the way the bracelet of your watch closes around your wrist.",
     "tags": [
      {
-      "label": "silver disc",
-      "x_pct": 28.0,
-      "y_pct": 22.0
+      "label": "opening",
+      "x_pct": 50,
+      "y_pct": 9
      },
      {
-      "label": "concentric rings",
-      "x_pct": 72.0,
-      "y_pct": 48.0
+      "label": "plain polished band",
+      "x_pct": 10,
+      "y_pct": 50
      },
      {
-      "label": "central boss",
-      "x_pct": 42.0,
-      "y_pct": 80.0
+      "label": "hinge",
+      "x_pct": 51,
+      "y_pct": 95
      }
     ],
-    "img": "artworks/49591.webp"
-   },
-   {
-    "object_id": 53265,
-    "title": "Bracelet with Conical Bosses",
-    "culture": "Thailand (Ban Chiang)",
-    "object_date": "ca. 300 BCE\u2013200 CE",
-    "medium": "Bronze",
-    "gallery_number": "244",
-    "rationale": "Two thousand years before your steel bracelet, someone in Thailand closed this bronze cuff around the same part of the arm.",
-    "tags": [
-     {
-      "label": "metal cuff",
-      "x_pct": 28.0,
-      "y_pct": 22.0
-     },
-     {
-      "label": "worn at the wrist",
-      "x_pct": 72.0,
-      "y_pct": 48.0
-     },
-     {
-      "label": "raised bosses",
-      "x_pct": 42.0,
-      "y_pct": 80.0
-     }
-    ],
-    "img": "artworks/53265.webp"
-   },
-   {
-    "object_id": 53305,
-    "title": "Bracelet with Two Spirals",
-    "culture": "Thailand (Ban Chiang)",
-    "object_date": "ca. 300 BCE\u2013200 CE",
-    "medium": "Bronze",
-    "gallery_number": "244",
-    "rationale": "This bracelet is a band of metal rods carrying an ornament on top, which is all a wristwatch is once you take out the hours.",
-    "tags": [
-     {
-      "label": "metal band",
-      "x_pct": 28.0,
-      "y_pct": 22.0
-     },
-     {
-      "label": "linked rods",
-      "x_pct": 72.0,
-      "y_pct": 48.0
-     },
-     {
-      "label": "ornament on the wrist",
-      "x_pct": 42.0,
-      "y_pct": 80.0
-     }
-    ],
-    "img": "artworks/53305.webp"
+    "img": "artworks/39322.webp"
    }
+  ],
+  "anchor_pct": [
+   65.5,
+   47.4
   ]
  }
 ];
 window.ROUTE = [
  {
-  "object_id": 49559,
-  "title": "Covered jar",
+  "object_id": 42208,
+  "title": "Vase",
   "culture": "China",
-  "object_date": "8th century",
-  "medium": "Earthenware with dappled black glaze",
-  "gallery_number": "207",
-  "rationale": "Twelve centuries ago a potter let light patches break up a dark glossy glaze on this domed jar, the same play of shine you carry in your hair.",
+  "object_date": "late 17th–early 18th century",
+  "medium": "Porcelain with black glaze (Jingdezhen ware)",
+  "gallery_number": "200",
+  "rationale": "This vase is glazed a plain black and drawn up long and slim, the same line your black trousers make.",
   "tags": [
    {
-    "label": "dark gloss",
-    "x_pct": 28.0,
-    "y_pct": 22.0
+    "label": "white rim",
+    "x_pct": 50,
+    "y_pct": 1.5
    },
    {
-    "label": "domed top",
-    "x_pct": 72.0,
-    "y_pct": 48.0
+    "label": "long, slim neck",
+    "x_pct": 50,
+    "y_pct": 30
    },
    {
-    "label": "dappled light",
-    "x_pct": 42.0,
-    "y_pct": 80.0
+    "label": "plain black glaze",
+    "x_pct": 38,
+    "y_pct": 78
    }
   ],
-  "element_name": "wavy black hair",
-  "img": "artworks/49559.webp"
+  "img": "artworks/42208.webp",
+  "element_name": "black slim trousers"
  },
  {
-  "object_id": 49369,
-  "title": "Ritual object (Cong)",
+  "object_id": 49854,
+  "title": "Wine Pot in Shape of a Peach",
   "culture": "China",
-  "object_date": "13th\u201312th century BCE",
-  "medium": "Jade (nephrite)",
-  "gallery_number": "207",
-  "rationale": "Three thousand years ago this grey-black jade was cut into a plain straight column, the same restraint as a pair of slim black trousers.",
+  "object_date": "early 18th century",
+  "medium": "Porcelain with raised decoration and colored glazes (Jingdezhen ware)",
+  "gallery_number": "201",
+  "rationale": "This wine pot wears a deep purple glaze with a single run of blue down its front, the pairing you made with a purple shirt and a navy tie.",
   "tags": [
+   {
+    "label": "leaves at the collar",
+    "x_pct": 62,
+    "y_pct": 14
+   },
+   {
+    "label": "blue spout",
+    "x_pct": 7,
+    "y_pct": 45
+   },
+   {
+    "label": "deep purple glaze",
+    "x_pct": 52,
+    "y_pct": 62
+   }
+  ],
+  "img": "artworks/49854.webp",
+  "element_name": "purple shirt, navy tie"
+ },
+ {
+  "object_id": 57156,
+  "title": "Model of a Dog",
+  "culture": "Japan",
+  "object_date": "late 17th century",
+  "medium": "Porcelain with polychrome enamels over transparent glaze (Hizen ware, Kakiemon type)",
+  "gallery_number": "232",
+  "rationale": "The potter left this dog white and set patches of red, blue and turquoise across it, which is how your sneakers are built, panel by panel.",
+  "tags": [
+   {
+    "label": "red patch",
+    "x_pct": 52,
+    "y_pct": 14
+   },
+   {
+    "label": "blue patch",
+    "x_pct": 73,
+    "y_pct": 16
+   },
+   {
+    "label": "white ground",
+    "x_pct": 73,
+    "y_pct": 44
+   },
+   {
+    "label": "turquoise patch",
+    "x_pct": 31,
+    "y_pct": 67
+   }
+  ],
+  "img": "artworks/57156.webp",
+  "element_name": "colour-block sneakers"
+ },
+ {
+  "object_id": 39322,
+  "title": "Hinged Armlet",
+  "culture": "Pakistan (ancient region of Gandahara, Sirkap)",
+  "object_date": "1st century",
+  "medium": "Gold with the remains of a core of lac (resin) or mastic",
+  "gallery_number": "235",
+  "rationale": "In the first century this gold band opened on a hinge and closed around an arm, the way the bracelet of your watch closes around your wrist.",
+  "tags": [
+   {
+    "label": "opening",
+    "x_pct": 50,
+    "y_pct": 9
+   },
+   {
+    "label": "plain polished band",
+    "x_pct": 10,
+    "y_pct": 50
+   },
+   {
+    "label": "hinge",
+    "x_pct": 51,
+    "y_pct": 95
+   }
+  ],
+  "img": "artworks/39322.webp",
+  "element_name": "steel bracelet watch"
+ },
+ {
+  "object_id": 38169,
+  "title": "Head of a Buddha",
+  "culture": "Thailand",
+  "object_date": "8th century",
+  "medium": "Stone",
+  "gallery_number": "246",
+  "rationale": "Your black hair falls in waves, and an eighth-century sculptor in Thailand gave this Buddha the same crown, cutting it curl by curl into dark stone.",
+  "tags": [
+   {
+    "label": "rows of tight curls",
+    "x_pct": 52,
+    "y_pct": 9
+   },
+   {
+    "label": "hairline",
+    "x_pct": 50,
+    "y_pct": 34
+   },
    {
     "label": "dark stone",
-    "x_pct": 28.0,
-    "y_pct": 22.0
-   },
-   {
-    "label": "straight column",
-    "x_pct": 72.0,
-    "y_pct": 48.0
-   },
-   {
-    "label": "plain surface",
-    "x_pct": 42.0,
-    "y_pct": 80.0
+    "x_pct": 28,
+    "y_pct": 62
    }
   ],
-  "element_name": "black slim trousers",
-  "img": "artworks/49369.webp"
- },
- {
-  "object_id": 64920,
-  "title": "Ornamental Plaque",
-  "culture": "China",
-  "object_date": "4th\u20135th century",
-  "medium": "Gilt bronze, gold, lapis lazuli, turquoise, and white coral",
-  "gallery_number": "207",
-  "rationale": "Turquoise, white and dark blue stones are set side by side in this plaque, the same three colours stitched together on your sneakers.",
-  "tags": [
-   {
-    "label": "inlaid colour",
-    "x_pct": 28.0,
-    "y_pct": 22.0
-   },
-   {
-    "label": "turquoise accents",
-    "x_pct": 72.0,
-    "y_pct": 48.0
-   },
-   {
-    "label": "white and dark blue",
-    "x_pct": 42.0,
-    "y_pct": 80.0
-   }
-  ],
-  "element_name": "colour-block sneakers",
-  "img": "artworks/64920.webp"
- },
- {
-  "object_id": 49591,
-  "title": "Mirror Back with Birds and Animals in Repouss\u00e9",
-  "culture": "China",
-  "object_date": "8th century",
-  "medium": "Silver",
-  "gallery_number": "207",
-  "rationale": "The face of your watch is a silver circle read from the centre outward, just as this mirror back is laid out in rings around its central boss.",
-  "tags": [
-   {
-    "label": "silver disc",
-    "x_pct": 28.0,
-    "y_pct": 22.0
-   },
-   {
-    "label": "concentric rings",
-    "x_pct": 72.0,
-    "y_pct": 48.0
-   },
-   {
-    "label": "central boss",
-    "x_pct": 42.0,
-    "y_pct": 80.0
-   }
-  ],
-  "element_name": "steel bracelet watch",
-  "img": "artworks/49591.webp"
- },
- {
-  "object_id": 53120,
-  "title": "Rock in the Form of a Fantastic Mountain",
-  "culture": "China",
-  "object_date": "18th\u201319th century (?)",
-  "medium": "Black Lingbi limestone; wood stand",
-  "gallery_number": "209",
-  "rationale": "This scholar's rock is the same matte black as your trousers, a dark shape that keeps its interest in the folds.",
-  "tags": [
-   {
-    "label": "matte black",
-    "x_pct": 28.0,
-    "y_pct": 22.0
-   },
-   {
-    "label": "upright forms",
-    "x_pct": 72.0,
-    "y_pct": 48.0
-   },
-   {
-    "label": "fine pale lines",
-    "x_pct": 42.0,
-    "y_pct": 80.0
-   }
-  ],
-  "element_name": "black slim trousers",
-  "img": "artworks/53120.webp"
- },
- {
-  "object_id": 50211,
-  "title": "Bottle in meiping shape with \u201ctortoiseshell\u201d glaze",
-  "culture": "China",
-  "object_date": "14th century",
-  "medium": "Stoneware with iron glaze (Jizhou ware)\r\n\r\n",
-  "gallery_number": "210",
-  "rationale": "The glossy black glaze that wraps the high rounded shoulders of this bottle sits the way your hair crowns your head.",
-  "tags": [
-   {
-    "label": "deep black",
-    "x_pct": 28.0,
-    "y_pct": 22.0
-   },
-   {
-    "label": "rounded crown",
-    "x_pct": 72.0,
-    "y_pct": 48.0
-   },
-   {
-    "label": "glossy glaze",
-    "x_pct": 42.0,
-    "y_pct": 80.0
-   }
-  ],
-  "element_name": "wavy black hair",
-  "img": "artworks/50211.webp"
- },
- {
-  "object_id": 65006,
-  "title": "Daoist deity Zhenwu with two attendants",
-  "culture": "China",
-  "object_date": "17th century",
-  "medium": "Porcelain with turquoise and aubergine glazes (Jingdezhen ware)",
-  "gallery_number": "218",
-  "rationale": "The potter who made this deity set aubergine glaze beside a cool blue-green, close to the pairing you made with a purple shirt and a navy tie.",
-  "tags": [
-   {
-    "label": "aubergine glaze",
-    "x_pct": 28.0,
-    "y_pct": 22.0
-   },
-   {
-    "label": "purple beside blue-green",
-    "x_pct": 72.0,
-    "y_pct": 48.0
-   },
-   {
-    "label": "draped robe",
-    "x_pct": 42.0,
-    "y_pct": 80.0
-   }
-  ],
-  "element_name": "purple shirt, navy tie",
-  "img": "artworks/65006.webp"
- },
- {
-  "object_id": 40727,
-  "title": "Vase from a five-piece altar set",
-  "culture": "China",
-  "object_date": "second half 18th century",
-  "medium": "Cloisonn\u00e9 enamel",
-  "gallery_number": "220",
-  "rationale": "Cloisonn\u00e9 holds each colour in its own outlined cell, which is exactly how your sneakers are built, panel by panel.",
-  "tags": [
-   {
-    "label": "colour in cells",
-    "x_pct": 28.0,
-    "y_pct": 22.0
-   },
-   {
-    "label": "turquoise ground",
-    "x_pct": 72.0,
-    "y_pct": 48.0
-   },
-   {
-    "label": "fine outlines",
-    "x_pct": 42.0,
-    "y_pct": 80.0
-   }
-  ],
-  "element_name": "colour-block sneakers",
-  "img": "artworks/40727.webp"
- },
- {
-  "object_id": 49222,
-  "title": "Bottle with lotuses\r\n\r\n",
-  "culture": "China",
-  "object_date": "late 15th century",
-  "medium": "Porcelain with raised slip and enamels (Jingdezhen fahua ware)\r\n",
-  "gallery_number": "220",
-  "rationale": "On this bottle raised lines of slip keep one glaze from running into the next, the same job the seams do between the colours of your shoes.",
-  "tags": [
-   {
-    "label": "raised outlines",
-    "x_pct": 28.0,
-    "y_pct": 22.0
-   },
-   {
-    "label": "blocks of glaze",
-    "x_pct": 72.0,
-    "y_pct": 48.0
-   },
-   {
-    "label": "blue and white",
-    "x_pct": 42.0,
-    "y_pct": 80.0
-   }
-  ],
-  "element_name": "colour-block sneakers",
-  "img": "artworks/49222.webp"
- },
- {
-  "object_id": 39621,
-  "title": "Jar with floral scrolls and wrapped-cloth design (one of a pair)",
-  "culture": "China",
-  "object_date": "mid-18th century",
-  "medium": "Painted enamel on copper alloy",
-  "gallery_number": "221",
-  "rationale": "This jar wears a painted cloth tied in a knot around its middle, dressed for the occasion the same way your tie dresses your shirt.",
-  "tags": [
-   {
-    "label": "knotted cloth",
-    "x_pct": 28.0,
-    "y_pct": 22.0
-   },
-   {
-    "label": "a band of colour",
-    "x_pct": 72.0,
-    "y_pct": 48.0
-   },
-   {
-    "label": "dressed up",
-    "x_pct": 42.0,
-    "y_pct": 80.0
-   }
-  ],
-  "element_name": "purple shirt, navy tie",
-  "img": "artworks/39621.webp"
- },
- {
-  "object_id": 58415,
-  "title": "Writing Box (Suzuribako) in the Shape of a Piece of Bamboo",
-  "culture": "Japan",
-  "object_date": "early 20th century",
-  "medium": "Lacquered wood with black takamaki-e on black lacquer ground (all black kuromaki-e)",
-  "gallery_number": "226",
-  "rationale": "Your wavy black hair has the quiet depth of this writing box, where black bamboo is raised on black lacquer and only the light tells the two apart.",
-  "tags": [
-   {
-    "label": "polished black",
-    "x_pct": 28.0,
-    "y_pct": 22.0
-   },
-   {
-    "label": "black on black",
-    "x_pct": 72.0,
-    "y_pct": 48.0
-   },
-   {
-    "label": "soft sheen",
-    "x_pct": 42.0,
-    "y_pct": 80.0
-   }
-  ],
-  "element_name": "wavy black hair",
-  "img": "artworks/58415.webp"
- },
- {
-  "object_id": 53450,
-  "title": "Window onto Bamboo on a Rainy Day",
-  "culture": "Japan",
-  "object_date": "first half 18th century",
-  "medium": "Hanging scroll; ink on paper",
-  "gallery_number": "227",
-  "rationale": "Your black trousers read as two long strokes of ink, like the bamboo stalks brushed upright on this scroll.",
-  "tags": [
-   {
-    "label": "ink black",
-    "x_pct": 28.0,
-    "y_pct": 22.0
-   },
-   {
-    "label": "long upright strokes",
-    "x_pct": 72.0,
-    "y_pct": 48.0
-   },
-   {
-    "label": "plain ground",
-    "x_pct": 42.0,
-    "y_pct": 80.0
-   }
-  ],
-  "element_name": "black slim trousers",
-  "img": "artworks/53450.webp"
- },
- {
-  "object_id": 47258,
-  "title": "Sake Bottle (Tokkuri) in the Shape of an Eggplant",
-  "culture": "Japan",
-  "object_date": "second half 19th century",
-  "medium": "Stoneware with iridescent iron glaze and rice straw ash (Bairin ware)",
-  "gallery_number": "231",
-  "rationale": "This bottle is shaped like an eggplant, the vegetable your shirt takes its colour from, made by a potter who clearly enjoyed the joke.",
-  "tags": [
-   {
-    "label": "eggplant form",
-    "x_pct": 28.0,
-    "y_pct": 22.0
-   },
-   {
-    "label": "iridescent glaze",
-    "x_pct": 72.0,
-    "y_pct": 48.0
-   },
-   {
-    "label": "a playful shape",
-    "x_pct": 42.0,
-    "y_pct": 80.0
-   }
-  ],
-  "element_name": "purple shirt, navy tie",
-  "img": "artworks/47258.webp"
- },
- {
-  "object_id": 53265,
-  "title": "Bracelet with Conical Bosses",
-  "culture": "Thailand (Ban Chiang)",
-  "object_date": "ca. 300 BCE\u2013200 CE",
-  "medium": "Bronze",
-  "gallery_number": "244",
-  "rationale": "Two thousand years before your steel bracelet, someone in Thailand closed this bronze cuff around the same part of the arm.",
-  "tags": [
-   {
-    "label": "metal cuff",
-    "x_pct": 28.0,
-    "y_pct": 22.0
-   },
-   {
-    "label": "worn at the wrist",
-    "x_pct": 72.0,
-    "y_pct": 48.0
-   },
-   {
-    "label": "raised bosses",
-    "x_pct": 42.0,
-    "y_pct": 80.0
-   }
-  ],
-  "element_name": "steel bracelet watch",
-  "img": "artworks/53265.webp"
- },
- {
-  "object_id": 53305,
-  "title": "Bracelet with Two Spirals",
-  "culture": "Thailand (Ban Chiang)",
-  "object_date": "ca. 300 BCE\u2013200 CE",
-  "medium": "Bronze",
-  "gallery_number": "244",
-  "rationale": "This bracelet is a band of metal rods carrying an ornament on top, which is all a wristwatch is once you take out the hours.",
-  "tags": [
-   {
-    "label": "metal band",
-    "x_pct": 28.0,
-    "y_pct": 22.0
-   },
-   {
-    "label": "linked rods",
-    "x_pct": 72.0,
-    "y_pct": 48.0
-   },
-   {
-    "label": "ornament on the wrist",
-    "x_pct": 42.0,
-    "y_pct": 80.0
-   }
-  ],
-  "element_name": "steel bracelet watch",
-  "img": "artworks/53305.webp"
+  "img": "artworks/38169.webp",
+  "element_name": "wavy black hair"
  }
 ];

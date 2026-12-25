@@ -4,9 +4,9 @@ import ProjectsGrid from "@/components/ProjectsGrid";
 import type { Metadata } from "next";
 
 export const metadata: Metadata = {
-  title: "Projects",
+  title: "Work",
   description:
-    "Explore Leffin's full portfolio — installations, interactive art, product design, and more.",
+    "Work by Leffin: design, creative technology and art.",
 };
 
 export default function ProjectsPage() {

@@ -1,5 +1,25 @@
 {
+  "git": {
+    "deploymentEnabled": {
+      "preview/*": false
+    }
+  },
   "redirects": [
+    {
+      "source": "/design",
+      "destination": "/projects?group=Design",
+      "permanent": false
+    },
+    {
+      "source": "/creative-tech",
+      "destination": "/projects?group=Creative%20Technology",
+      "permanent": false
+    },
+    {
+      "source": "/interactives",
+      "destination": "/projects?group=Art",
+      "permanent": false
+    },
     {
       "source": "/dinoRevenge/:path*",
       "destination": "/interactives/dinoRevenge/:path*"
@@ -7,6 +27,11 @@
     {
       "source": "/dinoRevenge",
       "destination": "/interactives/dinoRevenge"
+    },
+    {
+      "source": "/projects/wealthAdvisor",
+      "destination": "/projects/dualLayer",
+      "permanent": false
     }
   ],
   "rewrites": [

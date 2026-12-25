@@ -1,0 +1,112 @@
+{
+  "name": "Transit Route Optimization",
+  "slug": "transitRoute",
+  "year": 2016,
+  "tags": [
+    "AI/ML",
+    "Python",
+    "Engineering",
+    "Creative Technology"
+  ],
+  "description": "Ant colony optimisation, used to find efficient routes for a campus bus.",
+  "thumbnail": "/media/transitRoute/thumbnail.webp",
+  "thumbnailWidth": 1080,
+  "thumbnailHeight": 1080,
+  "size": "1x1",
+  "order": 290,
+  "content": [
+    {
+      "sections": [
+        {
+          "type": "text",
+          "size": "t2",
+          "text": [
+            "The campus of IIT Bombay covers 600 acres and has more than 10,000 residents, served by one mini-bus system. This individual project, over four months in 2016, set out to make its route and timing more efficient."
+          ]
+        },
+        {
+          "type": "text",
+          "size": "t",
+          "facts": [
+            {
+              "label": "Role",
+              "text": "Individual project"
+            },
+            {
+              "label": "Duration",
+              "text": "4 months, 2016"
+            },
+            {
+              "label": "Method",
+              "text": "Ant colony optimisation"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "sections": [
+        {
+          "type": "heading",
+          "size": "f",
+          "text": [
+            "The approach"
+          ]
+        }
+      ]
+    },
+    {
+      "sections": [
+        {
+          "type": "text",
+          "size": "t",
+          "text": [
+            "Ant colony optimisation (ACO) simulates the way ants use pheromones to settle on the shortest route.",
+            "The optimisation function solves a modified travelling salesman problem, in which direct travel between certain stops is not allowed. That meant adding junctions between the stops, each linked to the stops next to it."
+          ]
+        },
+        {
+          "type": "image",
+          "size": "t2",
+          "src": "/media/transitRoute/heat_map.webp",
+          "alt": "A map of the campus in green with its roads, and red circles of different sizes where demand for the bus is highest"
+        }
+      ]
+    },
+    {
+      "sections": [
+        {
+          "type": "heading",
+          "size": "f",
+          "text": [
+            "The outcome"
+          ]
+        }
+      ]
+    },
+    {
+      "sections": [
+        {
+          "type": "text",
+          "size": "t",
+          "text": [
+            "The runs exposed a weakness of ant colony optimisation. A colony can collapse into a death loop, where the ants follow each other round a circle, so the best route is not reached without extra constraints.",
+            "The same loops are found in nature, among ants."
+          ]
+        },
+        {
+          "type": "image",
+          "size": "t",
+          "src": "/media/transitRoute/nodes.webp",
+          "alt": "A sample of nodes for one run, drawn as dots joined by dashed lines"
+        },
+        {
+          "type": "image",
+          "size": "t",
+          "src": "/media/transitRoute/loop.webp",
+          "alt": "The same sample with arrows marking a possible death loop between three nodes"
+        }
+      ]
+    }
+  ]
+}

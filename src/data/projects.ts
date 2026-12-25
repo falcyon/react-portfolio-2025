@@ -20,17 +20,35 @@ export interface Project {
 
 export const projectsArray: Project[] = [
   {
+    "name": "jour",
+    "slug": "jour",
+    "thumbnail": "/media/jour/thumbnail.mp4",
+    "height": 1080,
+    "width": 1080,
+    "year": 2026,
+    "tags": [
+      "Design",
+      "Product Design",
+      "AI/ML",
+      "Web"
+    ],
+    "size": "1x1",
+    "description": "A workspace where a person and an AI agent share one screen.",
+    "featured": false
+  },
+  {
     "name": "unIIcode",
     "slug": "uniicode",
-    "thumbnail": "/media/uniicode/thumbnail_tamil_5x5.webp",
-    "height": 1600,
-    "width": 1600,
+    "thumbnail": "/media/uniicode/thumbnail_gaps.mp4",
+    "height": 1080,
+    "width": 1080,
     "year": 2026,
     "tags": [
       "Physical",
       "AI/ML",
       "Python",
-      "Art"
+      "Art",
+      "Creative Technology"
     ],
     "size": "2x2",
     "position": 2,
@@ -41,21 +59,53 @@ export const projectsArray: Project[] = [
   {
     "name": "Revenge for Dino",
     "slug": "revengeForDino",
-    "thumbnail": "/media/revengeForDino/TankHeadBonk_1080p.mp4",
+    "thumbnail": "/media/revengeForDino/thumbnail.mp4",
     "height": 1080,
-    "width": 1920,
+    "width": 1080,
     "year": 2026,
     "tags": [
       "Interactive",
       "AI/ML",
       "Web",
-      "Art",
-      "Industry"
+      "Creative Technology"
     ],
     "size": "1x1",
-    "description": "A 2d physics interactive experience where Google's Gemini 3 Pro generates playable objects from natural language in real time.",
+    "description": "A Gemini 3 Pro powered Google Doodle.",
     "featured": true,
     "featuredOrder": 1
+  },
+  {
+    "name": "Anthropic x The Met | Who Are You Wearing?",
+    "slug": "whoAreYouWearing",
+    "thumbnail": "/media/whoAreYouWearing/thumbnail.mp4",
+    "height": 1080,
+    "width": 1080,
+    "year": 2026,
+    "tags": [
+      "AI/ML",
+      "Interactive",
+      "Web",
+      "Creative Technology"
+    ],
+    "size": "1x1",
+    "description": "An interactive installation for museum goers to explore art pieces.",
+    "featured": false
+  },
+  {
+    "name": "Casadevall Group | Website and Brand Expression",
+    "slug": "casadevall",
+    "thumbnail": "/media/casadevall/thumbnail.mp4",
+    "height": 1080,
+    "width": 1080,
+    "year": 2026,
+    "tags": [
+      "Design",
+      "Branding",
+      "Web"
+    ],
+    "size": "1x1",
+    "description": "A website and brand expression for a maker of luxury displays, stores and packaging.",
+    "featured": false
   },
   {
     "name": "Ephemera",
@@ -67,14 +117,47 @@ export const projectsArray: Project[] = [
     "tags": [
       "Physical",
       "Arduino",
-      "Conceptual",
-      "Art"
+      "Robotics",
+      "Art",
+      "Creative Technology"
     ],
     "size": "2x2",
     "position": 2,
     "description": "An installation reflecting on humanity's grapple with legacy",
     "featured": true,
     "featuredOrder": 0
+  },
+  {
+    "name": "Citi | Wealth Platform",
+    "slug": "dualLayer",
+    "thumbnail": "/media/dualLayer/thumbnail.mp4",
+    "height": 1080,
+    "width": 1080,
+    "year": 2025,
+    "tags": [
+      "Design",
+      "Product Design",
+      "AI/ML"
+    ],
+    "size": "1x1",
+    "description": "A new interaction model for proactive AI.",
+    "featured": false
+  },
+  {
+    "name": "Citi | COO Dashboard",
+    "slug": "aiInsights",
+    "thumbnail": "/media/aiInsights/thumbnail.mp4",
+    "height": 1080,
+    "width": 1080,
+    "year": 2025,
+    "tags": [
+      "Design",
+      "Product Design",
+      "AI/ML"
+    ],
+    "size": "1x1",
+    "description": "An AI-powered recommendation engine for the COO office.",
+    "featured": false
   },
   {
     "name": "...But Words Will Echo in My Soul",
@@ -89,32 +172,13 @@ export const projectsArray: Project[] = [
       "Interactive",
       "Python",
       "Computer Vision",
-      "Conceptual",
-      "Narrative",
-      "Art"
+      "Art",
+      "Creative Technology"
     ],
     "size": "2x2",
     "position": 2,
     "description": "An interactive installation where users see a silhouette of their negative self-talk as their reflection",
     "featured": false
-  },
-  {
-    "name": "AI Powered Insights | Citi",
-    "slug": "aiInsights",
-    "thumbnail": "/media/aiInsights/AI_Ingishts.png",
-    "height": 1080,
-    "width": 1920,
-    "year": 2026,
-    "tags": [
-      "Design",
-      "AI/ML",
-      "Web",
-      "Industry"
-    ],
-    "size": "1x1",
-    "description": "An AI platform for Citi's senior executives that surfaces actionable insights as cards, with conversational AI embedded in every interaction.",
-    "featured": false,
-    "locked": true
   },
   {
     "name": "Palimpsest",
@@ -130,8 +194,9 @@ export const projectsArray: Project[] = [
       "Arduino",
       "AI/ML",
       "Python",
-      "Conceptual",
-      "Art"
+      "Robotics",
+      "Art",
+      "Creative Technology"
     ],
     "size": "2x2",
     "position": 2,
@@ -139,22 +204,120 @@ export const projectsArray: Project[] = [
     "featured": false
   },
   {
-    "name": "Wealth Advisor Dashboard | Citi",
-    "slug": "wealthAdvisor",
-    "thumbnail": "/media/wealthAdvisor/dualInterface.png",
+    "name": "Crew | Brand Identity",
+    "slug": "crew",
+    "thumbnail": "/media/crew/crew.mp4",
     "height": 1080,
-    "width": 1920,
-    "year": 2025,
+    "width": 1080,
+    "year": 2023,
     "tags": [
       "Design",
-      "AI/ML",
-      "Web",
-      "Industry"
+      "Branding"
     ],
     "size": "1x1",
-    "description": "An enterprise AI dashboard for Citi's wealth advisors, built on a dual-layer conversational AI framework where the AI observes, prepares, and recommends without interrupting.",
-    "featured": false,
-    "locked": true
+    "position": 3,
+    "description": "Brand identity, logo, color system, and typography for a social media startup connecting influencers with brands.",
+    "featured": false
+  },
+  {
+    "name": "MIT Reality Hack | Superposed",
+    "slug": "superposed",
+    "thumbnail": "/media/superposed/thumbnail.mp4",
+    "height": 1080,
+    "width": 1080,
+    "year": 2023,
+    "tags": [
+      "Interactive",
+      "Mixed Reality",
+      "Creative Technology"
+    ],
+    "size": "1x1",
+    "description": "A shared canvas in mixed reality, where people in one room draw in the air together.",
+    "featured": false
+  },
+  {
+    "name": "Biosthira | Website",
+    "slug": "biosthira",
+    "thumbnail": "/media/biosthira/ScrollBasedTreeLeavesAnimation.mp4",
+    "height": 1080,
+    "width": 1920,
+    "year": 2022,
+    "tags": [
+      "Design",
+      "Branding",
+      "Web"
+    ],
+    "size": "1x1",
+    "description": "A marketing website for a sustainability company where leaves fall as you scroll and everything breathes with the viewport.",
+    "featured": false
+  },
+  {
+    "name": "Grimmer Tales",
+    "slug": "grimmerTales",
+    "thumbnail": "/media/grimmerTales/book_sq_720p.mp4",
+    "height": 1080,
+    "width": 720,
+    "year": 2022,
+    "tags": [
+      "Physical",
+      "AI/ML",
+      "Python",
+      "Art",
+      "Creative Technology"
+    ],
+    "size": "1x2",
+    "position": 2,
+    "description": "An illustrated, absurdist children's fairy tale book written by a Markov chain.",
+    "featured": false
+  },
+  {
+    "name": "Quantum Touch",
+    "slug": "quantumTouch",
+    "thumbnail": "/media/quantumTouch/qtouch_sq_720p.mp4",
+    "height": 420,
+    "width": 720,
+    "year": 2022,
+    "tags": [
+      "Interactive",
+      "Art",
+      "Creative Technology"
+    ],
+    "size": "2x1",
+    "position": 1,
+    "description": "A collaboration with IBM Quantum & TouchDesigner to create an interactive installation exploring quantum concepts.",
+    "featured": false
+  },
+  {
+    "name": "Organic Metal",
+    "slug": "organicMetal",
+    "thumbnail": "/media/organicMetal/rings.webp",
+    "height": 2807,
+    "width": 3072,
+    "year": 2022,
+    "tags": [
+      "Physical",
+      "Art"
+    ],
+    "size": "1x1",
+    "position": 2,
+    "description": "Rings made out of metal but in a fluid and organic form.",
+    "featured": false
+  },
+  {
+    "name": "Conversation Sculpture",
+    "slug": "conversationSculpture",
+    "thumbnail": "/media/conversationSculpture/pop2.mp4",
+    "height": 1080,
+    "width": 1080,
+    "year": 2022,
+    "tags": [
+      "Physical",
+      "Art"
+    ],
+    "size": "1x1",
+    "position": 3,
+    "description": "A sculpture made up of conversations about nihilism.",
+    "featured": false
   },
   {
     "name": "Notes to Self",
@@ -169,8 +332,8 @@ export const projectsArray: Project[] = [
       "Interactive",
       "Python",
       "Computer Vision",
-      "Conceptual",
-      "Art"
+      "Art",
+      "Creative Technology"
     ],
     "size": "1x2",
     "position": 3,
@@ -185,50 +348,16 @@ export const projectsArray: Project[] = [
     "width": 500,
     "year": 2021,
     "tags": [
-      "Interactive",
       "AI/ML",
       "Performance",
       "Python",
       "Computer Vision",
-      "Conceptual",
-      "Narrative",
-      "Art"
+      "Art",
+      "Creative Technology"
     ],
     "size": "1x2",
     "position": 1,
     "description": "An interpretive performance exploring the human condition.",
-    "featured": false
-  },
-  {
-    "name": "Website for Biosthira",
-    "slug": "biosthira",
-    "thumbnail": "/media/biosthira/ScrollBasedTreeLeavesAnimation.mp4",
-    "height": 1080,
-    "width": 1920,
-    "year": 2022,
-    "tags": [
-      "Design",
-      "Web",
-      "Industry"
-    ],
-    "size": "1x1",
-    "description": "A marketing website for a sustainability company where leaves fall as you scroll and everything breathes with the viewport.",
-    "featured": false
-  },
-  {
-    "name": "Brand Identity for Crew",
-    "slug": "crew",
-    "thumbnail": "/media/crew/crew.mp4",
-    "height": 1080,
-    "width": 1080,
-    "year": 2023,
-    "tags": [
-      "Design",
-      "Industry"
-    ],
-    "size": "1x1",
-    "position": 3,
-    "description": "Brand identity, logo, color system, and typography for a social media startup connecting influencers with brands.",
     "featured": false
   },
   {
@@ -241,8 +370,8 @@ export const projectsArray: Project[] = [
     "tags": [
       "AI/ML",
       "Python",
-      "Conceptual",
-      "Art"
+      "Art",
+      "Creative Technology"
     ],
     "size": "2x1",
     "position": 3,
@@ -260,47 +389,10 @@ export const projectsArray: Project[] = [
       "Interactive",
       "p5.js",
       "Web",
-      "Narrative",
       "Art"
     ],
     "size": "2x1",
     "description": "An interactive installation where players read through a monologue as they play.",
-    "featured": false
-  },
-  {
-    "name": "Grimmer Tales",
-    "slug": "grimmerTales",
-    "thumbnail": "/media/grimmerTales/book_sq_720p.mp4",
-    "height": 1080,
-    "width": 720,
-    "year": 2022,
-    "tags": [
-      "Physical",
-      "AI/ML",
-      "Python",
-      "Narrative",
-      "Art"
-    ],
-    "size": "1x2",
-    "position": 2,
-    "description": "An illustrated absurdist children's fairy tale book.",
-    "featured": false
-  },
-  {
-    "name": "Quantum Touch",
-    "slug": "quantumTouch",
-    "thumbnail": "/media/quantumTouch/qtouch_sq_720p.mp4",
-    "height": 420,
-    "width": 720,
-    "year": 2022,
-    "tags": [
-      "Interactive",
-      "Art",
-      "Industry"
-    ],
-    "size": "2x1",
-    "position": 1,
-    "description": "A collaboration with IBM Quantum & TouchDesigner to create an interactive installation exploring quantum concepts.",
     "featured": false
   },
   {
@@ -316,8 +408,8 @@ export const projectsArray: Project[] = [
       "p5.js",
       "Web",
       "Computer Vision",
-      "Conceptual",
-      "Art"
+      "Art",
+      "Creative Technology"
     ],
     "size": "1x1",
     "position": 1,
@@ -338,63 +430,12 @@ export const projectsArray: Project[] = [
       "p5.js",
       "Web",
       "Computer Vision",
-      "Conceptual",
-      "Art"
+      "Art",
+      "Creative Technology"
     ],
     "size": "1x2",
     "position": 2,
     "description": "An interactive installation isolating viewers' lips and predicting their emotions.",
-    "featured": false
-  },
-  {
-    "name": "Humble Bee",
-    "slug": "humbleBee",
-    "thumbnail": "/media/humbleBee/humblebee_sq.webp",
-    "height": 1500,
-    "width": 1500,
-    "year": 2017,
-    "tags": [
-      "Physical",
-      "Arduino",
-      "Art"
-    ],
-    "size": "1x1",
-    "position": 4,
-    "description": "An MAV for military use.",
-    "featured": false
-  },
-  {
-    "name": "Constructor",
-    "slug": "constructor",
-    "thumbnail": "/media/constructor/constructor.mp4",
-    "height": 1080,
-    "width": 1080,
-    "year": 2025,
-    "tags": [
-      "Python",
-      "Computer Vision",
-      "Art"
-    ],
-    "size": "1x1",
-    "position": 1,
-    "description": "A piece created by designing a motion accumulator",
-    "featured": false
-  },
-  {
-    "name": "Conversation Sculpture",
-    "slug": "conversationSculpture",
-    "thumbnail": "/media/conversationSculpture/pop2.mp4",
-    "height": 1080,
-    "width": 1080,
-    "year": 2022,
-    "tags": [
-      "Physical",
-      "Conceptual",
-      "Art"
-    ],
-    "size": "1x1",
-    "position": 3,
-    "description": "A sculpture made up of conversations about nihilism.",
     "featured": false
   },
   {
@@ -408,7 +449,6 @@ export const projectsArray: Project[] = [
       "Interactive",
       "p5.js",
       "Web",
-      "Conceptual",
       "Art"
     ],
     "size": "1x1",
@@ -434,6 +474,23 @@ export const projectsArray: Project[] = [
     "featured": false
   },
   {
+    "name": "Quantum Triptych",
+    "slug": "quantumTriptych",
+    "thumbnail": "/media/quantumTriptych/thumbnail.mp4",
+    "height": 1080,
+    "width": 1080,
+    "year": 2021,
+    "tags": [
+      "Film",
+      "Quantum",
+      "Art",
+      "Creative Technology"
+    ],
+    "size": "1x1",
+    "description": "Using IBM’s Quantum Composer to act as an editor for a short film.",
+    "featured": false
+  },
+  {
     "name": "Clock",
     "slug": "clock",
     "thumbnail": "/media/clock/clock.mp4",
@@ -451,19 +508,118 @@ export const projectsArray: Project[] = [
     "featured": false
   },
   {
-    "name": "Organic Metal",
-    "slug": "organicMetal",
-    "thumbnail": "/media/organicMetal/rings.webp",
-    "height": 2807,
-    "width": 3072,
-    "year": 2022,
+    "name": "Citi | Web Accessibility Monitor",
+    "slug": "webAccessibilityMonitor",
+    "thumbnail": "/media/webAccessibilityMonitor/thumbnail.webp",
+    "height": 1080,
+    "width": 1080,
+    "year": 2019,
     "tags": [
-      "Physical",
-      "Art"
+      "AI/ML",
+      "Web",
+      "Python",
+      "Creative Technology"
     ],
     "size": "1x1",
-    "position": 2,
-    "description": "Rings made out of metal but in a fluid and organic form.",
+    "description": "An automated reviewer that checks a website for accessibility.",
+    "featured": false
+  },
+  {
+    "name": "Citi | DigiValidator",
+    "slug": "digiValidator",
+    "thumbnail": "/media/digiValidator/thumbnail.webp",
+    "height": 1080,
+    "width": 1080,
+    "year": 2018,
+    "tags": [
+      "Product Design",
+      "Design"
+    ],
+    "size": "1x1",
+    "description": "A digital validation process for audit reports, backed by a blockchain.",
+    "featured": false
+  },
+  {
+    "name": "Humble Bee",
+    "slug": "humbleBee",
+    "thumbnail": "/media/humbleBee/humblebee_sq.webp",
+    "height": 1500,
+    "width": 1500,
+    "year": 2017,
+    "tags": [
+      "Physical",
+      "Robotics",
+      "Creative Technology"
+    ],
+    "size": "1x1",
+    "position": 4,
+    "description": "An MAV for military use.",
+    "featured": false
+  },
+  {
+    "name": "Transit Route Optimization",
+    "slug": "transitRoute",
+    "thumbnail": "/media/transitRoute/thumbnail.webp",
+    "height": 1080,
+    "width": 1080,
+    "year": 2016,
+    "tags": [
+      "AI/ML",
+      "Python",
+      "Engineering",
+      "Creative Technology"
+    ],
+    "size": "1x1",
+    "description": "Ant colony optimisation, used to find efficient routes for a campus bus.",
+    "featured": false
+  },
+  {
+    "name": "Ergonomics of a Door",
+    "slug": "ergonomicDoor",
+    "thumbnail": "/media/ergonomicDoor/thumbnail.webp",
+    "height": 1080,
+    "width": 1080,
+    "year": 2016,
+    "tags": [
+      "AI/ML",
+      "Physical",
+      "Design"
+    ],
+    "size": "1x1",
+    "description": "An inclusive classroom door for people with disabilities.",
+    "featured": false
+  },
+  {
+    "name": "One-Dimensional Wave Equation",
+    "slug": "waveEquation",
+    "thumbnail": "/media/waveEquation/thumbnail.mp4",
+    "height": 1080,
+    "width": 1080,
+    "year": 2016,
+    "tags": [
+      "Simulation",
+      "Engineering",
+      "Creative Technology"
+    ],
+    "size": "1x1",
+    "description": "A wave solver written three ways, one on a single processor and two on a graphics card, to measure what the card buys.",
+    "featured": false
+  },
+  {
+    "name": "Rocket Nozzle Simulation",
+    "slug": "nozzleDesign",
+    "thumbnail": "/media/nozzleDesign/thumbnail.webp",
+    "height": 1080,
+    "width": 1080,
+    "year": 2016,
+    "tags": [
+      "Simulation",
+      "Python",
+      "Engineering",
+      "Creative Technology"
+    ],
+    "size": "1x1",
+    "description": "Conical and bell rocket nozzles, drawn in code and simulated to compare their flow.",
     "featured": false
   }
 ];

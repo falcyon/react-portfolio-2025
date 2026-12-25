@@ -48,7 +48,7 @@ export default function AboutPage() {
 
       {/* Exhibitions */}
       <section className={styles.section}>
-        <h2 className={styles.sectionTitle}>Exhibitions & Festivals</h2>
+        <h2 className={styles.sectionTitle}>Exhibitions, Hackathons & Festivals</h2>
         <ul className={styles.list}>
           {aboutData.exhibitions.map((e) => (
             <li key={e.venue + e.year} className={styles.exhibRow}>

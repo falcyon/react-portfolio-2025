@@ -30,14 +30,18 @@
     font-size: clamp(2.5rem, 8vw, 5rem);
     font-family: var(--font-sans);
     font-weight: 700;
-    color: var(--accent);
     text-transform: uppercase;
+    color: var(--accent);
+}
+
+.projectPageDiv h1 .namePipe {
+    font-weight: 400;
 }
 
 .projectPageDiv h2 {
     font-size: clamp(1rem, 2vw, 1.5rem);
     margin: 0;
-    font-weight: 300;
+    font-weight: 400;
 }
 
 .projectHeader {
@@ -65,8 +69,7 @@
     font-family: var(--font-sans);
     font-size: 0.85rem;
     font-weight: 400;
-    letter-spacing: 0.03em;
-    text-transform: uppercase;
+    letter-spacing: 0.01em;
     text-decoration: none;
     padding: 6px 14px;
     border: 1px solid var(--accent);
@@ -98,8 +101,7 @@
     font-style: normal;
     font-weight: 700;
     font-size: 0.7rem;
-    text-transform: uppercase;
-    letter-spacing: 0.06em;
+    letter-spacing: 0.01em;
     color: var(--foreground);
     opacity: 0.5;
     margin-bottom: 2px;
@@ -107,7 +109,7 @@
 
 .exhibition {
     font-size: 0.85rem;
-    font-weight: 300;
+    font-weight: 400;
     color: var(--foreground);
     text-decoration: none;
     transition: color var(--duration-base);
@@ -129,8 +131,7 @@
     font-style: normal;
     font-weight: 700;
     font-size: 0.7rem;
-    text-transform: uppercase;
-    letter-spacing: 0.06em;
+    letter-spacing: 0.01em;
     color: var(--foreground);
     opacity: 0.5;
     margin-bottom: 2px;
@@ -138,7 +139,7 @@
 
 .credit {
     font-size: 0.85rem;
-    font-weight: 300;
+    font-weight: 400;
     color: var(--foreground);
     text-decoration: none;
     transition: color var(--duration-base);
@@ -167,19 +168,71 @@
     height: auto;
 }
 
+.placeholder {
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    border: 1px solid var(--foreground);
+    background: var(--card-border);
+}
+
+/* The line round a picture or film is drawn over it, on its own box. A border on the picture itself can lose an edge
+   at some scroll positions, when the picture is rounded to a whole pixel one way and its border the other. */
+.frame {
+    position: relative;
+    line-height: 0;
+}
+
+.frame::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border: 1px solid var(--foreground);
+    pointer-events: none;
+}
+
 .videoSection video {
-    border-style: solid;
-    border-color: var(--foreground);
-    border-width: 1px;
+    display: block;
     width: 100%;
     height: auto;
 }
 
 .textSection p {
-    font-weight: 300;
+    font-weight: 400;
     font-style: normal;
     margin-top: 0;
     margin-bottom: var(--space-lg);
+}
+
+/* a link in running text, the same as the work links on the About page: a thin quiet underline, red on hover */
+.textSection a {
+    color: var(--foreground);
+    text-decoration: underline;
+    text-decoration-thickness: 1px;
+    text-underline-offset: 4px;
+    text-decoration-color: color-mix(in srgb, var(--foreground) 35%, transparent);
+    transition: color var(--duration-base), text-decoration-color var(--duration-base);
+}
+
+.textSection a:hover {
+    color: var(--accent);
+    text-decoration-color: var(--accent);
+}
+
+.textSection p.note {
+    font-style: italic;
+}
+
+.fact h4 {
+    margin-bottom: 0;
+}
+
+.textSection h4 {
+    font-family: var(--font-sans);
+    font-style: normal;
+    font-weight: 600;
+    font-size: inherit;
+    color: var(--foreground);
+    margin: 0 0 var(--space-sm) 0;
 }
 
 .headingSection h3 {
@@ -187,8 +240,7 @@
     font-style: normal;
     font-weight: 700;
     font-size: clamp(1rem, 2.5vw, 1.5rem);
-    text-transform: uppercase;
-    letter-spacing: 0.06em;
+    letter-spacing: 0.01em;
     color: var(--foreground);
     margin: var(--space-xl) 0 0 0;
     padding-bottom: var(--space-sm);
@@ -267,9 +319,7 @@
 }
 
 .imageSection img {
-    border-style: solid;
-    border-color: var(--foreground);
-    border-width: 1px;
+    display: block;
     width: 100%;
     height: auto;
 }

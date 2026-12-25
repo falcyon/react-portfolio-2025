@@ -11,31 +11,11 @@ const REVEAL_MS = 500;
 const RETURN_MS = 250;
 const TOTAL = playgroundRegistry.length;
 
-/** The site always opens on this playground (by id, so reordering the registry can't change it);
- *  cycling afterwards stays shuffled. Falls back to the first one if the id ever disappears. */
-const START_ID = "physics";
-const START_INDEX = Math.max(0, playgroundRegistry.findIndex((p) => p.id === START_ID));
-
-/** Fisher-Yates shuffle. If `exclude` is given, ensures it isn't first. */
-function createBag(exclude?: number): number[] {
-  const indices = Array.from({ length: TOTAL }, (_, i) => i);
-  for (let i = indices.length - 1; i > 0; i--) {
-    const j = Math.floor(Math.random() * (i + 1));
-    [indices[i], indices[j]] = [indices[j], indices[i]];
-  }
-  if (
-    exclude !== undefined &&
-    indices[0] === exclude &&
-    indices.length > 1
-  ) {
-    const swap = 1 + Math.floor(Math.random() * (indices.length - 1));
-    [indices[0], indices[swap]] = [indices[swap], indices[0]];
-  }
-  return indices;
-}
+/** The site always opens on the first playground in the registry, and the corner button steps through
+ *  the rest in the registry's order, coming back round to the first. */
+const START_INDEX = 0;
 
 export default function PlaygroundHost() {
-  const bagRef = useRef<number[]>([]);
   const pendingIndexRef = useRef<number | null>(null);
   const [playgroundIndex, setPlaygroundIndex] = useState(START_INDEX);
   const [cycleCount, setCycleCount] = useState(0);
@@ -44,12 +24,7 @@ export default function PlaygroundHost() {
   const cyclePlayground = useCallback(() => {
     if (transition !== "idle") return;
 
-    if (bagRef.current.length === 0) {
-      bagRef.current = createBag(playgroundIndex);
-    }
-
-    const next = bagRef.current.shift()!;
-    pendingIndexRef.current = next;
+    pendingIndexRef.current = (playgroundIndex + 1) % TOTAL;
     setTransition("covering");
     window.umami?.track("playground-cycle");
 

@@ -4,8 +4,8 @@
   "year": 2017,
   "tags": [
     "Physical",
-    "Arduino",
-    "Art"
+    "Robotics",
+    "Creative Technology"
   ],
   "description": "An MAV for military use.",
   "thumbnail": "/media/humbleBee/humblebee_sq.webp",
@@ -34,32 +34,39 @@
     {
       "sections": [
         {
-          "type": "text",
-          "size": "h",
-          "text": [
-            "For our final semester project in Aerospace Engineering, we were required to complete a group project involving conceptual design studies of an aircraft, meeting some stated requirements."
-          ]
-        },
-        {
-          "type": "text",
-          "size": "h",
-          "text": [
-            "The group project was aimed at achieving the following learning goals:",
-            "- To provide hands-on experience related to Aircraft Design.",
-            "- To be able to plan and execute a multi-disciplinary design task.",
-            "- To be able to successfully present the results of the design task verbally and in the form of a report and drawings.",
-            "- To learn to work efficiently in a group and as a member of the group."
-          ]
+          "type": "image",
+          "size": "f",
+          "src": "/media/humbleBee/hero.webp",
+          "alt": "Humble Bee. A black rounded body with a two-blade rotor above it and a second rotor below"
         }
       ]
     },
     {
       "sections": [
         {
-          "type": "image",
-          "size": "h",
-          "src": "/media/humbleBee/Humble-bee.webp",
-          "alt": "Humble Bee Drone"
+          "type": "text",
+          "size": "t2",
+          "text": [
+            "Humble Bee is a micro air vehicle for indoor surveillance, designed as the final semester aircraft design project in Aerospace Engineering. It is a single body with two rotors that turn in opposite directions, small enough to fly through a gap of 30 by 10 cm. Over two design iterations the estimated weight came down from 1255 grams to 250 grams."
+          ]
+        },
+        {
+          "type": "text",
+          "size": "t",
+          "facts": [
+            {
+              "label": "Role",
+              "text": "Team lead"
+            },
+            {
+              "label": "Project",
+              "text": "Aircraft design, final semester of Aerospace Engineering"
+            },
+            {
+              "label": "Year",
+              "text": "2017"
+            }
+          ]
         }
       ]
     },
@@ -68,44 +75,73 @@
         {
           "type": "heading",
           "size": "f",
-          "text": ["Design Process"]
+          "text": [
+            "The brief"
+          ]
         }
       ]
     },
     {
       "sections": [
         {
+          "type": "text",
+          "size": "h",
+          "text": [
+            "The user is a special operations soldier who already knows how to fly a drone and navigate with it. The drone goes into a building ahead of the team and sends back video.",
+            "The mission statement set the numbers. The vehicle has to pass through a gap of 30 by 10 cm, fly for at least 15 minutes, and be controlled from and send data to a point at least 1 km away. Indoors, in calm air, it has to reach more than 5 m/s and make a 180 degree turn within 50 cm at that speed.",
+            "The objective function was weight. A lighter drone flies longer, and the soldier has to carry it to the mission."
+          ]
+        },
+        {
           "type": "image",
           "size": "h",
-          "src": "/media/humbleBee/Humble-bee_glass.webp",
-          "alt": "Humble Bee Glass Design"
-        },
+          "src": "/media/humbleBee/cutaway.webp",
+          "alt": "The drone with a clear shell. The battery blocks, the circuit boards and the motor sit inside, between the top and bottom rotors"
+        }
+      ]
+    },
+    {
+      "sections": [
+        {
+          "type": "heading",
+          "size": "f",
+          "text": [
+            "Two concepts"
+          ]
+        }
+      ]
+    },
+    {
+      "sections": [
         {
           "type": "text",
-          "size": "h",
+          "size": "t",
           "text": [
-            "I volunteered to be a team leader. I started with choosing a team with varied skills and background, striving to have an expert in every discipline."
+            "The team started with two concepts. The first was a swivel wing craft, partly inspired by the golden snitch. It needs no second rotor and can squeeze through small spaces.",
+            "The second was a unicopter with two rotors on one axis. Its parts are tried and tested, it is easier to model with existing tools and it is more efficient. The unicopter was chosen because it was the one that could be built."
           ]
         },
         {
-          "type": "text",
-          "size": "h",
-          "text": [
-            "The team consisted of people proficient in Electrical systems, Control Systems, CAD enthusiasts, a coder and entrepreneurs, and myself, who had done an internship with a start-up in designing a UAV, pursued solid mechanics electives, and had a minor in Design."
-          ]
+          "type": "image",
+          "size": "t",
+          "src": "/media/humbleBee/concept_swivel.webp",
+          "alt": "Concept 1, the swivel wing craft"
         },
         {
-          "type": "text",
-          "size": "h",
-          "text": [
-            "The mission statement was developed keeping in mind the capabilities expected from a Surveillance drone. It guided our drone's design towards one capable of being used in potential terrorist situations."
-          ]
-        },
+          "type": "image",
+          "size": "t",
+          "src": "/media/humbleBee/concept_unicopter.webp",
+          "alt": "Concept 2, the unicopter"
+        }
+      ]
+    },
+    {
+      "sections": [
         {
-          "type": "text",
-          "size": "h",
+          "type": "heading",
+          "size": "f",
           "text": [
-            "Our objective function, that was to be optimized, was the weight of the MAV, the lesser the weight, the better it solves our mission statement qualitatively. Increased weight would decrease the endurance and would also be a burden on the soldiers as they would have to carry it with them to the mission."
+            "Design process"
           ]
         }
       ]
@@ -116,20 +152,15 @@
           "type": "image",
           "size": "h",
           "src": "/media/humbleBee/6.webp",
-          "alt": "Drone Design Process"
+          "alt": "The design process in three stages. Preliminary design with initial sizing, conceptual design with body size, rotor, mass, shape and battery power, and detailed design with structure, controls and subsystems, each repeated until it converges"
         },
         {
           "type": "text",
           "size": "h",
           "text": [
-            "We split the design process into 3 iterative stages: Preliminary Design, which involved coming up with individual initial parameters without taking into consideration the interactions between the various modules."
-          ]
-        },
-        {
-          "type": "text",
-          "size": "h",
-          "text": [
-            "Conceptual Design, where the initial guesses are input into an optimization function to converge onto the more optimized design (the objective function in our case being the weight of the drone). A lot of qualitative aspects were also considered during this phase."
+            "The work ran in three stages that repeat. Preliminary design gave each parameter a first guess without looking at how the modules affect each other. Conceptual design fed those guesses into the optimization of weight until they converged. Detailed design covered structure, controls and the subsystems.",
+            "The design variables sat in eight subsystems, which were propeller, battery, camera, sensors, structure, servo motors, motor and control system. They depend on each other in a loop. The weight sets the lift, the lift sets the propeller and motor, those set the power, the power sets the battery, and the battery changes the weight again.",
+            "I volunteered to lead the team and picked people with different backgrounds, from electrical and control systems to CAD and code. Two people worked on each subsystem, so everyone had someone to test ideas with."
           ]
         }
       ]
@@ -140,14 +171,7 @@
           "type": "image",
           "size": "h",
           "src": "/media/humbleBee/board.webp",
-          "alt": "Design Board"
-        },
-        {
-          "type": "text",
-          "size": "h",
-          "text": [
-            "We identified all the design parameters for our 8 subsystems, finalized a data flow structure, and assigned 2 people per subsystem so that everyone had another person to bounce ideas off of. This enabled us to get offbeat solutions to most of our problems, the most significant one being a novel way of implementing swivel wings, partially inspired from the golden snitch in the Harry Potter universe. We developed a swivel propeller system specially for our use case. The momentum counter usually present (in helicopters using a similar flight mechanism) was replaced by a counter-rotating propeller to the bottom of the body to produce extra lift and give the craft more stability."
-          ]
+          "alt": "Two whiteboards covered with the equations of motion and sketches of the rotor"
         }
       ]
     },
@@ -156,7 +180,9 @@
         {
           "type": "heading",
           "size": "f",
-          "text": ["Results"]
+          "text": [
+            "First iteration"
+          ]
         }
       ]
     },
@@ -166,17 +192,225 @@
           "type": "text",
           "size": "t",
           "text": [
-            "This design was key in bringing the weight of the overall system down from 1200 grams to 250 grams."
+            "The first design was a box with one large rotor, sized with actuator disc theory. A standard 5100 mAh, 14.8 V battery met the mission but weighed 650 grams by itself.",
+            "With a polycarbonate structure of 105 grams, 270 grams of electrical components and 230 grams of mechanical components, the estimate came to 1255 grams."
           ]
         },
         {
           "type": "image",
+          "size": "t",
+          "src": "/media/humbleBee/iter1_front.webp",
+          "alt": "First iteration, front view"
+        },
+        {
+          "type": "image",
+          "size": "t",
+          "src": "/media/humbleBee/iter1_top.webp",
+          "alt": "First iteration, top view"
+        }
+      ]
+    },
+    {
+      "sections": [
+        {
+          "type": "heading",
+          "size": "f",
+          "text": [
+            "Second iteration"
+          ]
+        }
+      ]
+    },
+    {
+      "sections": [
+        {
+          "type": "image",
+          "size": "t",
+          "src": "/media/humbleBee/iter2_layout.webp",
+          "alt": "Second iteration, the layout of the parts seen from above"
+        },
+        {
+          "type": "image",
+          "size": "t",
+          "src": "/media/humbleBee/iter2_stack.webp",
+          "alt": "Second iteration, the battery blocks and boards stacked round the motor"
+        },
+        {
+          "type": "text",
+          "size": "t",
+          "text": [
+            "Weight can only come down in steps, because every part comes in fixed sizes. The second iteration went through the parts one by one.",
+            "The largest step was the battery. A 1000 mAh, three cell pack of 87 grams replaced the first one, and the battery became the body of the craft with the boards and the motor packed between its blocks.",
+            "The single rotor became two rotors turning in opposite directions, one above the body and one below. The lower rotor adds lift and cancels the torque of the upper one, so no tail is needed."
+          ]
+        }
+      ]
+    },
+    {
+      "sections": [
+        {
+          "type": "image",
+          "size": "t2",
+          "src": "/media/humbleBee/flow.webp",
+          "alt": "Flow simulation of the second iteration in forward flight. Streamlines pass over and under the body, coloured by pressure"
+        },
+        {
+          "type": "text",
+          "size": "t",
+          "text": [
+            "The body was run through a flow simulation in forward flight at 5 m/s, tilted forward by 12 degrees."
+          ]
+        }
+      ]
+    },
+    {
+      "sections": [
+        {
+          "type": "heading",
+          "size": "f",
+          "text": [
+            "Propeller"
+          ]
+        }
+      ]
+    },
+    {
+      "sections": [
+        {
+          "type": "text",
+          "size": "t",
+          "text": [
+            "The propeller was designed for this craft. It has to give enough thrust to hover and to fly forward at 5 m/s, enough torque to steer in yaw, and little enough drag to last 15 minutes.",
+            "The method is a hybrid of blade element theory and momentum theory. The blade is split into 16 elements between 0.25 and 0.95 of its radius. For each element the induced velocity is iterated until it converges, an airfoil is chosen, and its thrust and torque are added up.",
+            "The result needs 3.4 N of thrust and 0.37 N-m of torque, and is most efficient at 6000 RPM with 23 W at the rotor."
+          ]
+        },
+        {
+          "type": "image",
+          "size": "t",
+          "src": "/media/humbleBee/prop_method.webp",
+          "alt": "The propeller method. The blade is broken into elements, the induced velocity is iterated for each one, airfoils are chosen, and thrust and torque are summed before the blade is drawn in CAD"
+        },
+        {
+          "type": "image",
+          "size": "t",
+          "src": "/media/humbleBee/prop_sections.webp",
+          "alt": "The airfoil sections of the blade from root to tip"
+        }
+      ]
+    },
+    {
+      "sections": [
+        {
+          "type": "image",
+          "size": "t",
+          "src": "/media/humbleBee/prop_thrust.webp",
+          "alt": "Thrust per element against radius"
+        },
+        {
+          "type": "image",
+          "size": "t",
+          "src": "/media/humbleBee/prop_torque.webp",
+          "alt": "Torque per element against radius"
+        },
+        {
+          "type": "image",
+          "size": "t",
+          "src": "/media/humbleBee/prop_clcd.webp",
+          "alt": "Lift to drag ratio against radius"
+        }
+      ]
+    },
+    {
+      "sections": [
+        {
+          "type": "heading",
+          "size": "f",
+          "text": [
+            "Electronics"
+          ]
+        }
+      ]
+    },
+    {
+      "sections": [
+        {
+          "type": "image",
+          "size": "t2",
+          "src": "/media/humbleBee/exploded.webp",
+          "alt": "Exploded view. The shell, the two rotors, the mounting ring, the battery blocks and the circuit boards"
+        },
+        {
+          "type": "text",
+          "size": "t",
+          "text": [
+            "Everything electrical was chosen from parts that can be bought. An Arduino Nano runs the craft, with an MPU6050 for the gyroscope and accelerometer.",
+            "A 1900 KV brushless motor of 15.5 grams drives the rotors through a 25 A speed controller, and two 4.3 gram servos tilt the top rotor.",
+            "An 11 gram infrared camera with a 150 degree field of view works down to 0.0001 lux. Video goes out at 900 MHz and control comes in at 2.4 GHz, with an on-screen display for battery, speed and direction."
+          ]
+        }
+      ]
+    },
+    {
+      "sections": [
+        {
+          "type": "heading",
+          "size": "f",
+          "text": [
+            "Control system"
+          ]
+        }
+      ]
+    },
+    {
+      "sections": [
+        {
+          "type": "text",
+          "size": "t",
+          "text": [
+            "The control system has one job, which is to hold the craft steady in a hover so the video is usable.",
+            "It has two elements. The rotors turn in opposite directions and their torques balance, so changing their speeds against each other turns the craft in yaw. The top rotor tilts, which points the thrust and gives pitch and roll.",
+            "The team derived the equations of motion and closed a loop on roll, pitch and yaw from the sensor. The controller sets two motor voltages and two servo angles.",
+            "In simulation with random disturbances, a PD controller settled in 4.5 seconds with an average error of 0.3 degrees. Adding the integral term took 5 seconds to settle and brought the error down to 0.06 degrees."
+          ]
+        },
+        {
+          "type": "image",
+          "size": "t",
+          "src": "/media/humbleBee/ctrl_pd.webp",
+          "alt": "PD controller. Angular displacement against time for pitch (red), roll (green) and yaw (blue)"
+        },
+        {
+          "type": "image",
+          "size": "t",
+          "src": "/media/humbleBee/ctrl_pid.webp",
+          "alt": "PID controller. Angular displacement against time for pitch (red), roll (green) and yaw (blue)"
+        }
+      ]
+    },
+    {
+      "sections": [
+        {
+          "type": "heading",
+          "size": "f",
+          "text": [
+            "Outcome"
+          ]
+        }
+      ]
+    },
+    {
+      "sections": [
+        {
+          "type": "text",
           "size": "h",
-          "src": "/media/humbleBee/7.webp",
-          "alt": "Lightweight Drone Design"
+          "text": [
+            "The estimated weight came down from 1255 grams to 250 grams, with a propeller and a control system designed for this craft.",
+            "All of the analysis is low fidelity. The result is a preliminary design that is ready to be built as a first prototype on the bench."
+          ]
         }
       ]
     }
   ],
-  "order": 20
+  "order": 280
 }

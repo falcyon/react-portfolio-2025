@@ -1,0 +1,317 @@
+{
+  "name": "Casadevall Group | Website and Brand Expression",
+  "slug": "casadevall",
+  "year": 2026,
+  "tags": [
+    "Design",
+    "Branding",
+    "Web"
+  ],
+  "description": "A website and brand expression for a maker of luxury displays, stores and packaging.",
+  "thumbnail": "/media/casadevall/thumbnail.mp4",
+  "thumbnailWidth": 1080,
+  "thumbnailHeight": 1080,
+  "size": "1x1",
+  "order": 60,
+  "content": [
+    {
+      "sections": [
+        {
+          "type": "video",
+          "size": "f",
+          "src": "/media/casadevall/film_clients.mp4",
+          "poster": "/media/casadevall/film_clients_poster.webp",
+          "alt": "The client wall on the Casadevall Group home page. Faint logos surround the line We’d love to see you here. A pointer rests just under the Citizen logo, which is lit in gold that keeps moving. A glint wipes across the gold edges of the menu, the bar and the rules above and below the wall. Then the pointer leaves, the logo fades, and it lights again when the pointer returns"
+        }
+      ]
+    },
+    {
+      "sections": [
+        {
+          "type": "text",
+          "size": "t2",
+          "text": [
+            "Casadevall Group designs and manufactures displays, concept stores and packaging for luxury brands, in factories of their own.",
+            "The new website gives the group a brand expression built on the navy the group already owned. Panels of frosted glass float over deep navy, each one finished with a fine edge of gold, to evoke the hush of a boutique after hours and the glow of a lit display case."
+          ]
+        },
+        {
+          "type": "text",
+          "size": "t",
+          "facts": [
+            {
+              "label": "Role",
+              "text": "Design, brand expression and development"
+            },
+            {
+              "label": "Built with",
+              "text": "Next.js, React and TypeScript"
+            },
+            {
+              "label": "Outcome",
+              "text": "Live at [casadevall.group](https://www.casadevall.group)"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "sections": [
+        {
+          "type": "heading",
+          "size": "f",
+          "text": [
+            "The brief"
+          ]
+        }
+      ]
+    },
+    {
+      "sections": [
+        {
+          "type": "text",
+          "size": "h",
+          "text": [
+            "Casadevall Group builds the settings in which luxury is seen. The group’s displays, stores and packaging frame some of the best-known names in the world. The group asked for a website with an identity as considered as that work, one that sets Casadevall apart from competitors at first glance.",
+            "The group wanted craft to take centre stage. Everything the group designs is made in the group’s own factories across the globe, and the site had to let a visitor feel that."
+          ]
+        }
+      ]
+    },
+    {
+      "sections": [
+        {
+          "type": "heading",
+          "size": "f",
+          "text": [
+            "The challenge"
+          ]
+        }
+      ]
+    },
+    {
+      "sections": [
+        {
+          "type": "text",
+          "size": "h",
+          "label": "1. A brand expression for the maker behind the brands",
+          "text": [
+            "Casadevall makes the stage on which luxury brands appear. The group’s own site had to carry that same sense of luxury without competing with the brands the group serves. The site could not be loud, and could not present the group as one more luxury brand. The feeling had to come through quietly, in material, light and restraint."
+          ]
+        }
+      ]
+    },
+    {
+      "sections": [
+        {
+          "type": "text",
+          "size": "h",
+          "label": "2. An ever-present contact us page",
+          "text": [
+            "Casadevall Group required an ever-present way to reach the contact us page, so that a visitor could get in touch from anywhere on the site. This was an interesting challenge to tackle without coming off as desperate or taking away from the main experience of the website."
+          ]
+        }
+      ]
+    },
+    {
+      "sections": [
+        {
+          "type": "heading",
+          "size": "f",
+          "text": [
+            "The solution"
+          ]
+        }
+      ]
+    },
+    {
+      "sections": [
+        {
+          "type": "text",
+          "size": "t",
+          "label": "Gold that catches the light",
+          "text": [
+            "The expression starts from three materials. Deep navy, frosted glass and a fine edge of gold recall the display cases the group builds. Every gold edge on the site carries a glint, and the glint moves. It follows the pointer, and when the page is still it sweeps across every edge by itself, once every six seconds.",
+            "The rest of the site follows from this decision. Once gold can catch the light, glass can blur what lies behind it, and a section name can roll into the bar on a strip of paper. The result is steampunk meets jeweller’s vitrine, with the moving parts of one and the calm of the other."
+          ]
+        },
+        {
+          "type": "video",
+          "size": "t2",
+          "src": "/media/casadevall/film_shine.mp4",
+          "poster": "/media/casadevall/film_shine_poster.webp",
+          "alt": "The four service cards on the home page. A glint of light passes across the gold rims, the buttons and the gold rule below them"
+        }
+      ]
+    },
+    {
+      "sections": [
+        {
+          "type": "text",
+          "size": "t",
+          "label": "A client wall that lights up under the pointer",
+          "text": [
+            "The home page shows the group’s clients as a wall of faint logos around one line, We’d love to see you here. A soft pool of light follows the pointer and brings the nearby logos up in a subtle manner.",
+            "A lit logo does not sit still. A gradient of gold and white keeps moving across it for as long as the pointer stays. On a phone there is no pointer to follow, so the light wanders across the wall by itself."
+          ]
+        },
+        {
+          "type": "video",
+          "size": "t2",
+          "src": "/media/casadevall/film_wall_logos.mp4",
+          "poster": "/media/casadevall/film_wall_logos_poster.webp",
+          "alt": "A closer view of the client wall. The pointer rests just under the Citizen logo, and a gold and white gradient keeps moving across it. The logo fades when the pointer leaves and lights again when it returns"
+        }
+      ]
+    },
+    {
+      "sections": [
+        {
+          "type": "text",
+          "size": "t",
+          "label": "A bar that follows the visitor",
+          "text": [
+            "A small bar sits at the foot of the screen on every page. It names the section in view, and its arrows step to the next section or back.",
+            "The name is printed on a strip of paper inside the bar. When the page reaches a new section, the strip rolls and the next name comes into view, like a reel."
+          ]
+        },
+        {
+          "type": "video",
+          "size": "t2",
+          "src": "/media/casadevall/film_board.mp4",
+          "poster": "/media/casadevall/film_board_poster.webp",
+          "alt": "A prototype of the bar. On the left, the bar at twice its size. On the right, a whole page laid out top to bottom with four sections, and a frame the shape of a screen. As the frame travels down from Hero to Section 2, 3 and 4, the name in the bar rolls to match"
+        }
+      ]
+    },
+    {
+      "sections": [
+        {
+          "type": "text",
+          "size": "t",
+          "label": "Contact us, without leaving the page",
+          "text": [
+            "Rather than build a separate contact us page, the explorations for this brand identity gave me the idea of a second pill at the foot of the screen, similar to the menu bar at the top.",
+            "Contact us opens the enquiry form inside this pill. This is a non-modal form. It does not block the page the way a pop-up does, and it does not take the visitor to another page. On a desktop the page behind stays in view and still scrolls, so the visitor remains in context while sending an enquiry."
+          ]
+        },
+        {
+          "type": "video",
+          "size": "t2",
+          "src": "/media/casadevall/film_contact.mp4",
+          "poster": "/media/casadevall/film_contact_poster.webp",
+          "alt": "The home page with the four service cards in view. Contact us is pressed and the bar grows into a short enquiry form. The page scrolls up and down behind the open form, then the form closes back into the bar"
+        }
+      ]
+    },
+    {
+      "sections": [
+        {
+          "type": "text",
+          "size": "t",
+          "label": "Sustainability as a timeline",
+          "text": [
+            "Apart from meeting regulatory obligations, sustainability was one of the group’s major USPs (unique selling points). I laid the group’s work out as a timeline, from today back to the first certifications in 2005.",
+            "The timeline vividly shows the continued and long-standing commitment Casadevall Group has to sustainability, and instils confidence in the group."
+          ]
+        },
+        {
+          "type": "video",
+          "size": "t2",
+          "src": "/media/casadevall/film_timeline.mp4",
+          "poster": "/media/casadevall/film_timeline_poster.webp",
+          "alt": "The sustainability timeline scrolling from 2026 back to 2005. The year beside the rail changes and each entry lights up as it reaches the middle of the screen"
+        }
+      ]
+    },
+    {
+      "sections": [
+        {
+          "type": "text",
+          "size": "t",
+          "label": "On a phone",
+          "text": [
+            "Every page was designed for a phone as well as a desktop, and each micro interaction was considered on both. The navigation folds into a menu and the cards restack. The bar stays at the foot of the screen, within reach of a thumb. The gold glint, which follows a pointer, rests on a touch screen. With the enquiry form open, the page behind holds still, so a drag moves the form alone.",
+            "The our locations page had to be redesigned for a phone. On a desktop the globe fills the screen, with the list of sites beside it. On a phone the globe sits at the top of the page, and the plate for the chosen site and its photograph follow below. The page keeps its ethos and stays functional on a small screen."
+          ]
+        },
+        {
+          "type": "image",
+          "size": "t2",
+          "src": "/media/casadevall/phones.webp",
+          "alt": "Three phone screens, each with the bar at its foot. The home page, the services page with its four cards, and the our locations page with the globe above the plate for the Barcelona site"
+        }
+      ]
+    },
+    {
+      "sections": [
+        {
+          "type": "heading",
+          "size": "f",
+          "text": [
+            "Key decisions"
+          ]
+        }
+      ]
+    },
+    {
+      "sections": [
+        {
+          "type": "text",
+          "size": "h",
+          "label": "A globe for the locations page",
+          "text": [
+            "Another of the group’s USPs is an expansive network of manufacturing facilities, with six factories, five offices and a sourcing partner. The our locations page was an opportunity to let visitors grasp at a glance how far the group reaches.",
+            "A globe serves this better than a list of factories. Choosing a site turns the globe to face it, and a plate opens with its size, what it makes, its markets and its certifications."
+          ]
+        },
+        {
+          "type": "video",
+          "size": "h",
+          "src": "/media/casadevall/film_globe.mp4",
+          "poster": "/media/casadevall/film_globe_poster.webp",
+          "alt": "The locations page. A list of factories, offices and partners beside a globe. Choosing Vietnam, Mexico, Scandinavia and Barcelona turns the globe to each one, and a plate opens beside it"
+        }
+      ]
+    },
+    {
+      "sections": [
+        {
+          "type": "text",
+          "size": "t",
+          "label": "A gallery between expressive and functional",
+          "text": [
+            "Every design sits somewhere on a scale that runs from expressive to functional, and the designer chooses where. I built the projects gallery twice, at two points on that scale.",
+            "The first version was a wall the visitor dragged in any direction. Every frame hung from a nail at its top edge. When the wall moved, the frames leaned back, swung past upright and settled."
+          ]
+        },
+        {
+          "type": "video",
+          "size": "t2",
+          "src": "/media/casadevall/film_wall.mp4",
+          "poster": "/media/casadevall/film_wall_poster.webp",
+          "alt": "The first version of the projects page. A wall of framed photographs is dragged sideways, and each frame swings from its top edge and settles when the wall stops"
+        }
+      ]
+    },
+    {
+      "sections": [
+        {
+          "type": "text",
+          "size": "t",
+          "text": [
+            "The version that went live sits closer to functional. The photographs hang in two rows at one height, like a museum wall, and scrolling the page moves the rows sideways, the top row one way and the bottom row back the other.",
+            "The site speaks to the brand teams who commission this kind of work, and they come to look through many projects quickly. I chose the more functional version for them."
+          ]
+        },
+        {
+          "type": "video",
+          "size": "t2",
+          "src": "/media/casadevall/film_gallery.mp4",
+          "poster": "/media/casadevall/film_gallery_poster.webp",
+          "alt": "The projects page as it went live. Two rows of framed photographs move sideways in opposite directions as the page is scrolled"
+        }
+      ]
+    }
+  ]
+}

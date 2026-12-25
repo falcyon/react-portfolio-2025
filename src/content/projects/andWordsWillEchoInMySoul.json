@@ -8,9 +8,8 @@
     "Interactive",
     "Python",
     "Computer Vision",
-    "Conceptual",
-    "Narrative",
-    "Art"
+    "Art",
+    "Creative Technology"
   ],
   "description": "An interactive installation where users see a silhouette of their negative self-talk as their reflection",
   "thumbnail": "/media/andWordsWillEchoInMySoul/insecurityMirror.mp4",
@@ -18,7 +17,7 @@
   "thumbnailHeight": 1080,
   "size": "2x2",
   "position": 2,
-  "order": 3,
+  "order": 110,
   "featured": false,
   "content": [
     {

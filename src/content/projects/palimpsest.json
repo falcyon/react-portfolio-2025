@@ -9,8 +9,9 @@
     "Arduino",
     "AI/ML",
     "Python",
-    "Conceptual",
-    "Art"
+    "Robotics",
+    "Art",
+    "Creative Technology"
   ],
   "description": "A performance installation converting conversations into pieces of thread.",
   "thumbnail": "/media/palimpsest/2ndInstall.mp4",
@@ -18,7 +19,7 @@
   "thumbnailHeight": 1920,
   "size": "2x2",
   "position": 2,
-  "order": 5,
+  "order": 120,
   "featured": false,
   "credits": [
     {

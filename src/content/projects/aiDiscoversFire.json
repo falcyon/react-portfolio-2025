@@ -5,8 +5,8 @@
   "tags": [
     "AI/ML",
     "Python",
-    "Conceptual",
-    "Art"
+    "Art",
+    "Creative Technology"
   ],
   "description": "Media Art created using DCGAN trained on images of fire.",
   "thumbnail": "/media/aiDiscoversFire/fire_gif_sq_720p.mp4",
@@ -14,7 +14,7 @@
   "thumbnailHeight": 464,
   "size": "2x1",
   "position": 3,
-  "order": 13,
+  "order": 210,
   "featured": false,
   "content": [
     {

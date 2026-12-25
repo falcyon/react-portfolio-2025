@@ -9,6 +9,8 @@ import { useVideoVisibility, useVideoRetry } from "./hooks";
 import { loadedMedia, requestLoad, cancelLoad, signalLoaded } from "./mediaLoadStore";
 import styles from "./ProjectsGrid.module.css";
 import cardStyles from "./Card.module.css";
+import CardName from "./CardName";
+import { GROUPS, HIDDEN_TAGS, TAG_ORDER } from "@/data/groups";
 
 const FLIP_DURATION = 450; // ms — matches --duration-slow
 
@@ -62,13 +64,10 @@ function revealTotalMs(count: number, duration: number, maxStepMs = 20): number 
 }
 
 
-// Preset filters that map to multiple tags
-const HIDDEN_TAGS = new Set(["Art", "Industry"]);
-
-const PRESETS: { label: string; tags: string[] }[] = [
-  { label: "All", tags: [] },
-  { label: "Art", tags: ["Art"] },
-  { label: "Industry", tags: ["Industry"] },
+// "All" plus the groups. A group is kept in the address as ?group=, the tags under it as ?tags=
+const PRESETS: { label: string; group: string | null }[] = [
+  { label: "All", group: null },
+  ...GROUPS.map((g) => ({ label: g.label, group: g.tag })),
 ];
 
 function GridCard({
@@ -162,7 +161,7 @@ function GridCard({
         )}
       </div>
       <div className={cardStyles.cardInfo}>
-        <span className={cardStyles.cardName}>{project.name}</span>
+        <CardName name={project.name} />
         <span className={cardStyles.cardYear}>{project.year}</span>
       </div>
       <p className={cardStyles.cardDescription}>{project.description}</p>
@@ -200,7 +199,7 @@ function GridCard({
         </Link>
       )}
       <div className={cardStyles.cardTags}>
-        {project.tags.map((tag) => (
+        {project.tags.filter((tag) => !HIDDEN_TAGS.has(tag)).map((tag) => (
           <button
             key={tag}
             className={`${cardStyles.cardTag} ${activeTags.has(tag) ? cardStyles.cardTagActive : ""}`}
@@ -216,8 +215,17 @@ function GridCard({
 
 export default function ProjectsGrid({
   projects,
+  basePath = "/projects",
+  presets = true,
+  intro,
 }: {
   projects: Project[];
+  /** the page this grid is on: a tag filter is written into its address */
+  basePath?: string;
+  /** the row of All and the groups */
+  presets?: boolean;
+  /** one line saying what the section holds */
+  intro?: string;
 }) {
   const searchParams = useSearchParams();
   const router = useRouter();
@@ -247,35 +255,36 @@ export default function ProjectsGrid({
     }, totalMs + 50);
   }, []);
 
-  // Parse active tags from URL
-  const activeTags = useMemo(() => {
-    const param = searchParams.get("tags");
-    if (!param) return new Set<string>();
-    return new Set(param.split(",").filter(Boolean));
+  // The group and the tags under it, from the URL. An old link with a group in ?tags= still opens that group
+  const { activeGroup, activeTags } = useMemo(() => {
+    const tags = new Set((searchParams.get("tags") ?? "").split(",").filter(Boolean));
+    let group = searchParams.get("group");
+    if (!group || !GROUPS.some((g) => g.tag === group)) group = [...tags].find((t) => GROUPS.some((g) => g.tag === t)) ?? null;
+    HIDDEN_TAGS.forEach((t) => tags.delete(t));
+    return { activeGroup: group, activeTags: tags };
   }, [searchParams]);
 
-  // All unique tags sorted by frequency
+  const inGroup = useMemo(
+    () => (activeGroup ? projects.filter((p) => p.tags.includes(activeGroup)) : projects),
+    [projects, activeGroup]
+  );
+
+  // The tags of the open group, in the set order, then the rest by frequency
   const allTags = useMemo(() => {
     const counts: Record<string, number> = {};
-    projects.forEach((p) => p.tags.forEach((t) => {
+    inGroup.forEach((p) => p.tags.forEach((t) => {
       if (!HIDDEN_TAGS.has(t)) counts[t] = (counts[t] || 0) + 1;
     }));
+    const rank = (tag: string) => {
+      const i = TAG_ORDER.indexOf(tag);
+      return i === -1 ? TAG_ORDER.length : i;
+    };
     return Object.entries(counts)
-      .sort((a, b) => b[1] - a[1])
+      .sort((a, b) => rank(a[0]) - rank(b[0]) || b[1] - a[1])
       .map(([tag]) => tag);
-  }, [projects]);
+  }, [inGroup]);
 
-  // Active preset detection
-  const activePreset = useMemo(() => {
-    if (activeTags.size === 0) return "All";
-    for (const preset of PRESETS) {
-      if (preset.tags.length === 0) continue;
-      const presetSet = new Set(preset.tags);
-      const allInPreset = [...activeTags].every((t) => presetSet.has(t));
-      if (allInPreset) return preset.label;
-    }
-    return null;
-  }, [activeTags]);
+  const activePreset = PRESETS.find((p) => p.group === activeGroup)?.label ?? "All";
 
   // Snapshot card positions + clone DOM nodes before a filter change
   const snapshot = useCallback(() => {
@@ -308,51 +317,50 @@ export default function ProjectsGrid({
     snapshotRef.current = { positions, clones, gridRect };
   }, []);
 
-  const updateTags = useCallback(
-    (newTags: Set<string>) => {
+  const updateFilter = useCallback(
+    (group: string | null, newTags: Set<string>) => {
       const params = new URLSearchParams(searchParams.toString());
+      if (group) params.set("group", group);
+      else params.delete("group");
       if (newTags.size === 0) {
         params.delete("tags");
       } else {
         params.set("tags", [...newTags].join(","));
       }
       const qs = params.toString();
-      router.replace(`/projects${qs ? `?${qs}` : ""}`, { scroll: false });
+      router.replace(`${basePath}${qs ? `?${qs}` : ""}`, { scroll: false });
     },
-    [searchParams, router]
+    [searchParams, router, basePath]
   );
 
+  // A tag filters inside the open group
   const toggleTag = useCallback(
     (tag: string) => {
       snapshot();
       window.umami?.track("tag-click", { tag });
       if (activeTags.has(tag) && activeTags.size === 1) {
-        updateTags(new Set());
+        updateFilter(activeGroup, new Set());
       } else {
-        updateTags(new Set([tag]));
+        updateFilter(activeGroup, new Set([tag]));
       }
     },
-    [activeTags, updateTags, snapshot]
+    [activeGroup, activeTags, updateFilter, snapshot]
   );
 
   const applyPreset = useCallback(
     (preset: (typeof PRESETS)[number]) => {
       snapshot();
       window.umami?.track("preset-click", { preset: preset.label });
-      if (preset.tags.length === 0) {
-        updateTags(new Set());
-      } else {
-        updateTags(new Set(preset.tags));
-      }
+      updateFilter(preset.group, new Set());
     },
-    [updateTags, snapshot]
+    [updateFilter, snapshot]
   );
 
-  // Filter projects: OR logic — project must have at least one of the active tags
+  // The open group's projects that carry the active tag
   const filtered = useMemo(() => {
-    if (activeTags.size === 0) return projects;
-    return projects.filter((p) => p.tags.some((t) => activeTags.has(t)));
-  }, [projects, activeTags]);
+    if (activeTags.size === 0) return inGroup;
+    return inGroup.filter((p) => p.tags.some((t) => activeTags.has(t)));
+  }, [inGroup, activeTags]);
 
   // Initial page-load entrance: staggered fade-in for all cards
   const hasAnimatedInitial = useRef(false);
@@ -465,20 +473,23 @@ export default function ProjectsGrid({
 
   return (
     <div className={styles.container}>
+      {intro && <p className={styles.intro}>{intro}</p>}
       <div className={styles.filterBar}>
-        <div className={styles.presetsRow}>
-          <div className={styles.presets}>
-            {PRESETS.map((preset) => (
-              <button
-                key={preset.label}
-                className={`${styles.presetBtn} ${activePreset === preset.label ? styles.presetActive : ""}`}
-                onClick={() => applyPreset(preset)}
-              >
-                {preset.label}
-              </button>
-            ))}
+        {presets && (
+          <div className={styles.presetsRow}>
+            <div className={styles.presets}>
+              {PRESETS.map((preset) => (
+                <button
+                  key={preset.label}
+                  className={`${styles.presetBtn} ${activePreset === preset.label ? styles.presetActive : ""}`}
+                  onClick={() => applyPreset(preset)}
+                >
+                  {preset.label}
+                </button>
+              ))}
+            </div>
           </div>
-        </div>
+        )}
 
         <div className={styles.tagsRow}>
           {visibleTags.map((tag) => (

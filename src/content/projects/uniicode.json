@@ -6,15 +6,26 @@
     "Physical",
     "AI/ML",
     "Python",
-    "Art"
+    "Art",
+    "Creative Technology"
   ],
   "description": "Inventing new characters to fill the gaps in Unicode.",
-  "thumbnail": "/media/uniicode/thumbnail_tamil_5x5.webp",
-  "thumbnailWidth": 1600,
-  "thumbnailHeight": 1600,
+  "thumbnail": "/media/uniicode/thumbnail_gaps.mp4",
+  "thumbnailWidth": 1080,
+  "thumbnailHeight": 1080,
   "size": "2x2",
   "position": 2,
   "content": [
+    {
+      "sections": [
+        {
+          "type": "image",
+          "size": "f",
+          "src": "/media/uniicode/prompt_scrolls_front.webp",
+          "alt": "The four printed scrolls of unIIcode side by side on a dark wall at PROMPT in Shenzhen, every character in grey with the invented ones in red"
+        }
+      ]
+    },
     {
       "sections": [
         {
@@ -172,8 +183,8 @@
         {
           "type": "image",
           "size": "t2",
-          "src": "/media/uniicode/prompt_install_wall.webp",
-          "alt": "The four scrolls installed at PROMPT in Shenzhen"
+          "src": "/media/uniicode/prompt_detail_angle.webp",
+          "alt": "Close to one scroll, at an angle. Script names run down the margin beside rows of characters"
         }
       ]
     },
@@ -182,8 +193,24 @@
         {
           "type": "image",
           "size": "f",
-          "src": "/media/uniicode/prompt_install_angle.webp",
-          "alt": "The scrolls in the darkened gallery at K11 HACC"
+          "src": "/media/uniicode/prompt_scrolls_angle.webp",
+          "alt": "The four scrolls seen from the side, rows of grey and red characters running down each one"
+        }
+      ]
+    },
+    {
+      "sections": [
+        {
+          "type": "image",
+          "size": "h",
+          "src": "/media/uniicode/prompt_detail_cjk.webp",
+          "alt": "A detail of the print. Existing characters in grey, with two rows of invented ones in red, each over its code point"
+        },
+        {
+          "type": "image",
+          "size": "h",
+          "src": "/media/uniicode/prompt_detail_thai.webp",
+          "alt": "A detail of the Thai block, with invented characters in red among the existing ones in grey"
         }
       ]
     },
@@ -192,14 +219,14 @@
         {
           "type": "image",
           "size": "t2",
-          "src": "/media/uniicode/prompt_install_front.webp",
-          "alt": "The four scrolls seen straight on"
+          "src": "/media/uniicode/prompt_install_angle.webp",
+          "alt": "The scrolls in the darkened gallery at K11 HACC, with other works beyond"
         },
         {
           "type": "text",
           "size": "t",
           "text": [
-            "Installation photos courtesy of the Shenzhen Graphic Design Association."
+            "Installation photos courtesy of The PROMPT Team."
           ]
         }
       ]
@@ -285,7 +312,7 @@
       ]
     }
   ],
-  "order": 0,
+  "order": 20,
   "featured": true,
   "featuredOrder": 2
 }

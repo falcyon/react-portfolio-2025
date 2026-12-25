@@ -6,7 +6,6 @@
     "Interactive",
     "p5.js",
     "Web",
-    "Narrative",
     "Art"
   ],
   "description": "An interactive installation where players read through a monologue as they play.",
@@ -20,5 +19,5 @@
       "sections": []
     }
   ],
-  "order": 14
+  "order": 220
 }
