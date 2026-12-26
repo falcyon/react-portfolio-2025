@@ -1,7 +1,7 @@
 "use client";
 
-import { useEffect, useState, useMemo, useCallback, useRef, useLayoutEffect } from "react";
-import { useSearchParams, useRouter } from "next/navigation";
+import { Suspense, useEffect, useState, useMemo, useCallback, useRef, useLayoutEffect } from "react";
+import { usePathname, useSearchParams, useRouter } from "next/navigation";
 import Link from "next/link";
 import Image from "next/image";
 import type { Project } from "@/data/projects";
@@ -11,7 +11,7 @@ import { loadedMedia, requestLoad, cancelLoad, signalLoaded } from "./mediaLoadS
 import styles from "./ProjectsGrid.module.css";
 import cardStyles from "./Card.module.css";
 import CardName from "./CardName";
-import { GROUPS, HIDDEN_TAGS, TAG_ORDER } from "@/data/groups";
+import { GROUPS, HIDDEN_TAGS, TAG_ORDER, workPath, groupFromPath, isWorkPath } from "@/data/groups";
 import { transitionState, openFromStage } from "./PageTransitions";
 
 const FLIP_DURATION = 450; // ms — matches --duration-slow
@@ -74,7 +74,7 @@ function revealTotalMs(count: number, duration: number, maxStepMs = 20): number 
 }
 
 
-// "All" plus the groups. A group is kept in the address as ?group=, the tags under it as ?tags=
+// "All" plus the groups. A group is a page of its own (/work/<group>), the tags under it are kept as ?tags=
 const PRESETS: { label: string; group: string | null }[] = [
   { label: "All", group: null },
   ...GROUPS.map((g) => ({ label: g.label, group: g.tag })),
@@ -287,21 +287,39 @@ export function GridCard({
   );
 }
 
+type Filter = { group: string | null; tags: Set<string> };
+
+function tagsFrom(search: string) {
+  const tags = new Set((new URLSearchParams(search).get("tags") ?? "").split(",").filter(Boolean));
+  HIDDEN_TAGS.forEach((t) => tags.delete(t));
+  return tags;
+}
+
+const sameFilter = (a: Filter, b: Filter) => a.group === b.group && a.tags.size === b.tags.size && [...a.tags].every((t) => b.tags.has(t));
+
+// Reads the address and tells the grid. The tags are in the query, which a page built ahead of time cannot
+// know, so this part alone is left to the browser (inside Suspense) and the cards are still in the page as sent.
+function AddressFilter({ onAddress }: { onAddress: (filter: Filter) => void }) {
+  const pathname = usePathname();
+  const search = useSearchParams().toString();
+  useLayoutEffect(() => {
+    if (isWorkPath(pathname)) onAddress({ group: groupFromPath(pathname), tags: tagsFrom(search) });
+  }, [pathname, search, onAddress]);
+  return null;
+}
+
 export default function ProjectsGrid({
   projects,
-  basePath = "/projects",
   presets = true,
   intro,
 }: {
   projects: Project[];
-  /** the page this grid is on: a tag filter is written into its address */
-  basePath?: string;
   /** the row of All and the groups */
   presets?: boolean;
   /** one line saying what the section holds */
   intro?: string;
 }) {
-  const searchParams = useSearchParams();
+  const pathname = usePathname();
   const router = useRouter();
   const gridRef = useRef<HTMLDivElement>(null);
   const cardRefs = useRef<Map<string, HTMLDivElement>>(new Map());
@@ -329,14 +347,18 @@ export default function ProjectsGrid({
     }, totalMs + 50);
   }, []);
 
-  // The group and the tags under it, from the URL. An old link with a group in ?tags= still opens that group
-  const { activeGroup, activeTags } = useMemo(() => {
-    const tags = new Set((searchParams.get("tags") ?? "").split(",").filter(Boolean));
-    let group = searchParams.get("group");
-    if (!group || !GROUPS.some((g) => g.tag === group)) group = [...tags].find((t) => GROUPS.some((g) => g.tag === t)) ?? null;
-    HIDDEN_TAGS.forEach((t) => tags.delete(t));
-    return { activeGroup: group, activeTags: tags };
-  }, [searchParams]);
+  // The group is the page's own address, so the page as sent already holds that group's cards. The tags come
+  // from AddressFilter once the browser has the page. Arriving by back or forward the address is already the
+  // one being shown, so its tags are read at once.
+  const [filter, setFilter] = useState<Filter>(() => ({
+    group: groupFromPath(pathname),
+    tags: transitionState.hydrated && window.location.pathname === pathname ? tagsFrom(window.location.search) : new Set<string>(),
+  }));
+  const filterRef = useRef(filter);
+  const { group: activeGroup, tags: activeTags } = filter;
+  // Arriving from another page of the site, the cards wait for the address before they come in
+  const arrivedByNav = useRef(transitionState.hydrated);
+  const [addressSeen, setAddressSeen] = useState(false);
 
   const inGroup = useMemo(
     () => (activeGroup ? projects.filter((p) => p.tags.includes(activeGroup)) : projects),
@@ -397,21 +419,21 @@ export default function ProjectsGrid({
     snapshotRef.current = { positions, clones, gridRect };
   }, []);
 
+  // A group is another page, so choosing one is a step in the history. A tag only narrows the page it is on.
   const updateFilter = useCallback(
     (group: string | null, newTags: Set<string>) => {
-      const params = new URLSearchParams(searchParams.toString());
-      if (group) params.set("group", group);
-      else params.delete("group");
-      if (newTags.size === 0) {
-        params.delete("tags");
-      } else {
-        params.set("tags", [...newTags].join(","));
-      }
-      const qs = params.toString();
-      router.replace(`${basePath}${qs ? `?${qs}` : ""}`, { scroll: false });
+      const qs = newTags.size ? `?${new URLSearchParams({ tags: [...newTags].join(",") })}` : "";
+      const url = `${workPath(group)}${qs}`;
+      if (group !== filterRef.current.group) router.push(url, { scroll: false });
+      else router.replace(url, { scroll: false });
     },
-    [searchParams, router, basePath]
+    [router]
   );
+
+  // The group pages are fetched ahead, so a click on one answers at once
+  useEffect(() => {
+    PRESETS.forEach((p) => router.prefetch(workPath(p.group)));
+  }, [router]);
 
   // The cards a group and its tags leave on the page
   const slugsFor = useCallback(
@@ -423,10 +445,28 @@ export default function ProjectsGrid({
   const change = useCallback(
     (group: string | null, tags: Set<string>) => {
       if (shouldAnimate()) quietFilms(1700);
-      snapshot(slugsFor(group, tags));
       updateFilter(group, tags);
     },
-    [snapshot, slugsFor, updateFilter]
+    [updateFilter]
+  );
+
+  // The address changed (a filter was chosen here, or back, forward or a link led to another Work page): the
+  // cards are still where they were, so this is the moment to note their places for the rearrangement.
+  const seenAddress = useRef(false);
+  const onAddress = useCallback(
+    (next: Filter) => {
+      const first = !seenAddress.current;
+      seenAddress.current = true;
+      if (first) setAddressSeen(true);
+      if (sameFilter(filterRef.current, next)) return;
+      if (!first && shouldAnimate()) {
+        quietFilms(1700);
+        snapshot(slugsFor(next.group, next.tags));
+      }
+      filterRef.current = next;
+      setFilter(next);
+    },
+    [snapshot, slugsFor]
   );
 
   // A tag filters inside the open group
@@ -455,7 +495,7 @@ export default function ProjectsGrid({
   // Initial page-load entrance: staggered fade-in for all cards
   const hasAnimatedInitial = useRef(false);
   useLayoutEffect(() => {
-    if (hasAnimatedInitial.current) return;
+    if (hasAnimatedInitial.current || (arrivedByNav.current && !addressSeen)) return;
     hasAnimatedInitial.current = true;
 
     if (!shouldAnimate()) return;
@@ -477,7 +517,7 @@ export default function ProjectsGrid({
 
     return flushCleanups;
   // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, []);
+  }, [addressSeen]);
 
   // Exit/enter animation after filter change
   useLayoutEffect(() => {
@@ -709,6 +749,10 @@ export default function ProjectsGrid({
           />
         ))}
       </div>
+      {/* After the grid, so that it hears of a new address once the cards above are in place to be measured */}
+      <Suspense fallback={null}>
+        <AddressFilter onAddress={onAddress} />
+      </Suspense>
     </div>
   );
 }

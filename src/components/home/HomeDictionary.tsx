@@ -3,6 +3,7 @@
 import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { projectsArray } from "@/data/projects";
+import { workPath } from "@/data/groups";
 import styles from "./HomeDictionary.module.css";
 
 // The three senses of the noun. Each opens Work on its group, and each has a figure: a project whose film plays in
@@ -63,7 +64,7 @@ export default function HomeDictionary() {
                 onMouseLeave={() => setHeld(false)}
               >
                 {s.before}
-                <Link href={`/projects?group=${encodeURIComponent(s.group)}`} onFocus={() => setActive(i)}>
+                <Link href={workPath(s.group)} onFocus={() => setActive(i)}>
                   {s.term}
                 </Link>
                 {s.after}

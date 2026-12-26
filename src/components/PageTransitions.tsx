@@ -3,6 +3,7 @@
 import { useEffect, useLayoutEffect } from "react";
 import { usePathname, useRouter } from "next/navigation";
 import { quietFilms } from "./hooks";
+import { isWorkPath } from "@/data/groups";
 
 /*
  * Page changes as one surface changing, with the browser's View Transitions.
@@ -25,8 +26,10 @@ export const transitionState = {
 };
 
 // The pages a transition may lead to. Files in public/ (interactives, media) are left to the browser.
-const ROUTE = /^\/(projects(\/[^/]+)?|about|art|case-studies)?$/;
-const NAV_ORDER = ["/", "/projects", "/about"];
+const ROUTE = /^\/(work(\/[^/]+)?|projects(\/[^/]+)?|about|art|case-studies)?$/;
+const NAV_ORDER = ["/", "/work", "/about"];
+// Work and the pages of its groups are one place in the menu
+const section = (pathname: string) => (isWorkPath(pathname) ? "/work" : pathname);
 
 /** Called when the new page is in the document. */
 let arrive: (() => void) | null = null;
@@ -220,6 +223,8 @@ export default function PageTransitions() {
       const url = new URL(a.href, window.location.href);
       const from = window.location.pathname;
       if (url.origin !== window.location.origin || url.pathname === from || !ROUTE.test(url.pathname)) return;
+      // Between Work and the page of a group the grid stays and rearranges its cards itself
+      if (isWorkPath(from) && isWorkPath(url.pathname)) return;
 
       // Next's Link sees the click as handled and leaves the navigation to us. Its own onClick still runs.
       e.preventDefault();
@@ -230,11 +235,11 @@ export default function PageTransitions() {
       if (opening) {
         const card = a.closest("[data-vt-card]");
         runTransition(go, "open", { before: () => setOrigin(card) });
-      } else if (leaving && url.pathname === "/projects") {
+      } else if (leaving && isWorkPath(url.pathname)) {
         closeProject(decodeURIComponent(leaving[1]), go);
       } else {
-        const a0 = NAV_ORDER.indexOf(from);
-        const a1 = NAV_ORDER.indexOf(url.pathname);
+        const a0 = NAV_ORDER.indexOf(section(from));
+        const a1 = NAV_ORDER.indexOf(section(url.pathname));
         runTransition(go, "page", { dir: a0 !== -1 && a1 !== -1 && a1 < a0 ? "back" : "fwd" });
       }
     };

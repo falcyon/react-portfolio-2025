@@ -1,6 +1,6 @@
-import { redirect } from "next/navigation";
+import { permanentRedirect } from "next/navigation";
 
-// The old section page. Work now holds everything, with this group as a preset.
+// The old section page. Work now holds everything, with this group as a page of its own.
 export default function Page() {
-  redirect("/projects?group=Design");
+  permanentRedirect("/work/design");
 }

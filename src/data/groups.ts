@@ -1,12 +1,26 @@
-// Work (/projects) holds everything, in four groups that may overlap. Each group is a tag that only
+// Work (/work) holds everything, in four groups that may overlap. Each group is a tag that only
 // marks the group, so those are the presets on Work and are not offered or shown as tags.
-export const GROUPS: { label: string; tag: string }[] = [
-  { label: "Design", tag: "Design" },
+// Each group is also a page of its own, /work/<slug>, sent with just its projects.
+export const GROUPS: { label: string; tag: string; slug: string }[] = [
+  { label: "Design", tag: "Design", slug: "design" },
   // Software that was written and shipped, and that people use. Narrower than the Digital tag, which is any work on a screen.
-  { label: "Software", tag: "Software" },
-  { label: "Creative Technology", tag: "Creative Technology" },
-  { label: "Art", tag: "Art" },
+  { label: "Software", tag: "Software", slug: "software" },
+  { label: "Creative Technology", tag: "Creative Technology", slug: "creative-technology" },
+  { label: "Art", tag: "Art", slug: "art" },
 ];
+
+/** The page of a group, or Work itself for no group. */
+export function workPath(group: string | null) {
+  const g = GROUPS.find((it) => it.tag === group);
+  return g ? `/work/${g.slug}` : "/work";
+}
+
+/** The group a Work address is the page of, if any. */
+export function groupFromPath(pathname: string) {
+  return GROUPS.find((g) => pathname === `/work/${g.slug}`)?.tag ?? null;
+}
+
+export const isWorkPath = (pathname: string) => pathname === "/work" || pathname.startsWith("/work/");
 
 // Tags that are kept on the projects but not offered as filters or shown: the groups, and the ones no one filters by
 export const HIDDEN_TAGS = new Set([...GROUPS.map((g) => g.tag), "Simulation", "Mixed Reality", "Film", "Quantum"]);

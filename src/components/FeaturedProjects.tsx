@@ -26,7 +26,7 @@ export default function FeaturedProjects({
     <section className={styles.container}>
       <div className={styles.header}>
         <h2 className={styles.heading}>Selected Work</h2>
-        <Link href="/projects" className={styles.viewAll}>
+        <Link href="/work" className={styles.viewAll}>
           View all projects &rarr;
         </Link>
       </div>
@@ -37,7 +37,7 @@ export default function FeaturedProjects({
             project={project}
             event="featured-click"
             activeTags={noTags}
-            onTagClick={(tag) => router.push(`/projects?tags=${encodeURIComponent(tag)}`)}
+            onTagClick={(tag) => router.push(`/work?tags=${encodeURIComponent(tag)}`)}
           />
         ))}
       </div>

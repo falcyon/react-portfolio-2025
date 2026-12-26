@@ -14,7 +14,7 @@ export default function CloseButton() {
 
         const cameFromSite = sessionStorage.getItem('navigated-from-landing');
         if (cameFromSite) sessionStorage.removeItem('navigated-from-landing');
-        closeProject(projectSlug, () => (cameFromSite ? window.history.back() : router.push("/projects")));
+        closeProject(projectSlug, () => (cameFromSite ? window.history.back() : router.push("/work")));
     };
 
     return (
