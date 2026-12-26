@@ -26,8 +26,8 @@ export const transitionState = {
 };
 
 // The pages a transition may lead to. Files in public/ (interactives, media) are left to the browser.
-const ROUTE = /^\/(work(\/[^/]+)?|projects(\/[^/]+)?|about|art|case-studies)?$/;
-const NAV_ORDER = ["/", "/work", "/about"];
+const ROUTE = /^\/(work(\/[^/]+)?|projects(\/[^/]+)?|cv|about|art|case-studies)?$/;
+const NAV_ORDER = ["/", "/work", "/cv"];
 // Work and the pages of its groups are one place in the menu
 const section = (pathname: string) => (isWorkPath(pathname) ? "/work" : pathname);
 

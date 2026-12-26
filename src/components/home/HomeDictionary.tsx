@@ -83,7 +83,7 @@ export default function HomeDictionary() {
             Computing &rarr; Data Science &rarr; Product &rarr; Creative Technology
           </div>
 
-          <Link href="/about" className={styles.more}>
+          <Link href="/cv" className={styles.more}>
             Read more
           </Link>
         </div>

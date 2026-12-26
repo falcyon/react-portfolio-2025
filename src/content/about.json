@@ -150,25 +150,64 @@
   ],
   "press": [
     {
+      "publication": "Sohu",
+      "type": "Feature on PROMPT: Design × AI",
+      "year": "2026",
+      "href": "https://it.sohu.com/a/1066116064_121124367"
+    },
+    {
+      "publication": "Design Society",
+      "type": "Feature on PROMPT: Design × AI",
+      "year": "2026",
+      "href": "https://mp.weixin.qq.com/s/OkL-4mhqyffaQqPlaRphWA"
+    },
+    {
+      "publication": "BranD's Curiosity",
+      "type": "Feature on PROMPT: Design × AI",
+      "year": "2026",
+      "href": "https://mp.weixin.qq.com/s/_tAQMtrnQSZjp0hORI2oCg"
+    },
+    {
+      "publication": "Hiiibrand",
+      "type": "Feature on PROMPT: Design × AI",
+      "year": "2026",
+      "href": "https://mp.weixin.qq.com/s/45OQq00klYqcieDC_VfxIA"
+    },
+    {
+      "publication": "Design Scene",
+      "type": "Feature on PROMPT: Design × AI",
+      "year": "2026",
+      "href": "https://mp.weixin.qq.com/s/bga1zi4UiWjR31Dsgdx58Q"
+    },
+    {
+      "publication": "SGDA",
+      "type": "Feature on PROMPT: Design × AI",
+      "year": "2026",
+      "href": "https://mp.weixin.qq.com/s/g8EHKwdZuNpPbseQjUp7bg"
+    },
+    {
+      "publication": "LUMA Festival",
+      "type": "Artist feature",
+      "year": "2024",
+      "href": "https://lumafestival.com/feature/but-words-will-echo-in-my-soul/"
+    },
+    {
       "publication": "Korea Herald",
+      "type": "Parsons × LG AI Research exhibition",
       "year": "2023",
       "href": "https://www.koreaherald.com/article/2955333"
     },
     {
       "publication": "The New School News",
+      "type": "Parsons × LG AI Research exhibition",
       "year": "2023",
       "href": "https://blogs.newschool.edu/news/2023/12/parsons-school-of-design-and-lg-ai-research-present-exhibit-that-highlights-art-design-and-artificial-intelligence/"
     },
     {
       "publication": "PRNewswire",
+      "type": "Parsons × LG AI Research partnership",
       "year": "2022",
       "href": "https://www.prnewswire.com/news-releases/lgs-super-giant-ai-exaone-become-a-pioneer-in-the-design-field-with-parsons--school-of-design-301622521.html"
-    },
-    {
-      "publication": "LUMA Festival",
-      "type": "Artist Feature",
-      "year": "2024",
-      "href": "https://lumafestival.com/feature/but-words-will-echo-in-my-soul/"
     },
     {
       "publication": "Insight IIT Bombay",
