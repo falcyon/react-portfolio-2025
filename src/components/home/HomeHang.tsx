@@ -139,7 +139,7 @@ export default function HomeHang() {
 
       // One wordmark unit in pixels: letters are 90px tall on desktop, about 30px on a phone
       const unit = Math.max(2, Math.min(cw * 0.0056, 6));
-      const blockFontSize = Math.max(18, Math.min(cw * 0.034, 44));
+      const blockFontSize = Math.max(14, Math.min(cw * 0.018, 24));
 
       for (const block of BLOCKS) {
         const el = elRefs.current[block.id];
@@ -189,7 +189,12 @@ export default function HomeHang() {
       // --- Hanging letters on their strings ---
       const startX = (cw - WORDMARK_W * unit) / 2;
       const hangPx = ch * hang;
-      if (underRef.current) underRef.current.style.top = `${hangPx + WORDMARK_H * unit + Math.max(14, ch * 0.035)}px`;
+      // the sentences sit under the name and are as wide as it
+      if (underRef.current) {
+        underRef.current.style.top = `${hangPx + WORDMARK_H * unit + Math.max(14, ch * 0.035)}px`;
+        underRef.current.style.left = `${startX}px`;
+        underRef.current.style.width = `${WORDMARK_W * unit}px`;
+      }
 
       const bodies: Record<string, Body> = {};
       // Per string: the ceiling point, the links from top to bottom, their length, and the tie (local to the letter)
@@ -261,14 +266,18 @@ export default function HomeHang() {
         });
       }
 
-      // --- The three blocks, falling in one after another from above the window ---
+      // --- The three blocks, falling in one after another from above the window. They are plain bodies like any
+      // other. They are let go to either side of the hanging name (two to its left, one to its right), so that they
+      // reach the ground and do not come to rest on top of the letters ---
+      const nameLeft = startX, nameRight = startX + WORDMARK_W * unit;
+      const drops = [nameLeft * 0.3, nameLeft * 0.72, nameRight + (cw - nameRight) * 0.5];
       BLOCKS.forEach((block, i) => {
         const size = elSizes[block.id] || { w: 160, h: 48 };
         const body = world.createDynamicBody({
-          position: Vec2(toM(cw * (0.28 + 0.22 * i) + (Math.random() - 0.5) * cw * 0.05), toM(-80 - i * 260)),
-          angle: (Math.random() - 0.5) * 0.5,
+          position: Vec2(toM(drops[i]), toM(-80 - i * 260)),
+          angle: (Math.random() - 0.5) * 0.3,
           linearDamping: 0.3,
-          angularDamping: 1.2,
+          angularDamping: 0.6,
         });
         body.createFixture(
           Box(toM(size.w / 2), toM(size.h / 2)),
@@ -293,8 +302,6 @@ export default function HomeHang() {
       let lastTime = performance.now();
       let accumulator = 0;
       let cursorWasOffscreen = true;
-      // when each block was first seen lying still above the ground (0 while it is not)
-      const perched: Record<string, number> = {};
 
       const animate = (now: number) => {
         const frameDelta = Math.min((now - lastTime) / 1000, 0.05);
@@ -325,25 +332,6 @@ export default function HomeHang() {
           cursorBody.setPosition(Vec2(toM(-100), toM(-100)));
           cursorWasOffscreen = true;
           if (cursorEl) cursorEl.style.opacity = "0";
-        }
-
-        // A block that has been knocked over rights itself, so its word can be read: a turning force towards upright
-        for (const block of BLOCKS) {
-          const body = bodies[block.id];
-          if (!body) continue;
-          const lean = Math.atan2(Math.sin(body.getAngle()), Math.cos(body.getAngle()));
-          body.applyTorque(-lean * body.getInertia() * 40, true);
-
-          // The blocks strike the hanging letters on their way down, and one may come to rest on top of them. A block
-          // that has lain still above the ground for a second and a half is tipped off, away from the middle.
-          const size = elSizes[block.id] || { w: 160, h: 48 };
-          const resting = body.getLinearVelocity().length() < 0.4 && toPx(body.getPosition().y) < floorY - size.h * 1.6;
-          perched[block.id] = resting ? (perched[block.id] ?? now) : 0;
-          if (resting && now - perched[block.id] > 1500) {
-            const away = toPx(body.getPosition().x) < cw / 2 ? -1 : 1;
-            body.applyLinearImpulse(Vec2(away * body.getMass() * 5, -body.getMass() * 3), body.getWorldCenter(), true);
-            perched[block.id] = 0;
-          }
         }
 
         // Fixed timestep physics

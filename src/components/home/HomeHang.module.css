@@ -7,25 +7,20 @@
   overflow: hidden;
 }
 
-/* The three sentences under the hanging name (their top is set from the letters' height) */
+/* The three sentences under the hanging name. Their top, left and width are set from the letters, so the text is
+   exactly as wide as the name */
 .under {
   position: absolute;
-  left: 0;
-  right: 0;
   display: flex;
   flex-direction: column;
-  align-items: center;
   gap: 8px;
-  padding: 0 var(--page-px);
   pointer-events: none;
 }
 
 .says {
-  max-width: 640px;
   margin: 0;
-  text-align: center;
-  font-size: clamp(1rem, 1.6vw, 1.3rem);
-  line-height: 1.45;
+  font-size: clamp(0.8rem, 1.05vw, 0.95rem);
+  line-height: 1.4;
   transition: color 0.3s ease, opacity 0.3s ease;
 }
 
