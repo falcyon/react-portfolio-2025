@@ -582,7 +582,7 @@ export const projectsArray: Project[] = [
       "Engineering"
     ],
     "size": "1x1",
-    "description": "Ant colony optimisation, used to find efficient routes for a campus bus",
+    "description": "Ant colony optimization, used to find efficient routes for a campus bus",
     "featured": false
   },
   {
