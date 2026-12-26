@@ -268,6 +268,7 @@ export default function HomeHang() {
           .createFixture(Box(toM((right - left) / 2), toM((bottom - top) / 2)), { friction: 0.8, filterCategoryBits: CAT_LEDGE, filterMaskBits: CAT_BLOCK });
       }
       const textLeft = lines.length ? Math.min(...lines.map((l) => l.x)) : cw / 2;
+      const textRight = lines.length ? Math.max(...lines.map((l) => l.x + l.w)) : cw / 2 + 300;
 
       const bodies: Record<string, Body> = {};
       // Per string: the ceiling point and its body, the links from top to bottom (none until the string has caught its
@@ -390,7 +391,8 @@ export default function HomeHang() {
         const body = world.createDynamicBody({
           // from above the window. On a narrow window the name hangs over the sentences, so there the block is let go
           // just under the name, clear of the letters
-          position: Vec2(toM(textLeft + size.w / 2 + 2 + [0, 0.62, 2.0][n] * size.w), toM(beside ? -size.h : hangPx + WORDMARK_H * unit + size.h * 0.2)),
+          // (never so far right that it would come down past the end of the text and miss it)
+          position: Vec2(toM(Math.min(textRight - size.w * 0.62, textLeft + size.w / 2 + 2 + [0, 0.62, 1.85][n] * size.w)), toM(beside ? -size.h : hangPx + WORDMARK_H * unit + size.h * 0.2)),
           angle: lean,
           linearDamping: 0.3,
           angularDamping: 0.6,
