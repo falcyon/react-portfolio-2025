@@ -23,6 +23,14 @@
             "The campus of IIT Bombay covers 600 acres and has more than 10,000 residents, served by a minibus system. This project, begun over four months in 2016 and taken further in 2017, set out to make its route and timing more efficient.",
             "This was my thesis project, and in the process I discovered a flaw in ant colony optimization."
           ]
+        },
+        {
+          "type": "video",
+          "size": "t",
+          "src": "/media/transitRoute/collapse_campus.mp4",
+          "width": 954,
+          "height": 1080,
+          "alt": "A run of the ant colony code on the campus, in slow motion, drawn as a graph of straight blue roads on white. Small filled dots are the 17 stops, small rings are junctions, and the red dot is where the ants set out. Every road starts with the same pheromone. The roads thin and vanish one after another until one ring of fourteen roads through the starting stop is left, with the pheromone moving round it as the ants circle"
         }
       ]
     },
@@ -120,16 +128,8 @@
           ]
         },
         {
-          "type": "video",
-          "size": "t",
-          "src": "/media/transitRoute/collapse_campus.mp4",
-          "width": 954,
-          "height": 1080,
-          "alt": "A run of the ant colony code on the campus, in slow motion, drawn as a graph of straight blue roads on white. Small filled dots are the 17 stops, small rings are junctions, and the red dot is where the ants set out. Every road starts with the same pheromone. The roads thin and vanish one after another until one ring of fourteen roads through the starting stop is left, with the pheromone moving round it as the ants circle"
-        },
-        {
           "type": "image",
-          "size": "t",
+          "size": "t2",
           "src": "/media/transitRoute/run.webp",
           "width": 1228,
           "height": 678,
