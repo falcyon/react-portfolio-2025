@@ -245,7 +245,9 @@ export default function HomeHang() {
       // The name is one thing and the three sentences together are another: the space between the two is clearly
       // wider than any space inside either, and the two are centred on each other up and down
       const between = Math.max(48, WORDMARK_H * unit * 0.9);
-      const hangPx = Math.max(60, ch * NAME_MIDDLE - (WORDMARK_H * unit) / 2);
+      // (on a narrow window the sentences are under the name, so there the strings are half as long and the name
+      // hangs in the upper part of the window, with room for the text below it)
+      const hangPx = Math.max(60, ch * NAME_MIDDLE - (WORDMARK_H * unit) / 2) * (beside ? 1 : 0.5);
       const blockH = elSizes[BLOCKS[0].id]?.h ?? 34;
       let startX = (cw - nameW) / 2;
       const under = underRef.current;
