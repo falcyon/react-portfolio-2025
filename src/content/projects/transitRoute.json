@@ -8,7 +8,7 @@
     "Engineering"
   ],
   "description": "Ant colony optimization, used to find efficient routes for a campus bus",
-  "thumbnail": "/media/transitRoute/thumbnail.webp",
+  "thumbnail": "/media/transitRoute/thumbnail.mp4",
   "thumbnailWidth": 1080,
   "thumbnailHeight": 1080,
   "size": "1x1",
@@ -123,9 +123,9 @@
           "type": "video",
           "size": "t",
           "src": "/media/transitRoute/collapse_campus.mp4",
-          "width": 720,
-          "height": 816,
-          "alt": "A run of the ant colony code on the campus, drawn as a graph of straight blue roads on white. Filled dots are the 17 stops, larger where more people board, hollow dots are junctions, and the red dot is where the ants set out. Every road starts with the same pheromone. Within seconds the roads thin and vanish one after another, until only a ring of four roads beside the starting stop is left"
+          "width": 954,
+          "height": 1080,
+          "alt": "A run of the ant colony code on the campus, in slow motion, drawn as a graph of straight blue roads on white. Filled dots are the 17 stops, larger where more people board, hollow dots are junctions, and the red dot is where the ants set out. Every road starts with the same pheromone. The roads thin and vanish one after another until one ring of eight roads beside the starting stop is left, with the pheromone moving round it as the ants circle"
         },
         {
           "type": "image",

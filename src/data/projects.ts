@@ -572,7 +572,8 @@ export const projectsArray: Project[] = [
   {
     "name": "Transit Route Optimization",
     "slug": "transitRoute",
-    "thumbnail": "/media/transitRoute/thumbnail.webp",
+    "thumbnail": "/media/transitRoute/thumbnail.mp4",
+    "thumbnailLight": "/media/transitRoute/thumbnail.thumb.mp4",
     "height": 1080,
     "width": 1080,
     "year": 2016,
