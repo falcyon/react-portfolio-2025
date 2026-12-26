@@ -7,31 +7,35 @@
   overflow: hidden;
 }
 
-/* The sentence of the lit block, under the hanging name (its top is set from the letters' height) */
+/* The three sentences under the hanging name (their top is set from the letters' height) */
 .under {
   position: absolute;
   left: 0;
   right: 0;
-  display: grid;
-  justify-items: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
   padding: 0 var(--page-px);
   pointer-events: none;
 }
 
 .says {
-  grid-area: 1 / 1;
-  max-width: 620px;
+  max-width: 640px;
   margin: 0;
   text-align: center;
-  font-size: clamp(1.05rem, 1.7vw, 1.35rem);
-  line-height: 1.5;
-  color: var(--accent);
-  opacity: 0;
-  transition: opacity 0.5s ease;
+  font-size: clamp(1rem, 1.6vw, 1.3rem);
+  line-height: 1.45;
+  transition: color 0.3s ease, opacity 0.3s ease;
 }
 
-.saysShown {
-  opacity: 1;
+.saysLit {
+  color: var(--accent);
+}
+
+/* a block or a sentence whose turn it is not */
+.dim {
+  opacity: 0.35;
 }
 
 .threads {
@@ -85,22 +89,12 @@
   padding: 0.12em 0.4em;
   user-select: none;
   will-change: transform;
-  transition: color 0.3s ease, border-color 0.3s ease;
-}
-
-/* the full stop takes the other colour: red on a black word, black on a red one */
-.dot {
-  color: var(--accent);
-  transition: color 0.3s ease;
+  transition: color 0.3s ease, border-color 0.3s ease, opacity 0.3s ease;
 }
 
 .blockLit {
   color: var(--accent);
   border-color: var(--accent);
-}
-
-.blockLit .dot {
-  color: var(--foreground);
 }
 
 .groundLine {

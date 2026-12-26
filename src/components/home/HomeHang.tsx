@@ -11,7 +11,7 @@ import styles from "./HomeHang.module.css";
  * The home page as one scene of bodies, the whole window.
  * The name hangs from the top of the window, each letter on its own string (a chain of short links the pointer
  * can pluck). Artist, Engineer and Designer fall in as three blocks and come to rest on the ground. Then the
- * three take turns being lit, and the sentence of the one that is lit shows under the hanging name.
+ * three take turns being lit. Their three sentences stand under the hanging name, and the lit block's turns red.
  * Each block is a door into Work, to the group of that name (data-door: PageTransitions carries it across to
  * the group's button). The letters and strings come from the earlier physics playground (commit 1b89cef).
  */
@@ -39,8 +39,6 @@ const STRING_LINKS = 10;
 // Collision groups: a string is only touched by the cursor
 const CAT_CURSOR = 0x0002;
 const CAT_STRING = 0x0004;
-// The blocks fall past the hanging name without striking it (they would come to rest on top of the letters)
-const CAT_LETTER = 0x0008;
 
 // The three blocks, in the order they read, with the sentence each one brings up
 const BLOCKS = [
@@ -50,6 +48,8 @@ const BLOCKS = [
 ].map((b) => ({ ...b, id: `b_${b.tag}`, word: GROUPS.find((g) => g.tag === b.tag)!.word }));
 /** how long one block stays lit */
 const TURN_MS = 3600;
+/** the rest between two rounds of turns, with none lit */
+const REST_MS = 2400;
 /** the blocks have landed by then, and the turns begin */
 const LANDED_MS = 3200;
 
@@ -67,9 +67,12 @@ export default function HomeHang() {
   // the block that is lit (null until they have landed), and whether the pointer is holding one lit
   const [lit, setLit] = useState<number | null>(null);
   const [held, setHeld] = useState(false);
+  const landed = useRef(false);
   useEffect(() => {
     if (held) return;
-    const timer = setTimeout(() => setLit((n) => (n === null ? 0 : (n + 1) % BLOCKS.length)), lit === null ? LANDED_MS : TURN_MS);
+    // a rest with none lit, then each block in turn, then the rest again
+    const timer = setTimeout(() => setLit((n) => (n === null ? 0 : n + 1 < BLOCKS.length ? n + 1 : null)), lit === null ? (landed.current ? REST_MS : LANDED_MS) : TURN_MS);
+    landed.current = true;
     return () => clearTimeout(timer);
   }, [lit, held]);
   const containerRef = useRef<HTMLDivElement>(null);
@@ -209,7 +212,7 @@ export default function HomeHang() {
           );
           body.createFixture(
             Box(toM((bw * unit) / 2), toM((bh * unit) / 2), centre, ((deg ?? 0) * Math.PI) / 180),
-            { density: 0.8, friction: 0.3, restitution: 0.2, filterCategoryBits: CAT_LETTER }
+            { density: 0.8, friction: 0.3, restitution: 0.2 }
           );
         }
         // A small push so the word is swinging when the page opens
@@ -269,7 +272,7 @@ export default function HomeHang() {
         });
         body.createFixture(
           Box(toM(size.w / 2), toM(size.h / 2)),
-          { density: 1.2, friction: 0.6, restitution: 0.15, filterMaskBits: 0xffff & ~CAT_LETTER }
+          { density: 1.2, friction: 0.6, restitution: 0.15 }
         );
         bodies[block.id] = body;
       });
@@ -290,6 +293,8 @@ export default function HomeHang() {
       let lastTime = performance.now();
       let accumulator = 0;
       let cursorWasOffscreen = true;
+      // when each block was first seen lying still above the ground (0 while it is not)
+      const perched: Record<string, number> = {};
 
       const animate = (now: number) => {
         const frameDelta = Math.min((now - lastTime) / 1000, 0.05);
@@ -328,6 +333,17 @@ export default function HomeHang() {
           if (!body) continue;
           const lean = Math.atan2(Math.sin(body.getAngle()), Math.cos(body.getAngle()));
           body.applyTorque(-lean * body.getInertia() * 40, true);
+
+          // The blocks strike the hanging letters on their way down, and one may come to rest on top of them. A block
+          // that has lain still above the ground for a second and a half is tipped off, away from the middle.
+          const size = elSizes[block.id] || { w: 160, h: 48 };
+          const resting = body.getLinearVelocity().length() < 0.4 && toPx(body.getPosition().y) < floorY - size.h * 1.6;
+          perched[block.id] = resting ? (perched[block.id] ?? now) : 0;
+          if (resting && now - perched[block.id] > 1500) {
+            const away = toPx(body.getPosition().x) < cw / 2 ? -1 : 1;
+            body.applyLinearImpulse(Vec2(away * body.getMass() * 5, -body.getMass() * 3), body.getWorldCenter(), true);
+            perched[block.id] = 0;
+          }
         }
 
         // Fixed timestep physics
@@ -405,10 +421,11 @@ export default function HomeHang() {
 
   return (
     <div ref={containerRef} className={styles.container}>
-      {/* Under the hanging name: the sentence of the block that is lit. It is not a body, the letters pass over it */}
-      <div ref={underRef} className={styles.under} aria-live="polite">
+      {/* Under the hanging name: the three sentences, always there. The one whose block is lit turns red and the
+          other two step back. They are not bodies, the letters and blocks pass over them */}
+      <div ref={underRef} className={styles.under}>
         {BLOCKS.map((block, i) => (
-          <p key={block.tag} className={`${styles.says} ${i === lit ? styles.saysShown : ""}`}>{block.says}</p>
+          <p key={block.tag} className={`${styles.says} ${lit === null ? "" : i === lit ? styles.saysLit : styles.dim}`}>{block.says}</p>
         ))}
       </div>
       {/* Strings: one curve each, redrawn from the chain each frame */}
@@ -452,13 +469,13 @@ export default function HomeHang() {
           href={workPath(block.tag)}
           data-door={block.tag}
           ref={(el) => { elRefs.current[block.id] = el; }}
-          className={`${styles.block} ${i === lit ? styles.blockLit : ""}`}
+          className={`${styles.block} ${lit === null ? "" : i === lit ? styles.blockLit : styles.dim}`}
           onMouseEnter={() => { setLit(i); setHeld(true); }}
           onMouseLeave={() => setHeld(false)}
           onFocus={() => { setLit(i); setHeld(true); }}
           onBlur={() => setHeld(false)}
         >
-          {block.word}<span className={styles.dot}>.</span>
+          {block.word}.
         </Link>
       ))}
       <div ref={cursorElRef} className={styles.cursorDot} />
