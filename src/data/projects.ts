@@ -92,15 +92,13 @@ export const projectsArray: Project[] = [
     "year": 2026,
     "tags": [
       "Gen AI",
-      "Machine Learning",
       "Software",
       "Creative Tech",
       "Interactive",
-      "Installation",
       "Engineering"
     ],
     "size": "1x1",
-    "description": "An interactive installation for museum goers to explore art pieces",
+    "description": "An interactive guide for museum goers to explore art pieces",
     "featured": false
   },
   {

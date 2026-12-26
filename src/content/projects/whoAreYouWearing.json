@@ -4,14 +4,12 @@
   "year": 2026,
   "tags": [
     "Gen AI",
-    "Machine Learning",
     "Software",
     "Creative Tech",
     "Interactive",
-    "Installation",
     "Engineering"
   ],
-  "description": "An interactive installation for museum goers to explore art pieces",
+  "description": "An interactive guide for museum goers to explore art pieces",
   "thumbnail": "/media/whoAreYouWearing/thumbnail.mp4",
   "thumbnailWidth": 1080,
   "thumbnailHeight": 1080,
