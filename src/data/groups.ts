@@ -20,12 +20,12 @@ export function groupFromPath(pathname: string) {
 
 export const isWorkPath = (pathname: string) => pathname === "/work" || pathname.startsWith("/work/");
 
-// Tags that are kept on the projects but not offered as filters or shown: the groups, and the ones no one filters by
-export const HIDDEN_TAGS = new Set([...GROUPS.map((g) => g.tag), "Digital", "Simulation", "Mixed Reality", "Film", "Quantum"]);
+// Tags that are kept on the projects but not offered as filters or shown: the groups, which have their own buttons
+export const HIDDEN_TAGS = new Set(GROUPS.map((g) => g.tag));
 
 // The order of the tag filters. A tag that is not listed comes after these, most used first.
 // Software is work that was written and shipped, and that people use. Engineering is what was calculated and built.
 // Physical Computing is electronics and code that sense or move things. Physical is a result you can touch.
 // Research is work that began from studying people. Installation is work built into a room.
 // A tag is offered once a project carries it.
-export const TAG_ORDER = ["Product Design", "Research", "AI/ML", "Software", "Engineering", "Interactive", "Installation", "Physical Computing", "Physical", "Branding", "Performance"];
+export const TAG_ORDER = ["Product Design", "Research", "Gen AI", "Machine Learning", "Software", "Engineering", "Interactive", "Installation", "Physical Computing", "Physical", "Branding", "Performance"];

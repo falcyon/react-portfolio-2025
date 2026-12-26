@@ -3,10 +3,9 @@
   "slug": "webAccessibilityMonitor",
   "year": 2019,
   "tags": [
-    "AI/ML",
-    "Digital",
+    "Machine Learning",
     "Software",
-    "Creative Technology"
+    "Design"
   ],
   "description": "An automated reviewer that checks a website for accessibility",
   "thumbnail": "/media/webAccessibilityMonitor/thumbnail.webp",

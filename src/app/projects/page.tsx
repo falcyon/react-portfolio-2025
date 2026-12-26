@@ -7,6 +7,9 @@ export default async function Page({ searchParams }: { searchParams: Promise<{ g
   const { group, tags } = await searchParams;
   const list = (tags ?? "").split(",").filter(Boolean);
   if (group === "Software" && !list.includes("Software")) list.push("Software");
+  // AI/ML was one tag and is two now
+  const ai = list.indexOf("AI/ML");
+  if (ai !== -1) list.splice(ai, 1, "Gen AI", "Machine Learning");
   const isGroup = (t?: string) => GROUPS.some((g) => g.tag === t);
   const named = isGroup(group) ? group! : list.find(isGroup) ?? null;
   const rest = list.filter((t) => !isGroup(t));
