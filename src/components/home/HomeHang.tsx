@@ -245,9 +245,10 @@ export default function HomeHang() {
       // The name is one thing and the three sentences together are another: the space between the two is clearly
       // wider than any space inside either, and the two are centred on each other up and down
       const between = Math.max(48, WORDMARK_H * unit * 0.9);
-      // (on a narrow window the sentences are under the name, so there the strings are half as long and the name
-      // hangs in the upper part of the window, with room for the text below it)
-      const hangPx = Math.max(60, ch * NAME_MIDDLE - (WORDMARK_H * unit) / 2) * (beside ? 1 : 0.5);
+      // (on a narrow window the sentences are under the name. There the strings are half as long, so the name hangs
+      // higher, and the text stays where it would be under the name on full-length strings)
+      const fullHangPx = Math.max(60, ch * NAME_MIDDLE - (WORDMARK_H * unit) / 2);
+      const hangPx = fullHangPx * (beside ? 1 : 0.5);
       const blockH = elSizes[BLOCKS[0].id]?.h ?? 34;
       let startX = (cw - nameW) / 2;
       const under = underRef.current;
@@ -261,7 +262,7 @@ export default function HomeHang() {
         const underW = under.offsetWidth;
         if (beside) startX = (cw - nameW - between - underW) / 2;
         under.style.left = `${beside ? startX + nameW + between : (cw - underW) / 2}px`;
-        under.style.top = `${beside ? hangPx + (WORDMARK_H * unit - under.offsetHeight) / 2 : hangPx + WORDMARK_H * unit + blockH + Math.max(18, ch * 0.04)}px`;
+        under.style.top = `${beside ? hangPx + (WORDMARK_H * unit - under.offsetHeight) / 2 : fullHangPx + WORDMARK_H * unit + blockH + Math.max(18, ch * 0.04)}px`;
       }
 
       // The text is what the blocks land on: one ledge, a body that does not move, from the top of the first line to
