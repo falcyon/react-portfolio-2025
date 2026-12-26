@@ -21,7 +21,7 @@
           "size": "t2",
           "text": [
             "The campus of IIT Bombay covers 600 acres and has more than 10,000 residents, served by a minibus system. This project, over four months in 2016, set out to make its route and timing more efficient.",
-            "This was my supervised learning project, and in the process I discovered a flaw in ant colony optimization."
+            "This was my thesis project, and in the process I discovered a flaw in ant colony optimization."
           ]
         }
       ]
@@ -72,20 +72,45 @@
       "sections": [
         {
           "type": "text",
-          "size": "t2",
+          "size": "t",
           "text": [
-            "The problem closely resembled the travelling salesman problem, so I built an ant colony optimization algorithm for it. Ant colony optimization simulates the way ants use pheromones to settle on the shortest route.",
-            "The thing to optimize was the wait at the stops. The function took the length of each road and the speed on it, where a speed of zero meant the road was closed. Junctions, where roads meet without a stop, were added as a second kind of node.",
-            "A bus might need to go back to a stop to pick up more people. Traditional ant colony optimization does not let an ant double back on its path, so I modelled one that could visit the same point twice."
+            "The problem closely resembled the travelling salesman problem, so I built an ant colony optimization algorithm for it.",
+            "Ant colony optimization simulates the way ants use pheromones to settle on the shortest route. At every point an ant picks its next road by how much pheromone lies on it, and adds its own as it goes."
           ]
         },
         {
           "type": "image",
           "size": "t",
-          "src": "/media/transitRoute/nodes.webp",
-          "width": 960,
-          "height": 1280,
-          "alt": "A sample of nodes for one run, drawn as dots joined by dashed lines"
+          "src": "/media/transitRoute/choice.webp",
+          "width": 1622,
+          "height": 1420,
+          "alt": "An ant at a point where three roads leave. The thickest road is marked most pheromone, the next less, and the thinnest least"
+        },
+        {
+          "type": "image",
+          "size": "t",
+          "src": "/media/transitRoute/network.webp",
+          "width": 1622,
+          "height": 1420,
+          "alt": "A small network of dashed roads joining filled dots, marked stop, and hollow dots, marked junction"
+        }
+      ]
+    },
+    {
+      "sections": [
+        {
+          "type": "text",
+          "size": "t",
+          "text": [
+            "The thing to optimize was the wait at the stops. The function took the length of each road and the speed on it, where a speed of zero meant the road was closed. Junctions, where roads meet without a stop, were added as a second kind of node."
+          ]
+        },
+        {
+          "type": "text",
+          "size": "t",
+          "text": [
+            "A bus might need to go back to a stop to pick up more people. Traditional ant colony optimization does not let an ant double back on its path, so I modelled one that could visit the same point twice."
+          ]
         }
       ]
     },
@@ -104,19 +129,79 @@
       "sections": [
         {
           "type": "text",
-          "size": "t2",
+          "size": "t",
           "text": [
-            "The colony started collapsing. An ant would reach a junction or a stop it had already crossed, and its own fresh pheromone made it likely to turn down the same path again. Pheromone built up in that one loop, more and more ants preferred it, and in the end every ant circled the loop without reaching a solution.",
-            "Ant colony optimization is modelled on real ants, so I went back to how they deal with this. To my surprise, they have the same problem. Army ants that double back on their own trail form an ant mill, or death spiral, and walk it until the colony dies of exhaustion."
+            "The colony started collapsing. An ant would reach a junction or a stop it had already crossed, and its own fresh pheromone made it likely to turn down the same path again.",
+            "Pheromone built up in that one loop, more and more ants preferred it, and in the end every ant circled the loop without reaching a solution."
+          ]
+        },
+        {
+          "type": "image",
+          "size": "t2",
+          "src": "/media/transitRoute/run.webp",
+          "width": 1228,
+          "height": 678,
+          "alt": "A plot of one run of the simulation. Ten points joined by blue roads, a road drawn darker the more pheromone it holds, with a red dot where the ants set out"
+        }
+      ]
+    },
+    {
+      "sections": [
+        {
+          "type": "text",
+          "size": "t",
+          "text": [
+            "A simple case shows it. Three cities, A, B and C, sit at the corners of a triangle, with D and E part way along the two sides from A. The shortest route through every city is A, D, B, C, E and back to A.",
+            "But the small triangle A, D, E is quicker to go round. Its paths gather pheromone faster, and soon every ant is circling it."
           ]
         },
         {
           "type": "image",
           "size": "t",
-          "src": "/media/transitRoute/loop.webp",
+          "src": "/media/transitRoute/triangle.webp",
+          "width": 811,
+          "height": 710,
+          "alt": "A triangle of dashed lines with the cities A, B and C at its corners, and D and E on the two sides from A, joined by a dashed line"
+        },
+        {
+          "type": "image",
+          "size": "t",
+          "src": "/media/transitRoute/triangle_loop.webp",
+          "width": 811,
+          "height": 710,
+          "alt": "The same triangle with the small triangle A, D, E drawn solid, and arrows going round it"
+        }
+      ]
+    },
+    {
+      "sections": [
+        {
+          "type": "heading",
+          "size": "f",
+          "text": [
+            "The same loop in nature"
+          ]
+        }
+      ]
+    },
+    {
+      "sections": [
+        {
+          "type": "text",
+          "size": "t",
+          "text": [
+            "Ant colony optimization is modelled on real ants, so I went back to how they deal with this. To my surprise, they have the same problem.",
+            "Army ants are almost blind and follow the trail of the ants ahead. When some double back on their own trail they form an ant mill, or death spiral, and walk it until the colony dies of exhaustion.",
+            "Footage by George Lin, Tandayapa Bird Lodge, Ecuador, 2013."
+          ]
+        },
+        {
+          "type": "video",
+          "size": "t2",
+          "src": "/media/transitRoute/ant_mill.mp4",
           "width": 960,
-          "height": 1280,
-          "alt": "The same sample with arrows marking a possible death loop between three nodes"
+          "height": 540,
+          "alt": "Army ants on bare ground walking round and round in one dense ring, an ant mill"
         }
       ]
     },
@@ -137,18 +222,61 @@
           "type": "text",
           "size": "t2",
           "text": [
-            "I wrote the findings up as a paper, Using Ant Colony Optimization for Route Optimization, with ways to find a loop and to get past it.",
-            "One is to cap the pheromone a path can hold, so that ants leave a loop once it is full. It works, but the colony takes longer to settle on a route.",
-            "Another is to hold back an ant's pheromone until it has finished its trip, so that it is not distracted by its own trail.",
-            "The third gives every node police with a short memory of which ant came in by which path and left by which. An ant that arrives the same way again is kept off the path it took last time."
+            "I wrote the findings up, with ways to find a loop and three ways to get past it."
+          ]
+        }
+      ]
+    },
+    {
+      "sections": [
+        {
+          "type": "text",
+          "size": "t",
+          "text": [
+            "The first is to cap the pheromone a road can hold, so that ants leave a loop once it is full. It works, but the colony takes longer to settle on a route."
           ]
         },
         {
           "type": "text",
           "size": "t",
           "text": [
-            "The timing of the buses, which I had begun to model as a flow network, was left to be taken forward."
+            "The second is to hold back an ant's pheromone until it has finished its trip, so that it is not distracted by its own trail."
           ]
+        },
+        {
+          "type": "text",
+          "size": "t",
+          "text": [
+            "The third gives every node police with a short memory of which ant came in by which road and left by which. An ant that arrives the same way again is kept off the road it took last time."
+          ]
+        }
+      ]
+    },
+    {
+      "sections": [
+        {
+          "type": "image",
+          "size": "t",
+          "src": "/media/transitRoute/fix_cap.webp",
+          "width": 1622,
+          "height": 1420,
+          "alt": "The triangle with the small loop A, D, E drawn thick and marked full, and an arrow leaving it from D towards B"
+        },
+        {
+          "type": "image",
+          "size": "t",
+          "src": "/media/transitRoute/fix_hold.webp",
+          "width": 1622,
+          "height": 1420,
+          "alt": "The triangle with arrows along the whole route, A, D, B, C, E and back to A, and the words laid at the end beside A"
+        },
+        {
+          "type": "image",
+          "size": "t",
+          "src": "/media/transitRoute/fix_police.webp",
+          "width": 1622,
+          "height": 1420,
+          "alt": "The triangle with a square marked police at D. An arrow comes in from A, the road to E is marked blocked, and an arrow goes on towards B"
         }
       ]
     }
