@@ -147,6 +147,11 @@ export function useVideoVisibility(
       // not while the page is animating: wait for it to finish
       const wait = quietLeft();
       if (wait > 0) {
+        // A film that has not drawn anything yet would leave its square empty meanwhile:
+        // let it start, and stop it on its first frame
+        if (video.readyState < 2 || video.currentTime === 0) {
+          video.play().then(() => { if (quietLeft() > 0) video.pause(); }).catch(() => {});
+        }
         clearTimeout(later);
         later = setTimeout(() => { if (isVisible) tryPlay(); }, wait + 30);
         return;

@@ -5,7 +5,7 @@
  * Run with: node scripts/generate-projects-array.mjs
  */
 
-import { readFileSync, writeFileSync, readdirSync } from "fs";
+import { readFileSync, writeFileSync, readdirSync, existsSync } from "fs";
 import { join, dirname } from "path";
 import { fileURLToPath } from "url";
 
@@ -24,6 +24,10 @@ for (const file of files) {
     name: raw.name,
     slug: raw.slug,
     thumbnail: raw.thumbnail,
+    // the lighter cut of a film thumbnail, when there is one (scripts/thumb-films.sh makes them)
+    ...(raw.thumbnail.endsWith(".mp4") && existsSync(join(rootDir, "public", raw.thumbnail.replace(/\.mp4$/, ".thumb.mp4"))) && {
+      thumbnailLight: raw.thumbnail.replace(/\.mp4$/, ".thumb.mp4"),
+    }),
     height: raw.thumbnailHeight,
     width: raw.thumbnailWidth,
     year: raw.year,
@@ -50,6 +54,8 @@ export interface Project {
   name: string;
   slug: string;
   thumbnail: string;
+  /** A film thumbnail cut down to 720 px and 24 frames a second, for screens that do not need the full one */
+  thumbnailLight?: string;
   height: number;
   width: number;
   year: number;

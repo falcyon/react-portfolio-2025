@@ -5,6 +5,7 @@ import { useSearchParams, useRouter } from "next/navigation";
 import Link from "next/link";
 import Image from "next/image";
 import type { Project } from "@/data/projects";
+import { thumbSrc } from "./thumbSrc";
 import { useVideoVisibility, useVideoRetry, quietFilms } from "./hooks";
 import { loadedMedia, requestLoad, cancelLoad, signalLoaded } from "./mediaLoadStore";
 import styles from "./ProjectsGrid.module.css";
@@ -161,7 +162,7 @@ function GridCard({
   // Video retry on error / stall
   const { handleLoadedData, handleError } = useVideoRetry({
     videoRef,
-    src: project.thumbnail,
+    src: isVideo ? thumbSrc(project) : project.thumbnail,
     enabled: canLoadMedia && isVideo,
     onSuccess: () => { loadedMedia.add(project.thumbnail); signalLoaded(); setMediaLoaded(true); },
     onGiveUp: () => { signalLoaded(); },
@@ -191,7 +192,7 @@ function GridCard({
         {showVideo && (
           <video
             ref={videoRef}
-            src={project.thumbnail}
+            src={thumbSrc(project)}
             loop
             muted
             playsInline

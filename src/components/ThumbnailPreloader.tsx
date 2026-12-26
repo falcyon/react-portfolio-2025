@@ -1,5 +1,6 @@
 "use client";
 
+import { thumbSrc } from "./thumbSrc";
 import { useEffect } from "react";
 import type { Project } from "@/data/projects";
 import { loadedMedia } from "./mediaLoadStore";
@@ -19,7 +20,7 @@ export default function ThumbnailPreloader({
     const preloadNext = () => {
       if (cancelled || currentIndex >= toPreload.length) return;
 
-      const src = toPreload[currentIndex].thumbnail;
+      const src = thumbSrc(toPreload[currentIndex]);
       const isVideo = /\.(mp4|webm|ogg)$/i.test(src);
 
       const advance = () => {

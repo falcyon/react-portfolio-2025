@@ -4,6 +4,7 @@ import { useEffect, useRef, useState, useMemo } from "react";
 import Link from "next/link";
 import Image from "next/image";
 import type { Project } from "@/data/projects";
+import { thumbSrc } from "./thumbSrc";
 import { useVideoVisibility, useVideoRetry } from "./hooks";
 import { loadedMedia, requestLoad, cancelLoad, signalLoaded } from "./mediaLoadStore";
 import styles from "./FeaturedProjects.module.css";
@@ -28,7 +29,7 @@ function FeaturedCard({ project }: { project: Project }) {
   // Video retry on error / stall
   const { handleLoadedData, handleError } = useVideoRetry({
     videoRef,
-    src: project.thumbnail,
+    src: isVideo ? thumbSrc(project) : project.thumbnail,
     enabled: canLoadMedia && isVideo,
     onSuccess: () => { loadedMedia.add(project.thumbnail); signalLoaded(); setMediaLoaded(true); },
     onGiveUp: () => { signalLoaded(); },
@@ -62,7 +63,7 @@ function FeaturedCard({ project }: { project: Project }) {
         {canLoadMedia && isVideo && (
           <video
             ref={videoRef}
-            src={project.thumbnail}
+            src={thumbSrc(project)}
             loop
             muted
             playsInline

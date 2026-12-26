@@ -145,7 +145,8 @@
   font-style: normal;
   font-weight: 400;
   font-size: 0.85rem;
-  opacity: 0.5;
+  /* a grey of its own, with no transparency: a see-through year turned black while it travelled to the project page */
+  color: color-mix(in srgb, var(--foreground) 50%, var(--background));
   flex-shrink: 0;
 }
 
@@ -271,13 +272,12 @@
   z-index: 1;
 }
 
-.lift .cardLink:hover .cardDescription,
-.lift .cardLink:hover .cardYear {
+.lift .cardLink:hover .cardDescription {
   color: inherit;
 }
 
 .lift .cardLink:hover .cardYear {
-  opacity: 0.5;
+  color: color-mix(in srgb, var(--foreground) 50%, var(--background));
 }
 
 @media (prefers-reduced-motion: no-preference) {

@@ -51,7 +51,8 @@
     font-weight: 400;
     font-size: 0.95rem;
     margin: 0 0 4px;
-    opacity: 0.6;
+    /* the same solid grey as on its card, so it does not change on the way here */
+    color: color-mix(in srgb, var(--foreground) 50%, var(--background));
 }
 
 .year span,
