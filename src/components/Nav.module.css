@@ -46,9 +46,19 @@
   transition: grid-template-columns 360ms cubic-bezier(0.3, 0, 0.1, 1);
 }
 
-/* The letters keep to the right end of the growing gap, so they slide out from under the L's edge */
+/* The letters keep to the right end of the growing gap, against the dot. They are cut off inside the L's
+   upright, and the L is drawn over them, so they come out from behind the L and across its foot. At rest
+   they are tucked a little further left, wholly behind the upright. */
+.logoL {
+  position: relative;
+  z-index: 1;
+}
+
 .logoRest {
+  justify-content: end;
   overflow-x: clip;
+  margin-left: -0.36em;
+  padding-left: 0.36em;
 }
 
 .logoRest > span {
@@ -59,6 +69,13 @@
 
 .logoRest > span > span {
   flex: none;
+  transform: translateX(-0.33em);
+  transition: transform 360ms cubic-bezier(0.3, 0, 0.1, 1);
+}
+
+.logo:hover .logoRest > span > span,
+.logo:focus-visible .logoRest > span > span {
+  transform: none;
 }
 
 .logo:hover .logoRest,
@@ -67,7 +84,8 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .logoRest {
+  .logoRest,
+  .logoRest > span > span {
     transition: none;
   }
 }

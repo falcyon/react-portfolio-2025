@@ -76,6 +76,30 @@
         transition: opacity 520ms ease var(--rv-delay, 0ms), transform 620ms cubic-bezier(0.2, 0.7, 0.2, 1) var(--rv-delay, 0ms);
     }
 
+    /* A section's heading: its words fade in and its line is drawn */
+    :global([data-reveal-on]) .headingSection:global([data-rv]) {
+        opacity: 1;
+        transform: none;
+    }
+
+    :global([data-reveal-on]) .headingSection:global([data-rv]) h3 {
+        color: transparent;
+    }
+
+    :global([data-reveal-on]) .headingSection:global([data-rv]) h3::after {
+        transform: scaleX(0);
+    }
+
+    :global([data-reveal-on]) .headingSection:global([data-rv][data-shown]) h3 {
+        color: var(--foreground);
+        transition: color 520ms ease var(--rv-delay, 0ms);
+    }
+
+    :global([data-reveal-on]) .headingSection:global([data-rv][data-shown]) h3::after {
+        transform: none;
+        transition: transform 700ms cubic-bezier(0.3, 0, 0.1, 1) var(--rv-delay, 0ms);
+    }
+
     /* Closing: everything but the header's travelling text goes first (PageTransitions marks the page as leaving) */
     .projectPageDiv:global([data-leaving]) :global([data-rv]),
     .projectPageDiv:global([data-leaving]) .closeButton,
@@ -285,7 +309,19 @@
     color: var(--foreground);
     margin: var(--space-xl) 0 0 0;
     padding-bottom: var(--space-sm);
-    border-bottom: 1px solid var(--accent);
+    position: relative;
+}
+
+/* the heading's red line, an element of its own so that it can be drawn from left to right */
+.headingSection h3::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    height: 1px;
+    background: var(--accent);
+    transform-origin: left;
 }
 
 .h {

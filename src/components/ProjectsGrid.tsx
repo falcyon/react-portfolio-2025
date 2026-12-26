@@ -146,7 +146,16 @@ function GridCard({
       });
     }, LIFT_MS + 20);
   };
-  useVideoVisibility(videoRef, isVideo && canLoadMedia);
+  // Coming back from a project, the films hold still until the way back has finished: playing them all
+  // while the page is moving costs frames
+  const [calm, setCalm] = useState(() => !transitionState.returnSlug);
+  useEffect(() => {
+    if (calm) return;
+    const timer = setTimeout(() => setCalm(true), TRAVEL_MS + LIFT_MS + 150);
+    return () => clearTimeout(timer);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
+  useVideoVisibility(videoRef, isVideo && canLoadMedia && calm);
 
   // Staggered loading — join queue, load when slot available
   useEffect(() => {

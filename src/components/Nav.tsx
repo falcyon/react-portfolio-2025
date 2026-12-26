@@ -18,7 +18,7 @@ export default function Nav() {
       <div className={styles.navInner}>
         <Link href="/" className={styles.logo}>
           {/* "L." at rest. On hover the rest of the name comes out from behind the L, pushing the dot along */}
-          L<span className={styles.logoRest}><span><span>effin</span></span></span><span className={styles.logoDot} aria-hidden="true" />
+          <span className={styles.logoL}>L</span><span className={styles.logoRest}><span><span>effin</span></span></span><span className={styles.logoDot} aria-hidden="true" />
         </Link>
 
         <ul className={styles.links}>
