@@ -3,7 +3,7 @@
   display: grid;
   grid-template-columns: 1fr auto;
   gap: 40px;
-  align-items: center;
+  align-items: start;
   padding: var(--space-xl) var(--page-px);
   border-top: 1px solid var(--border-light);
   max-width: var(--content-max-width);
@@ -17,7 +17,7 @@
   font-weight: 700;
   font-size: clamp(1.6rem, 3.5vw, 2.8rem);
   line-height: 1.1;
-  margin: 0;
+  margin: 0 0 20px;
   display: flex;
   gap: 8px;
   flex-wrap: wrap;
@@ -31,16 +31,115 @@
   transition: color 0.3s ease, border-color 0.3s ease, opacity 0.3s ease;
 }
 
+.says {
+  font-size: clamp(1.1rem, 1.8vw, 1.4rem);
+  line-height: 1.5;
+  margin: 0 0 8px;
+  max-width: 560px;
+  transition: color 0.3s ease, opacity 0.3s ease;
+}
+
+.says:last-child {
+  margin-bottom: 0;
+}
+
+/* ── The three take turns: 10 s, a rest and then each word with its sentence ── */
+.word[data-door="Art"] { animation: doorWord0 10s ease-in-out infinite; }
+.says[data-says="Art"] { animation: doorSays0 10s ease-in-out infinite; }
+.word[data-door="Engineering"] { animation: doorWord1 10s ease-in-out infinite; }
+.says[data-says="Engineering"] { animation: doorSays1 10s ease-in-out infinite; }
+.word[data-door="Design"] { animation: doorWord2 10s ease-in-out infinite; }
+.says[data-says="Design"] { animation: doorSays2 10s ease-in-out infinite; }
+
+@keyframes doorWord0 {
+  0%, 21% { color: inherit; border-color: var(--foreground); opacity: 1; }
+  25%, 46% { color: var(--accent); border-color: var(--accent); opacity: 1; }
+  50%, 71% { color: inherit; border-color: var(--foreground); opacity: 0.35; }
+  75%, 96% { color: inherit; border-color: var(--foreground); opacity: 0.35; }
+  100% { color: inherit; border-color: var(--foreground); opacity: 1; }
+}
+
+@keyframes doorSays0 {
+  0%, 21% { color: inherit; opacity: 1; }
+  25%, 46% { color: var(--accent); opacity: 1; }
+  50%, 71% { color: inherit; opacity: 0.35; }
+  75%, 96% { color: inherit; opacity: 0.35; }
+  100% { color: inherit; opacity: 1; }
+}
+
+@keyframes doorWord1 {
+  0%, 21% { color: inherit; border-color: var(--foreground); opacity: 1; }
+  25%, 46% { color: inherit; border-color: var(--foreground); opacity: 0.35; }
+  50%, 71% { color: var(--accent); border-color: var(--accent); opacity: 1; }
+  75%, 96% { color: inherit; border-color: var(--foreground); opacity: 0.35; }
+  100% { color: inherit; border-color: var(--foreground); opacity: 1; }
+}
+
+@keyframes doorSays1 {
+  0%, 21% { color: inherit; opacity: 1; }
+  25%, 46% { color: inherit; opacity: 0.35; }
+  50%, 71% { color: var(--accent); opacity: 1; }
+  75%, 96% { color: inherit; opacity: 0.35; }
+  100% { color: inherit; opacity: 1; }
+}
+
+@keyframes doorWord2 {
+  0%, 21% { color: inherit; border-color: var(--foreground); opacity: 1; }
+  25%, 46% { color: inherit; border-color: var(--foreground); opacity: 0.35; }
+  50%, 71% { color: inherit; border-color: var(--foreground); opacity: 0.35; }
+  75%, 96% { color: var(--accent); border-color: var(--accent); opacity: 1; }
+  100% { color: inherit; border-color: var(--foreground); opacity: 1; }
+}
+
+@keyframes doorSays2 {
+  0%, 21% { color: inherit; opacity: 1; }
+  25%, 46% { color: inherit; opacity: 0.35; }
+  50%, 71% { color: inherit; opacity: 0.35; }
+  75%, 96% { color: var(--accent); opacity: 1; }
+  100% { color: inherit; opacity: 1; }
+}
+
 @media (hover: hover) {
-  .word:hover,
-  .word:focus-visible {
-    color: var(--accent);
-    border-color: var(--accent);
+  /* a word under the pointer (or in focus) is lit with its sentence, and the turns stop while it is */
+  .doors:has(.word:hover) .word,
+  .doors:has(.word:hover) .says,
+  .doors:has(.word:focus-visible) .word,
+  .doors:has(.word:focus-visible) .says {
+    animation: none;
+    opacity: 0.35;
   }
 
-  /* the other two step back while one is under the pointer */
-  .words:has(.word:hover) .word:not(:hover) {
-    opacity: 0.35;
+  .doors .word:hover,
+  .doors .word:focus-visible {
+    color: var(--accent);
+    border-color: var(--accent);
+    opacity: 1;
+  }
+
+  .doors:has(.word[data-door="Art"]:hover) .says[data-says="Art"],
+  .doors:has(.word[data-door="Art"]:focus-visible) .says[data-says="Art"] {
+    color: var(--accent);
+    opacity: 1;
+  }
+
+  .doors:has(.word[data-door="Engineering"]:hover) .says[data-says="Engineering"],
+  .doors:has(.word[data-door="Engineering"]:focus-visible) .says[data-says="Engineering"] {
+    color: var(--accent);
+    opacity: 1;
+  }
+
+  .doors:has(.word[data-door="Design"]:hover) .says[data-says="Design"],
+  .doors:has(.word[data-door="Design"]:focus-visible) .says[data-says="Design"] {
+    color: var(--accent);
+    opacity: 1;
+  }
+
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .word,
+  .says {
+    animation: none !important;
   }
 }
 

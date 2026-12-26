@@ -3,17 +3,20 @@
 import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { projectsArray } from "@/data/projects";
+import aboutData from "@/content/about.json";
 import { GROUPS, workPath } from "@/data/groups";
 import { thumbSrc } from "./thumbSrc";
 import styles from "./HomeDoors.module.css";
 
-// Artist, Engineer, Designer: each word is a door into Work, to the group of that name. On the way the word
-// itself travels across and lands as that group's button (PageTransitions carries anything marked data-door).
-// A word under the pointer shows one project from behind its door in the plate beside the row.
+// Artist, Engineer, Designer, each with a sentence on what Leffin does as one. The three take turns being lit, a
+// word and its sentence together, and a word under the pointer lights its own.
+// Each word is also a door into Work, to the group of that name. On the way the word itself travels across and
+// lands as that group's button (PageTransitions carries anything marked data-door), and a word under the pointer
+// shows one project from behind its door in the plate beside the row.
 const DOORS = [
-  { tag: "Art", figure: "uniicode" },
-  { tag: "Engineering", figure: "jour" },
-  { tag: "Design", figure: "aiInsights" },
+  { tag: "Art", figure: "uniicode", says: aboutData.summaryArt },
+  { tag: "Engineering", figure: "jour", says: aboutData.summaryCorp },
+  { tag: "Design", figure: "aiInsights", says: aboutData.summaryDesign },
 ].map((d) => ({
   ...d,
   group: GROUPS.find((g) => g.tag === d.tag)!,
@@ -39,6 +42,7 @@ export default function HomeDoors() {
 
   return (
     <section className={styles.doors}>
+      <div className={styles.text}>
       <p className={styles.words}>
         {DOORS.map((d, i) => (
           <Link
@@ -55,6 +59,10 @@ export default function HomeDoors() {
           </Link>
         ))}
       </p>
+      {DOORS.map((d) => (
+        <p key={d.tag} className={styles.says} data-says={d.tag}>{d.says}</p>
+      ))}
+      </div>
       <figure className={`${styles.figure} ${shown !== null ? styles.figureShown : ""}`} aria-hidden="true">
         <div className={styles.plate}>
           {DOORS.map((d, i) => {
