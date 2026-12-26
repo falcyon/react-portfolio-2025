@@ -13,17 +13,19 @@
   position: absolute;
   display: flex;
   flex-direction: column;
-  gap: 10px;
+  gap: 1.5em;
   pointer-events: none;
 }
 
 /* Each sentence is two lines of about the same length */
 .says {
   width: fit-content;
-  max-width: 24em;
+  max-width: 26em;
   margin: 0;
   font-size: clamp(0.8rem, 1.05vw, 0.95rem);
   line-height: 1.4;
+  /* a sentence breaks where its text says to (a line break in about.json). One with no break is set in even lines */
+  white-space: pre-line;
   text-wrap: balance;
   transition: color 0.3s ease, opacity 0.3s ease;
 }

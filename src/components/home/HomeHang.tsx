@@ -218,7 +218,9 @@ export default function HomeHang() {
 
       // --- Hanging letters on their strings ---
       const nameW = WORDMARK_W * unit;
-      const between = Math.max(28, cw * 0.035);
+      // The name is one thing and the three sentences together are another: the space between the two is clearly
+      // wider than any space inside either, and the two are centred on each other up and down
+      const between = Math.max(48, WORDMARK_H * unit * 0.9);
       const hangPx = ch * hang;
       const blockH = elSizes[BLOCKS[0].id]?.h ?? 34;
       let startX = (cw - nameW) / 2;
@@ -228,7 +230,7 @@ export default function HomeHang() {
         const underW = under.offsetWidth;
         if (beside) startX = (cw - nameW - between - underW) / 2;
         under.style.left = `${beside ? startX + nameW + between : (cw - underW) / 2}px`;
-        under.style.top = `${beside ? hangPx + blockH : hangPx + WORDMARK_H * unit + blockH + Math.max(18, ch * 0.04)}px`;
+        under.style.top = `${beside ? hangPx + (WORDMARK_H * unit - under.offsetHeight) / 2 : hangPx + WORDMARK_H * unit + blockH + Math.max(18, ch * 0.04)}px`;
       }
 
       // The three sentences, one under another, are one ledge: a body that does not move, the size of the text, for
