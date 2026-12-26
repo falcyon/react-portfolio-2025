@@ -26,4 +26,6 @@ export const HIDDEN_TAGS = new Set([...GROUPS.map((g) => g.tag), "Digital", "Sim
 // The order of the tag filters. A tag that is not listed comes after these, most used first.
 // Software is work that was written and shipped, and that people use. Engineering is what was calculated and built.
 // Physical Computing is electronics and code that sense or move things. Physical is a result you can touch.
-export const TAG_ORDER = ["Product Design", "AI/ML", "Software", "Engineering", "Interactive", "Physical Computing", "Physical", "Branding", "Performance"];
+// Research is work that began from studying people. Installation is work built into a room.
+// A tag is offered once a project carries it.
+export const TAG_ORDER = ["Product Design", "Research", "AI/ML", "Software", "Engineering", "Interactive", "Installation", "Physical Computing", "Physical", "Branding", "Performance"];
