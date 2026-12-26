@@ -74,6 +74,11 @@ const FLOOR_INSET = 0;
 /** where the middle of the hanging name is, as a share of the height: a little above the middle of the window */
 const NAME_MIDDLE = 0.46;
 
+// Whether the scene has been made before since the site was loaded. The first time, the name comes in (the Fs
+// dropped, the others swinging down). After that (coming back from Work or the CV, or after the window changes
+// size) the name is already hanging, and only sways from the page's sideways move.
+let madeBefore = false;
+
 export default function HomeHang() {
   const underRef = useRef<HTMLDivElement>(null);
   // For looking at the layout: with ?boxes in the address the box of the hanging name (where it comes to rest) and
@@ -84,10 +89,12 @@ export default function HomeHang() {
   const [lit, setLit] = useState<number | null>(null);
   const [held, setHeld] = useState(false);
   const landed = useRef(false);
+  // the name was already hanging when this page was opened, so there is no entrance to wait for
+  const hanging = useRef(madeBefore);
   useEffect(() => {
     if (held) return;
     // a rest with none lit, then each block in turn, then the rest again
-    const timer = setTimeout(() => setLit((n) => (n === null ? 0 : n + 1 < BLOCKS.length ? n + 1 : null)), lit === null ? (landed.current ? REST_MS : LANDED_MS) : TURN_MS);
+    const timer = setTimeout(() => setLit((n) => (n === null ? 0 : n + 1 < BLOCKS.length ? n + 1 : null)), lit === null ? (landed.current ? REST_MS : hanging.current ? 1100 : LANDED_MS) : TURN_MS);
     landed.current = true;
     return () => clearTimeout(timer);
   }, [lit, held]);
@@ -283,6 +290,14 @@ export default function HomeHang() {
       const textLeft = lines.length ? Math.min(...lines.map((l) => l.x)) : cw / 2;
       const textRight = lines.length ? Math.max(...lines.map((l) => l.x + l.w)) : cw / 2 + 300;
 
+      // The name is already hanging if the scene has been made before. Arriving by the page's sideways slide, the
+      // letters are carried on by it and sway: to the right when the page came in from the left (back from Work or
+      // the CV), to the left otherwise. With no slide (the window changed size) they hang still.
+      const settled = madeBefore;
+      madeBefore = true;
+      const html = document.documentElement.dataset;
+      const sway = !settled || html.vt !== "page" ? 0 : html.vtDir === "back" ? 1 : -1;
+
       const bodies: Record<string, Body> = {};
       // Per string: the ceiling point and its body, the links from top to bottom (none until the string has caught its
       // letter), the string's length and its links', and the tie (local to the letter)
@@ -296,7 +311,10 @@ export default function HomeHang() {
         const hour = START_HOUR[letter.id];
         const tieLocal = (t: [number, number]) => [(t[0] - centreX) * unit, (t[1] - WORDMARK_H / 2) * unit];
         let place;
-        if (hour === undefined) {
+        if (settled) {
+          // already hanging, where it comes to rest
+          place = { position: Vec2(toM(startX + centreX * unit), toM(hangPx + size.h / 2)), angle: 0, angularVelocity: 0 };
+        } else if (hour === undefined) {
           // dropped from above: its own height over the window, its own lean and its own spin, until its string
           // goes taut and catches it
           place = {
@@ -333,7 +351,8 @@ export default function HomeHang() {
           );
         }
         // a dropped letter gets a small push sideways and down, so that it is swinging when it is caught
-        if (hour === undefined) body.setLinearVelocity(Vec2((Math.random() - 0.5) * 2.5, Math.random() * 6));
+        if (settled) body.setLinearVelocity(Vec2(sway * (3 + Math.random() * 2), 0));
+        else if (hour === undefined) body.setLinearVelocity(Vec2((Math.random() - 0.5) * 2.5, Math.random() * 6));
         bodies[letter.id] = body;
 
         letter.ties.forEach(([tx, ty], n) => {
@@ -393,7 +412,7 @@ export default function HomeHang() {
       };
 
       // a letter that starts with its string pulled out straight has its chain from the first moment
-      for (const id of STRINGS) if (START_HOUR[id.split("-")[0]] !== undefined) catchLetter(strings[id]);
+      for (const id of STRINGS) if (settled || START_HOUR[id.split("-")[0]] !== undefined) catchLetter(strings[id]);
 
       // --- The three blocks. Each comes down when its sentence is first lit, from above the window onto the text,
       // leaning a little to one side so that it lands on a corner and then settles. Each is let go to the right of

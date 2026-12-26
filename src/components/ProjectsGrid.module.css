@@ -15,9 +15,23 @@
   max-width: 60ch;
 }
 
-/* Filter bar */
+/* Filter bar. On a wide window it stays where it is while the cards scroll up under it. It has no ground of its
+   own: only the buttons themselves cover a card, and a card between or beside them can still be seen and clicked. */
 .filterBar {
   padding-bottom: var(--space-md);
+}
+
+@media (min-width: 701px) {
+  .filterBar {
+    position: sticky;
+    top: var(--page-pt);
+    z-index: 3;
+    pointer-events: none;
+  }
+
+  .filterBar button {
+    pointer-events: auto;
+  }
 }
 
 /* Presets + count on same row */
