@@ -72,7 +72,7 @@
           "type": "video",
           "size": "h",
           "src": "/media/palimpsest/2ndInstall.mp4",
-          "width": 800,
+          "width": 1067,
           "height": 800,
           "alt": "The second performance at Grace Exhibition Space, showing the full frame"
         },
@@ -80,7 +80,7 @@
           "type": "video",
           "size": "h",
           "src": "/media/palimpsest/SecondPerformance_AlternateView_1080p.mp4",
-          "width": 1080,
+          "width": 1440,
           "height": 1080,
           "alt": "The Palimpsest installation filling a room with colorful threads over the course of an evening"
         }
