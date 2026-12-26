@@ -192,28 +192,48 @@
       "href": "https://lumafestival.com/feature/but-words-will-echo-in-my-soul/"
     },
     {
+      "publication": "Insight IIT Bombay",
+      "type": "Profile",
+      "year": "2016",
+      "href": "https://insightiitb.org/citi-bank-leffin-christopher-2/"
+    }
+  ],
+  "coverage": [
+    {
+      "publication": "Tencent News",
+      "type": "PROMPT: Design × AI",
+      "year": "2026",
+      "href": "https://news.qq.com/rain/a/20260830A092UK00?id=20260830A092UK00&path=a&app=news&suid=&redirect_pc=1"
+    },
+    {
+      "publication": "21st Century Business Herald",
+      "type": "PROMPT: Design × AI",
+      "year": "2026",
+      "href": "https://www.21jingji.com/article/20260825/herald/23796401cf259b5bdc80a1df194c5119.html"
+    },
+    {
+      "publication": "Santa Fe Reporter",
+      "type": "Currents New Media Festival",
+      "year": "2026",
+      "href": "https://sfreporter.com/arts/currents-event-in-santa-fe/"
+    },
+    {
       "publication": "Korea Herald",
-      "type": "Parsons × LG AI Research exhibition",
+      "type": "Parsons × LG AI Research",
       "year": "2023",
       "href": "https://www.koreaherald.com/article/2955333"
     },
     {
       "publication": "The New School News",
-      "type": "Parsons × LG AI Research exhibition",
+      "type": "Parsons × LG AI Research",
       "year": "2023",
       "href": "https://blogs.newschool.edu/news/2023/12/parsons-school-of-design-and-lg-ai-research-present-exhibit-that-highlights-art-design-and-artificial-intelligence/"
     },
     {
       "publication": "PRNewswire",
-      "type": "Parsons × LG AI Research partnership",
+      "type": "Parsons × LG AI Research",
       "year": "2022",
       "href": "https://www.prnewswire.com/news-releases/lgs-super-giant-ai-exaone-become-a-pioneer-in-the-design-field-with-parsons--school-of-design-301622521.html"
-    },
-    {
-      "publication": "Insight IIT Bombay",
-      "type": "Profile",
-      "year": "2016",
-      "href": "https://insightiitb.org/citi-bank-leffin-christopher-2/"
     }
   ],
   "experience": [

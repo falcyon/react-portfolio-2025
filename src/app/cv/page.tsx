@@ -94,6 +94,24 @@ export default function CvPage() {
         </ul>
       </section>
 
+      {/* Articles about the shows he was part of. They cover the show and do not name him. */}
+      <section className={styles.section}>
+        <h2 className={styles.sectionTitle}>Coverage of exhibitions I was part of</h2>
+        <ul className={styles.list}>
+          {aboutData.coverage.map((p) => (
+            <li key={p.publication + p.href} className={styles.exhibRow}>
+              <a href={p.href} target="_blank" rel="noopener noreferrer" className={styles.rowLink}>
+                {p.publication}
+              </a>
+              <span className={styles.rowDesc}>{p.type}</span>
+              <span />
+              <span className={styles.rowYear}>{p.year}</span>
+              <ExternalIcon className={styles.extIcon} />
+            </li>
+          ))}
+        </ul>
+      </section>
+
       <section className={styles.section}>
         <h2 className={styles.sectionTitle}>Professional Experience</h2>
         <ul className={styles.list}>
