@@ -1,7 +1,7 @@
 {
   "name": "Ergonomics of a Door",
   "slug": "ergonomicDoor",
-  "year": 2016,
+  "year": 2015,
   "tags": [
     "Research",
     "Machine Learning",
@@ -9,7 +9,7 @@
     "Design",
     "Engineering"
   ],
-  "description": "An inclusive classroom door for people with disabilities",
+  "description": "Using a genetic algorithm to design a door",
   "thumbnail": "/media/ergonomicDoor/thumbnail.mp4",
   "thumbnailWidth": 1080,
   "thumbnailHeight": 1080,
@@ -19,41 +19,20 @@
     {
       "sections": [
         {
+          "type": "text",
+          "size": "t",
+          "text": [
+            "I was taking two courses at IIT Bombay. One was Engineering Optimization, for my aerospace degree, and the other was Human Ergonomics, for my minor in industrial design. I took this opportunity to combine my learnings from both courses into one project.",
+            "I used a genetic algorithm to re-envision a classroom door from first principles, for people with disabilities. This was my first foray into machine learning and intelligence."
+          ]
+        },
+        {
           "type": "video",
-          "size": "f",
+          "size": "t2",
           "src": "/media/ergonomicDoor/film_run.mp4",
           "width": 1600,
           "height": 900,
           "alt": "An illustration of the genetic algorithm at work. A door changes from child to child while a table lists each child's height, width, thickness, material, opening, handle, status panel and vent, and a chart of the fitness function climbs. The numbers are made up to show how a run goes."
-        }
-      ]
-    },
-    {
-      "sections": [
-        {
-          "type": "text",
-          "size": "t2",
-          "text": [
-            "A course on human ergonomics at IIT Bombay ended in a group project. The group of four redesigned a classroom door from first principles, for people with disabilities. I led the group."
-          ]
-        },
-        {
-          "type": "text",
-          "size": "t",
-          "facts": [
-            {
-              "label": "Role",
-              "text": "Group lead, dimensions and material of the door"
-            },
-            {
-              "label": "Duration",
-              "text": "2 months, 2016"
-            },
-            {
-              "label": "Built with",
-              "text": "Excel macros in VBA"
-            }
-          ]
         }
       ]
     },
@@ -74,8 +53,7 @@
           "type": "text",
           "size": "t",
           "text": [
-            "The problem was taken from three sides, the person, the door and the environment. Each side had its own issues and needed its own solutions.",
-            "My part was the dimensions and the material of the door. I used a second course I was taking, engineering design optimisation, to arrive at those values."
+            "From Human Ergonomics I took the way of looking at the problem. It was taken from three sides, the person, the door and the environment. Each side had its own issues and needed its own solutions."
           ]
         },
         {
@@ -85,6 +63,34 @@
           "width": 1985,
           "height": 1094,
           "alt": "A diagram of the problem in three branches. The door, with its dimensions, weight and material. The human, with the status of the classroom, interaction with the door and attendance. The environment, with temperature, wet hands, pressure difference, humidity and climate control"
+        }
+      ]
+    },
+    {
+      "sections": [
+        {
+          "type": "text",
+          "size": "t",
+          "text": [
+            "From Engineering Optimization I took the way of arriving at the door. A genetic algorithm took the height, width, thickness and material of the door, with properties such as temperature resistance and toughness.",
+            "It ran ten generations of ten doors each, with a one in five chance of mutation, and kept the door with the best fitness. I wrote it as Excel macros in VBA."
+          ]
+        },
+        {
+          "type": "image",
+          "size": "t",
+          "src": "/media/ergonomicDoor/code.webp",
+          "width": 1343,
+          "height": 702,
+          "alt": "A snapshot of the genetic algorithm’s code in the Excel macro editor"
+        },
+        {
+          "type": "image",
+          "size": "t",
+          "src": "/media/ergonomicDoor/fitness.webp",
+          "width": 1303,
+          "height": 580,
+          "alt": "The output of one run. A table of doors with their height, width, thickness and material, and a chart of the fitness function levelling off over the generations"
         }
       ]
     },
@@ -103,27 +109,10 @@
       "sections": [
         {
           "type": "text",
-          "size": "t",
+          "size": "t2",
           "text": [
-            "The door is non-intrusive in a classroom, and it shows whether a class is in session without being opened.",
-            "A genetic algorithm took the height, width, thickness and material of the door, with properties such as temperature resistance and toughness. It ran ten generations of ten doors each, with a one in five chance of mutation, and kept the door with the best fitness."
+            "The door is non-intrusive in a classroom, and it shows whether a class is in session without being opened."
           ]
-        },
-        {
-          "type": "image",
-          "size": "t",
-          "src": "/media/ergonomicDoor/code.webp",
-          "width": 1343,
-          "height": 702,
-          "alt": "A snapshot of the genetic algorithm’s code in the Excel macro editor"
-        },
-        {
-          "type": "image",
-          "size": "t",
-          "src": "/media/ergonomicDoor/fitness.webp",
-          "width": 1303,
-          "height": 580,
-          "alt": "The output of one run. A table of doors with their height, width, thickness and material, and a chart of the fitness function levelling off over the generations"
         }
       ]
     }

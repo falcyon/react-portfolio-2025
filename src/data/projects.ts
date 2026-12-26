@@ -592,7 +592,7 @@ export const projectsArray: Project[] = [
     "thumbnailLight": "/media/ergonomicDoor/thumbnail.thumb.mp4",
     "height": 1080,
     "width": 1080,
-    "year": 2016,
+    "year": 2015,
     "tags": [
       "Research",
       "Machine Learning",
@@ -601,7 +601,7 @@ export const projectsArray: Project[] = [
       "Engineering"
     ],
     "size": "1x1",
-    "description": "An inclusive classroom door for people with disabilities",
+    "description": "Using a genetic algorithm to design a door",
     "featured": false
   },
   {
