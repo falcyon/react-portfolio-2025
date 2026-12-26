@@ -617,7 +617,7 @@ export const projectsArray: Project[] = [
       "Creative Technology"
     ],
     "size": "1x1",
-    "description": "A wave solver written three ways, one on a single processor and two on a graphics card, to measure what the card buys",
+    "description": "A wave solver written to run on an NVIDIA graphics card",
     "featured": false
   },
   {
