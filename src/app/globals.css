@@ -40,7 +40,7 @@ body {
   view-transition-name: site-nav;
 }
 
-/* The nav is the same on every page: show the live one and let its marker slide by itself */
+/* The nav is the same on every page: show the live one, and it stays put while the page changes */
 ::view-transition-old(site-nav) {
   display: none;
 }
@@ -79,6 +79,15 @@ body {
     animation-name: vt-in-back;
   }
 
+  /* Home, Work and About lie side by side: the whole page slides across by the width of the window */
+  html[data-vt="page"]::view-transition-old(root),
+  html[data-vt="page"]::view-transition-new(root) {
+    animation-duration: 600ms;
+    animation-delay: 0ms;
+    animation-timing-function: cubic-bezier(0.65, 0, 0.2, 1);
+    mix-blend-mode: normal;
+  }
+
   /* A project opening: the view goes into the card that was clicked, and the project is what is inside it.
      --vt-x and --vt-y are the middle of that card, set by PageTransitions. */
   html[data-vt="open"]::view-transition-old(root) {
@@ -103,10 +112,10 @@ body {
 
 @keyframes vt-out { to { opacity: 0; } }
 @keyframes vt-in { from { opacity: 0; } }
-@keyframes vt-out-fwd { to { opacity: 0; transform: translateX(-18px); } }
-@keyframes vt-in-fwd { from { opacity: 0; transform: translateX(18px); } }
-@keyframes vt-out-back { to { opacity: 0; transform: translateX(18px); } }
-@keyframes vt-in-back { from { opacity: 0; transform: translateX(-18px); } }
+@keyframes vt-out-fwd { to { transform: translateX(-100%); } }
+@keyframes vt-in-fwd { from { transform: translateX(100%); } }
+@keyframes vt-out-back { to { transform: translateX(100%); } }
+@keyframes vt-in-back { from { transform: translateX(-100%); } }
 @keyframes vt-zoom-into { 45% { opacity: 1; } to { opacity: 0; transform: scale(3.2); } }
 @keyframes vt-arrive { from { opacity: 0; transform: scale(0.94); } }
 @keyframes vt-fall-back { to { opacity: 0; transform: scale(0.94); } }

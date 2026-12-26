@@ -4,10 +4,7 @@ export default function Footer() {
   return (
     <footer className={styles.footerOuter}>
       <div className={styles.footerInner}>
-        <div className={styles.left}>
-          <span>&copy; 2026 | Designed and coded by Leffin - </span>
-          <a href="https://github.com/falcyon/react-portfolio-2025" target="_blank" rel="noopener noreferrer">Source</a>
-        </div>
+        <div className={styles.left} />
         <div className={styles.center}>
           <div className={styles.linkGroup}>
             <a href="mailto:leffin7@gmail.com">Email</a>

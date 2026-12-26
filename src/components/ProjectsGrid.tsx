@@ -14,6 +14,8 @@ import { GROUPS, HIDDEN_TAGS, TAG_ORDER } from "@/data/groups";
 import { transitionState } from "./PageTransitions";
 
 const FLIP_DURATION = 450; // ms — matches --duration-slow
+const EXIT_DURATION = 620; // a card leaving after a filter change: it shrinks and fades first
+const MOVE_DURATION = 680; // then the cards that stay slide to their new places
 
 /* ── Animation helpers ── */
 
@@ -40,13 +42,14 @@ function startReveal(
   elements: HTMLElement[],
   duration: number,
   maxStepMs = 20,
+  wait = 0,
 ): (() => void)[] {
   const step = elements.length > 1
     ? Math.min(maxStepMs, duration / elements.length)
     : 0;
 
   return elements.map((el, i) => {
-    const delay = Math.round(i * step);
+    const delay = wait + Math.round(i * step);
     el.style.transition = `opacity ${duration}ms ease ${delay}ms, transform ${duration}ms ease ${delay}ms`;
     el.style.opacity = "";
     el.style.transform = "";
@@ -455,8 +458,12 @@ export default function ProjectsGrid({
     prepareReveal(entering);
     void grid.offsetHeight;
 
+    // The cards that leave go first. Only when they are nearly gone do the others move and the new ones come in
+    const exitStep = exitClones.length > 1 ? Math.min(60, 300 / exitClones.length) : 0;
+    const wait = exitClones.length ? Math.round(EXIT_DURATION * 0.8 + exitClones.length * exitStep) : 0;
+
     for (const el of moving) {
-      el.style.transition = `transform ${FLIP_DURATION}ms cubic-bezier(0.3, 0, 0.1, 1)`;
+      el.style.transition = `transform ${MOVE_DURATION}ms cubic-bezier(0.3, 0, 0.1, 1) ${wait}ms`;
       el.style.transform = "";
       pendingCleanups.current.push(() => {
         el.style.transition = "";
@@ -465,19 +472,18 @@ export default function ProjectsGrid({
     }
 
     // Start transitions
-    const EXIT_STAGGER = 60; // ms between each exit clone
     exitClones.forEach((clone, i) => {
-      const delay = Math.round(i * EXIT_STAGGER);
-      clone.style.transition = `opacity ${FLIP_DURATION}ms ease ${delay}ms, transform ${FLIP_DURATION}ms ease ${delay}ms`;
+      const delay = Math.round(i * exitStep);
+      clone.style.transition = `opacity ${EXIT_DURATION}ms ease ${delay}ms, transform ${EXIT_DURATION}ms ease ${delay}ms`;
       clone.style.opacity = "0";
-      clone.style.transform = "scale(0.95)";
+      clone.style.transform = "scale(0.8)";
     });
 
-    pendingCleanups.current.push(...startReveal(entering, FLIP_DURATION, 80));
+    pendingCleanups.current.push(...startReveal(entering, FLIP_DURATION, 80, wait));
 
-    const exitTotalMs = FLIP_DURATION + Math.round(exitClones.length * EXIT_STAGGER);
-    const enterTotalMs = revealTotalMs(entering.length, FLIP_DURATION, 80);
-    scheduleCleanup(Math.max(exitTotalMs, enterTotalMs));
+    const exitTotalMs = EXIT_DURATION + Math.round(exitClones.length * exitStep);
+    const enterTotalMs = wait + revealTotalMs(entering.length, FLIP_DURATION, 80);
+    scheduleCleanup(Math.max(exitTotalMs, enterTotalMs, wait + MOVE_DURATION));
 
     return flushCleanups;
   }, [filtered, flushCleanups, scheduleCleanup]);

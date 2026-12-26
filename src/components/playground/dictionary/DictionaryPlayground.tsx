@@ -141,9 +141,9 @@ export default function DictionaryPlayground() {
       if (cleanup) scheduleHeal(cleanup);
     };
 
-    // Ambient: random glitches at high rate
+    // Ambient: random glitches, a few at a time
     const scheduleAmbient = () => {
-      const delay = 200 + Math.random() * 600;
+      const delay = 400 + Math.random() * 1200;
       const timer = setTimeout(() => {
         timers.delete(timer);
         const nodes = getTextNodes(container);

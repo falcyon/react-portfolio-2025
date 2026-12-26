@@ -1,6 +1,5 @@
 "use client";
 
-import { useEffect, useLayoutEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import styles from "./Nav.module.css";
@@ -14,28 +13,6 @@ const NAV_LINKS = [
 export default function Nav() {
   const pathname = usePathname();
 
-  // The red marker behind the current page's link. It is one element, so it slides when the page changes.
-  const linksRef = useRef<HTMLUListElement>(null);
-  const [marker, setMarker] = useState<{ x: number; y: number; w: number; h: number } | null>(null);
-  const [slides, setSlides] = useState(false);
-  useLayoutEffect(() => {
-    const ul = linksRef.current;
-    if (!ul) return;
-    const measure = () => {
-      const a = ul.querySelector<HTMLElement>('[aria-current="page"]');
-      setMarker(a ? { x: a.offsetLeft, y: a.offsetTop, w: a.offsetWidth, h: a.offsetHeight } : null);
-    };
-    measure();
-    const ro = new ResizeObserver(measure);
-    ro.observe(ul);
-    return () => ro.disconnect();
-  }, [pathname]);
-  // Placed without motion first, then allowed to slide
-  useEffect(() => {
-    const id = requestAnimationFrame(() => setSlides(true));
-    return () => cancelAnimationFrame(id);
-  }, []);
-
   return (
     <nav className={styles.nav} data-site-nav>
       <div className={styles.navInner}>
@@ -43,14 +20,7 @@ export default function Nav() {
           Leffin<span className={styles.logoDot} aria-hidden="true" />
         </Link>
 
-        <ul ref={linksRef} className={`${styles.links} ${marker ? styles.hasMarker : ""}`}>
-          {marker && (
-            <li
-              aria-hidden="true"
-              className={`${styles.marker} ${slides ? styles.markerSlides : ""}`}
-              style={{ transform: `translate(${marker.x}px, ${marker.y}px)`, width: marker.w, height: marker.h }}
-            />
-          )}
+        <ul className={styles.links}>
           {NAV_LINKS.map(({ href, label }) => {
             const isActive = href === "/"
               ? pathname === "/"
