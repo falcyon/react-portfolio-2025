@@ -331,8 +331,9 @@ export default function HomeHang() {
       };
 
       // --- The three blocks. Each comes down when its sentence is first lit, from above the window onto the text,
-      // leaning a little to one side so that it lands on a corner and then settles. Each is let go a little to the
-      // right of the one before, so that it comes down partly on top of it. They are plain bodies like any other ---
+      // leaning a little to one side so that it lands on a corner and then settles. Each is let go to the right of
+      // the one before (the second a little, the third rather more), so that it comes down partly on top of it.
+      // They are plain bodies like any other ---
       const drop = (n: number) => {
         const block = BLOCKS[n];
         if (bodies[block.id]) return;
@@ -341,7 +342,7 @@ export default function HomeHang() {
         const body = world.createDynamicBody({
           // from above the window. On a narrow window the name hangs over the sentences, so there the block is let go
           // just under the name, clear of the letters
-          position: Vec2(toM(ledge.x + size.w / 2 + 2 + n * size.w * 0.62), toM(beside ? -size.h : hangPx + WORDMARK_H * unit + size.h * 0.2)),
+          position: Vec2(toM(ledge.x + size.w / 2 + 2 + [0, 0.62, 1.6][n] * size.w), toM(beside ? -size.h : hangPx + WORDMARK_H * unit + size.h * 0.2)),
           angle: lean,
           linearDamping: 0.3,
           angularDamping: 0.6,
