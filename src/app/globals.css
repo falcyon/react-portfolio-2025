@@ -120,9 +120,17 @@ body {
     animation: 300ms ease 220ms both vt-in;
   }
 
+  /* The square's outline grows until it passes the edges of the window, in step with the text that travels:
+     both set off together and arrive together. The outline is drawn on the moving box itself, so it stays
+     one thin line all the way and never fades. */
+  ::view-transition-group(vt-frame) {
+    box-sizing: border-box;
+    border: 1.5px solid var(--foreground);
+    animation: 1040ms cubic-bezier(0.45, 0, 0.15, 1) both vt-frame-open;
+  }
+
   ::view-transition-old(vt-frame) {
-    transform-origin: center;
-    animation: 450ms cubic-bezier(0.4, 0, 0.2, 1) both vt-frame-grow;
+    display: none;
   }
 
   /* The picture was half way up when the square began to grow. It goes on up, cut off at the square's top edge
@@ -164,7 +172,7 @@ body {
   from { clip-path: inset(calc(var(--vt-cut, 0.5) * 100%) 0 0 0); }
   to { clip-path: inset(100% 0 0 0); transform: translateY(calc((var(--vt-cut, 0.5) - 1) * 100%)); }
 }
-@keyframes vt-frame-grow { 10% { opacity: 1; } 65%, 100% { opacity: 0; } to { transform: scale(var(--vt-scale, 4)); } }
+@keyframes vt-frame-open { to { transform: translate(-4px, -4px); width: calc(100vw + 8px); height: calc(100vh + 8px); } }
 @keyframes vt-out { to { opacity: 0; } }
 @keyframes vt-in { from { opacity: 0; } }
 @keyframes vt-out-fwd { to { transform: translateX(-100%); } }
