@@ -137,3 +137,31 @@
     gap: 20px;
   }
 }
+
+/* A filter tag comes in by growing from nothing, and goes out by shrinking away, so the row closes up smoothly */
+@media (prefers-reduced-motion: no-preference) {
+  .tagIn {
+    overflow: hidden;
+    white-space: nowrap;
+    animation: tag-in 320ms cubic-bezier(0.3, 0, 0.1, 1) both;
+  }
+
+  .tagOut {
+    pointer-events: none;
+    animation: tag-out 320ms cubic-bezier(0.3, 0, 0.1, 1) both;
+  }
+}
+
+.tagOut {
+  cursor: default;
+}
+
+@keyframes tag-in {
+  from { max-width: 0; padding-inline: 0; margin-right: -6px; border-inline-width: 0; opacity: 0; }
+  to { max-width: 16em; }
+}
+
+@keyframes tag-out {
+  from { max-width: 16em; }
+  to { max-width: 0; padding-inline: 0; margin-right: -6px; border-inline-width: 0; opacity: 0; }
+}

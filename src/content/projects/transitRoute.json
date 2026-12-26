@@ -8,7 +8,7 @@
     "Engineering",
     "Creative Technology"
   ],
-  "description": "Ant colony optimisation, used to find efficient routes for a campus bus.",
+  "description": "Ant colony optimisation, used to find efficient routes for a campus bus",
   "thumbnail": "/media/transitRoute/thumbnail.webp",
   "thumbnailWidth": 1080,
   "thumbnailHeight": 1080,

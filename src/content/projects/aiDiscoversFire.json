@@ -8,7 +8,7 @@
     "Art",
     "Creative Technology"
   ],
-  "description": "Media Art created using DCGAN trained on images of fire.",
+  "description": "Media Art created using DCGAN trained on images of fire",
   "thumbnail": "/media/aiDiscoversFire/fire_gif_sq_720p.mp4",
   "thumbnailWidth": 800,
   "thumbnailHeight": 464,

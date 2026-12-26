@@ -4,7 +4,9 @@ export default function Footer() {
   return (
     <footer className={styles.footerOuter}>
       <div className={styles.footerInner}>
-        <div className={styles.left} />
+        <div className={styles.left}>
+          <span>&copy; 2026</span>
+        </div>
         <div className={styles.center}>
           <div className={styles.linkGroup}>
             <a href="mailto:leffin7@gmail.com">Email</a>

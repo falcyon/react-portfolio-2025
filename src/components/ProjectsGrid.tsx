@@ -11,10 +11,12 @@ import styles from "./ProjectsGrid.module.css";
 import cardStyles from "./Card.module.css";
 import CardName from "./CardName";
 import { GROUPS, HIDDEN_TAGS, TAG_ORDER } from "@/data/groups";
-import { transitionState } from "./PageTransitions";
+import { transitionState, openFromStage, whenHalfUp } from "./PageTransitions";
 
 const FLIP_DURATION = 450; // ms — matches --duration-slow
 const EXIT_DURATION = 620; // a card leaving after a filter change: it shrinks and fades first
+const LIFT_PAD = 14;       // the room kept around a card's text when it sits inside the square
+const TAG_DURATION = 320;   // a filter tag coming in or going out
 const MOVE_DURATION = 680; // then the cards that stay slide to their new places
 
 /* ── Animation helpers ── */
@@ -92,6 +94,46 @@ function GridCard({
   const [showConfidential, setShowConfidential] = useState(false);
   const lockRef = useRef<HTMLSpanElement>(null);
   const videoRef = useRef<HTMLVideoElement>(null);
+  const router = useRouter();
+  const rootRef = useRef<HTMLDivElement | null>(null);
+  const [opening, setOpening] = useState(false);
+
+  // How far the name, description and tags have to rise to sit inside the square, a little above its bottom edge
+  const measure = () => {
+    const card = rootRef.current;
+    const wrap = card?.querySelector<HTMLElement>("[data-vt-thumb]");
+    const tagsEl = card?.querySelector<HTMLElement>(`.${cardStyles.cardTags}`);
+    if (!card || !wrap || !tagsEl) return;
+    // measured from the layout, so it is right even while the text is on its way up or down
+    card.style.setProperty("--shift", `${tagsEl.offsetTop + tagsEl.offsetHeight - wrap.offsetTop - wrap.offsetHeight + LIFT_PAD}px`);
+  };
+
+  // A click lifts the picture right off, and when it is half way up the square grows into the project page
+  // while the name, description, year and tags travel to its header
+  const open = (e: React.MouseEvent) => {
+    sessionStorage.setItem("navigated-from-landing", "true");
+    window.umami?.track("project-click", { project: project.slug });
+    if (e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+    e.preventDefault();
+    if (opening) return;
+    const go = () => router.push(`/projects/${project.slug}`);
+    if (!shouldAnimate()) { go(); return; }
+    measure();
+    setOpening(true);
+    const card = rootRef.current;
+    const wrap = card?.querySelector("[data-vt-thumb]") ?? null;
+    const curtain = card?.querySelector("[data-curtain]") ?? null;
+    whenHalfUp(wrap, curtain, () => {
+      openFromStage(go, {
+        frame: wrap,
+        curtain,
+        title: card?.querySelector(`.${cardStyles.cardName}`) ?? null,
+        desc: card?.querySelector(`.${cardStyles.cardDescription}`) ?? null,
+        year: card?.querySelector(`.${cardStyles.cardYear}`) ?? null,
+        tags: [...(card?.querySelectorAll<HTMLElement>("[data-tag]") ?? [])].map((el): [string, Element] => [el.dataset.tag ?? "", el]),
+      });
+    });
+  };
   useVideoVisibility(videoRef, isVideo && canLoadMedia);
 
   // Staggered loading — join queue, load when slot available
@@ -131,6 +173,7 @@ function GridCard({
   const thumbnailContent = (
     <>
       <div data-vt-thumb className={`${cardStyles.thumbnailWrap} ${mediaLoaded ? cardStyles.thumbnailWrapLoaded : ""} ${project.locked ? cardStyles.thumbnailWrapLocked : ""}`}>
+        <div className={cardStyles.curtain} data-curtain>
         {showVideo && (
           <video
             ref={videoRef}
@@ -157,6 +200,7 @@ function GridCard({
             onError={handleImageError}
           />
         )}
+        </div>
         {project.locked && (
           <div className={cardStyles.lockedOverlay}>
             <span ref={lockRef} className={cardStyles.lockIcon}>&#x1F512;</span>
@@ -173,7 +217,13 @@ function GridCard({
   );
 
   return (
-    <div ref={cardRef} className={cardStyles.card} data-vt-card data-slug={project.slug}>
+    <div
+      ref={(el) => { rootRef.current = el; cardRef?.(el); }}
+      className={`${cardStyles.card} ${project.locked ? "" : cardStyles.lift} ${opening ? cardStyles.opening : ""}`}
+      data-vt-card
+      data-slug={project.slug}
+      onPointerEnter={measure}
+    >
       {project.locked ? (
         <div
           className={`${cardStyles.cardLink} ${cardStyles.cardLocked}`}
@@ -194,10 +244,8 @@ function GridCard({
         <Link
           href={`/projects/${project.slug}`}
           className={cardStyles.cardLink}
-          onClick={() => {
-            sessionStorage.setItem("navigated-from-landing", "true");
-            window.umami?.track("project-click", { project: project.slug });
-          }}
+          data-vt-own
+          onClick={open}
         >
           {thumbnailContent}
         </Link>
@@ -206,6 +254,7 @@ function GridCard({
         {project.tags.filter((tag) => !HIDDEN_TAGS.has(tag)).map((tag) => (
           <button
             key={tag}
+            data-tag={tag}
             className={`${cardStyles.cardTag} ${activeTags.has(tag) ? cardStyles.cardTagActive : ""}`}
             onClick={() => onTagClick(tag)}
           >
@@ -492,6 +541,20 @@ export default function ProjectsGrid({
   const [showAllTags, setShowAllTags] = useState(false);
   const visibleTags = showAllTags ? allTags : allTags.slice(0, 12);
 
+  // The tags on show, with the ones just dropped kept in their old places while they shrink away
+  const visibleKey = visibleTags.join("|");
+  const [tagList, setTagList] = useState(() => visibleTags.map((tag) => ({ tag, leaving: false })));
+  useEffect(() => {
+    const now = visibleKey ? visibleKey.split("|") : [];
+    setTagList((prev) => {
+      const out = now.map((tag) => ({ tag, leaving: false }));
+      prev.forEach((it, i) => { if (!now.includes(it.tag)) out.splice(Math.min(i, out.length), 0, { tag: it.tag, leaving: true }); });
+      return out;
+    });
+    const timer = setTimeout(() => setTagList((list) => list.filter((it) => !it.leaving)), TAG_DURATION + 30);
+    return () => clearTimeout(timer);
+  }, [visibleKey]);
+
   return (
     <div className={styles.container}>
       {intro && <p className={styles.intro}>{intro}</p>}
@@ -513,11 +576,12 @@ export default function ProjectsGrid({
         )}
 
         <div className={styles.tagsRow}>
-          {visibleTags.map((tag) => (
+          {tagList.map(({ tag, leaving }) => (
             <button
               key={tag}
-              className={`${styles.tagBtn} ${activeTags.has(tag) ? styles.tagActive : ""}`}
+              className={`${styles.tagBtn} ${styles.tagIn} ${leaving ? styles.tagOut : ""} ${activeTags.has(tag) ? styles.tagActive : ""}`}
               onClick={() => toggleTag(tag)}
+              disabled={leaving}
             >
               {tag}
             </button>

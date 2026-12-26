@@ -10,7 +10,7 @@
     display: flex;
     flex-wrap: wrap;
     gap: 6px;
-    margin: 0 0 8px 0;
+    margin: 14px 0 0;
 }
 
 .tag {
@@ -21,8 +21,9 @@
     font-size: 0.75rem;
     letter-spacing: 0.03em;
     padding: 3px 10px;
-    border: 1px solid var(--foreground);
-    color: var(--foreground);
+    border: 1px solid var(--accent);
+    background: var(--accent);
+    color: var(--background);
 }
 
 .projectPageDiv h1 {
@@ -42,6 +43,36 @@
     font-size: clamp(1rem, 2vw, 1.5rem);
     margin: 0;
     font-weight: 400;
+}
+
+.year {
+    font-family: var(--font-sans);
+    font-style: normal;
+    font-weight: 400;
+    font-size: 0.95rem;
+    margin: 0 0 4px;
+    opacity: 0.6;
+}
+
+.year span,
+.projectPageDiv h2,
+.projectPageDiv h1 {
+    width: fit-content;   /* each is as wide as its words, so its counterpart on the Work stage can travel to it */
+}
+
+/* Opened from the Work stage, the page arrives piece by piece under the header that travelled */
+@media (prefers-reduced-motion: no-preference) {
+    :global(html[data-arrive="stage"]) .sectionGroup,
+    :global(html[data-arrive="stage"]) .projectLinks,
+    :global(html[data-arrive="stage"]) .exhibitions,
+    :global(html[data-arrive="stage"]) .credits {
+        animation: arrive 480ms cubic-bezier(0.2, 0.7, 0.2, 1) both;
+        animation-delay: calc(1500ms + var(--i, 0) * 110ms);
+    }
+}
+
+@keyframes arrive {
+    from { opacity: 0; transform: translateY(18px); }
 }
 
 .projectHeader {

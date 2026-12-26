@@ -34,7 +34,7 @@ export const projectsArray: Project[] = [
       "Design"
     ],
     "size": "1x1",
-    "description": "A workspace where a person and an AI agent share one screen.",
+    "description": "A workspace where a person and an AI agent share one screen",
     "featured": false
   },
   {
@@ -52,7 +52,7 @@ export const projectsArray: Project[] = [
     ],
     "size": "2x2",
     "position": 2,
-    "description": "Inventing new characters to fill the gaps in Unicode.",
+    "description": "Inventing new characters to fill the gaps in Unicode",
     "featured": true,
     "featuredOrder": 2
   },
@@ -71,7 +71,7 @@ export const projectsArray: Project[] = [
       "Creative Technology"
     ],
     "size": "1x1",
-    "description": "A Gemini 3 Pro powered Google Doodle.",
+    "description": "A Gemini 3 Pro powered Google Doodle",
     "featured": true,
     "featuredOrder": 1
   },
@@ -90,7 +90,7 @@ export const projectsArray: Project[] = [
       "Creative Technology"
     ],
     "size": "1x1",
-    "description": "An interactive installation for museum goers to explore art pieces.",
+    "description": "An interactive installation for museum goers to explore art pieces",
     "featured": false
   },
   {
@@ -107,7 +107,7 @@ export const projectsArray: Project[] = [
       "Design"
     ],
     "size": "1x1",
-    "description": "A website and brand expression for a maker of luxury displays, stores and packaging.",
+    "description": "A website and brand expression for a maker of luxury displays, stores and packaging",
     "featured": false
   },
   {
@@ -143,7 +143,7 @@ export const projectsArray: Project[] = [
       "Design"
     ],
     "size": "1x1",
-    "description": "A new interaction model for proactive AI.",
+    "description": "A new interaction model for proactive AI",
     "featured": false
   },
   {
@@ -159,7 +159,7 @@ export const projectsArray: Project[] = [
       "Design"
     ],
     "size": "1x1",
-    "description": "An AI-powered recommendation engine for the COO office.",
+    "description": "An AI-powered recommendation engine for the COO office",
     "featured": false
   },
   {
@@ -200,7 +200,7 @@ export const projectsArray: Project[] = [
     ],
     "size": "2x2",
     "position": 2,
-    "description": "A performance installation converting conversations into pieces of thread.",
+    "description": "A performance installation converting conversations into pieces of thread",
     "featured": false
   },
   {
@@ -216,7 +216,7 @@ export const projectsArray: Project[] = [
     ],
     "size": "1x1",
     "position": 3,
-    "description": "Brand identity, logo, color system, and typography for a social media startup connecting influencers with brands.",
+    "description": "Brand identity, logo, color system, and typography for a social media startup connecting influencers with brands",
     "featured": false
   },
   {
@@ -232,7 +232,7 @@ export const projectsArray: Project[] = [
       "Creative Technology"
     ],
     "size": "1x1",
-    "description": "A shared canvas in mixed reality, where people in one room draw in the air together.",
+    "description": "A shared canvas in mixed reality, where people in one room draw in the air together",
     "featured": false
   },
   {
@@ -249,7 +249,7 @@ export const projectsArray: Project[] = [
       "Design"
     ],
     "size": "1x1",
-    "description": "A marketing website for a sustainability company where leaves fall as you scroll and everything breathes with the viewport.",
+    "description": "A marketing website for a sustainability company where leaves fall as you scroll and everything breathes with the viewport",
     "featured": false
   },
   {
@@ -267,7 +267,7 @@ export const projectsArray: Project[] = [
     ],
     "size": "1x2",
     "position": 2,
-    "description": "An illustrated, absurdist children's fairy tale book written by a Markov chain.",
+    "description": "An illustrated, absurdist children's fairy tale book written by a Markov chain",
     "featured": false
   },
   {
@@ -284,7 +284,7 @@ export const projectsArray: Project[] = [
     ],
     "size": "2x1",
     "position": 1,
-    "description": "A collaboration with IBM Quantum & TouchDesigner to create an interactive installation exploring quantum concepts.",
+    "description": "A collaboration with IBM Quantum & TouchDesigner to create an interactive installation exploring quantum concepts",
     "featured": false
   },
   {
@@ -300,7 +300,7 @@ export const projectsArray: Project[] = [
     ],
     "size": "1x1",
     "position": 2,
-    "description": "Rings made out of metal but in a fluid and organic form.",
+    "description": "Rings made out of metal but in a fluid and organic form",
     "featured": false
   },
   {
@@ -316,7 +316,7 @@ export const projectsArray: Project[] = [
     ],
     "size": "1x1",
     "position": 3,
-    "description": "A sculpture made up of conversations about nihilism.",
+    "description": "A sculpture made up of conversations about nihilism",
     "featured": false
   },
   {
@@ -353,7 +353,7 @@ export const projectsArray: Project[] = [
     ],
     "size": "1x2",
     "position": 1,
-    "description": "An interpretive performance exploring the human condition.",
+    "description": "An interpretive performance exploring the human condition",
     "featured": false
   },
   {
@@ -371,7 +371,7 @@ export const projectsArray: Project[] = [
     ],
     "size": "2x1",
     "position": 3,
-    "description": "Media Art created using DCGAN trained on images of fire.",
+    "description": "Media Art created using DCGAN trained on images of fire",
     "featured": false
   },
   {
@@ -387,7 +387,7 @@ export const projectsArray: Project[] = [
       "Art"
     ],
     "size": "2x1",
-    "description": "An interactive installation where players read through a monologue as they play.",
+    "description": "An interactive installation where players read through a monologue as they play",
     "featured": false
   },
   {
@@ -406,7 +406,7 @@ export const projectsArray: Project[] = [
     ],
     "size": "1x1",
     "position": 1,
-    "description": "An interactive installation critiquing the Church's opinion on masks during Covid.",
+    "description": "An interactive installation critiquing the Church's opinion on masks during Covid",
     "featured": false
   },
   {
@@ -426,7 +426,7 @@ export const projectsArray: Project[] = [
     ],
     "size": "1x2",
     "position": 2,
-    "description": "An interactive installation isolating viewers' lips and predicting their emotions.",
+    "description": "An interactive installation isolating viewers' lips and predicting their emotions",
     "featured": false
   },
   {
@@ -443,7 +443,7 @@ export const projectsArray: Project[] = [
     ],
     "size": "1x1",
     "position": 1,
-    "description": "Digital art visualizing a slow burn breakdown or an 'unraveling' of the self.",
+    "description": "Digital art visualizing a slow burn breakdown or an 'unraveling' of the self",
     "featured": false
   },
   {
@@ -459,7 +459,7 @@ export const projectsArray: Project[] = [
     ],
     "size": "1x1",
     "position": 2,
-    "description": "Digital art visualizing the passage of time in binary.",
+    "description": "Digital art visualizing the passage of time in binary",
     "featured": false
   },
   {
@@ -476,7 +476,7 @@ export const projectsArray: Project[] = [
       "Creative Technology"
     ],
     "size": "1x1",
-    "description": "Using IBM’s Quantum Composer to act as an editor for a short film.",
+    "description": "Using IBM’s Quantum Composer to act as an editor for a short film",
     "featured": false
   },
   {
@@ -492,7 +492,7 @@ export const projectsArray: Project[] = [
     ],
     "size": "1x1",
     "position": 3,
-    "description": "Digital art referencing the transitory nature of time in our memories.",
+    "description": "Digital art referencing the transitory nature of time in our memories",
     "featured": false
   },
   {
@@ -509,7 +509,7 @@ export const projectsArray: Project[] = [
       "Creative Technology"
     ],
     "size": "1x1",
-    "description": "An automated reviewer that checks a website for accessibility.",
+    "description": "An automated reviewer that checks a website for accessibility",
     "featured": false
   },
   {
@@ -524,7 +524,7 @@ export const projectsArray: Project[] = [
       "Design"
     ],
     "size": "1x1",
-    "description": "A digital validation process for audit reports, backed by a blockchain.",
+    "description": "A digital validation process for audit reports, backed by a blockchain",
     "featured": false
   },
   {
@@ -542,7 +542,7 @@ export const projectsArray: Project[] = [
     ],
     "size": "1x1",
     "position": 4,
-    "description": "An MAV for military use.",
+    "description": "An MAV for military use",
     "featured": false
   },
   {
@@ -559,7 +559,7 @@ export const projectsArray: Project[] = [
       "Creative Technology"
     ],
     "size": "1x1",
-    "description": "Ant colony optimisation, used to find efficient routes for a campus bus.",
+    "description": "Ant colony optimisation, used to find efficient routes for a campus bus",
     "featured": false
   },
   {
@@ -575,7 +575,7 @@ export const projectsArray: Project[] = [
       "Design"
     ],
     "size": "1x1",
-    "description": "An inclusive classroom door for people with disabilities.",
+    "description": "An inclusive classroom door for people with disabilities",
     "featured": false
   },
   {
@@ -591,7 +591,7 @@ export const projectsArray: Project[] = [
       "Creative Technology"
     ],
     "size": "1x1",
-    "description": "A wave solver written three ways, one on a single processor and two on a graphics card, to measure what the card buys.",
+    "description": "A wave solver written three ways, one on a single processor and two on a graphics card, to measure what the card buys",
     "featured": false
   },
   {
@@ -608,7 +608,7 @@ export const projectsArray: Project[] = [
       "Creative Technology"
     ],
     "size": "1x1",
-    "description": "Conical and bell rocket nozzles, drawn in code and simulated to compare their flow.",
+    "description": "Conical and bell rocket nozzles, drawn in code and simulated to compare their flow",
     "featured": false
   }
 ];

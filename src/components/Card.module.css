@@ -236,3 +236,108 @@
     display: none;
   }
 }
+
+/* ── A Work card that opens like a curtain ─────────────────
+   Hovering lifts the picture, and the name, description and tags rise from under the square into it.
+   --shift (set by ProjectsGrid) is how far they rise. A click lifts the picture right off (.opening). */
+.lift .thumbnailWrap {
+  position: relative;
+}
+
+.curtain {
+  width: 100%;
+  height: 100%;
+}
+
+.lift .curtain {
+  position: absolute;
+  inset: 0 0 -1.5px 0;   /* its dark bottom edge sits just below the square, out of sight until the picture rises */
+  width: auto;
+  height: auto;
+  background: var(--card-bg);
+  border-bottom: 1.5px solid var(--foreground);
+}
+
+.lift .cardInfo {
+  justify-content: flex-start;
+}
+
+.lift .cardDescription,
+.lift .cardTags {
+  max-width: calc(100% - 28px);
+}
+
+.lift .cardInfo,
+.lift .cardDescription,
+.lift .cardTags {
+  position: relative;
+  z-index: 1;
+}
+
+.lift .cardLink:hover .cardDescription,
+.lift .cardLink:hover .cardYear {
+  color: inherit;
+}
+
+.lift .cardLink:hover .cardYear {
+  opacity: 0.5;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .lift .curtain,
+  .lift .cardInfo,
+  .lift .cardDescription,
+  .lift .cardTags {
+    transition: transform 340ms cubic-bezier(0.3, 0, 0.1, 1);
+  }
+
+  .lift.opening .curtain {
+    transform: translateY(-101%);
+  }
+
+  .lift.opening .cardInfo,
+  .lift.opening .cardDescription,
+  .lift.opening .cardTags {
+    transform: translate(14px, calc(-1 * var(--shift, 0px)));
+  }
+
+  .lift.opening .thumbnailWrapLoaded {
+    border-color: var(--foreground);
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .lift:hover .curtain {
+    transform: translateY(calc(-1 * var(--shift, 0px) - 4px));
+  }
+
+  .lift.opening:hover .curtain {
+    transform: translateY(-101%);
+  }
+
+  .lift:hover .cardInfo,
+  .lift:hover .cardDescription,
+  .lift:hover .cardTags {
+    transform: translate(14px, calc(-1 * var(--shift, 0px)));
+  }
+
+  .lift:hover .thumbnailWrapLoaded {
+    border-color: var(--accent);
+  }
+
+  .lift:hover .cardName {
+    color: var(--accent);
+    opacity: 1;
+  }
+
+  .lift:hover .cardTag,
+  .lift.opening .cardTag {
+    background: var(--accent);
+    border-color: var(--accent);
+    color: var(--background);
+  }
+
+  .lift:hover .cardTag::after {
+    display: none;
+  }
+}

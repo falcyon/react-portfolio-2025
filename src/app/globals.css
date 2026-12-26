@@ -110,6 +110,61 @@ body {
   }
 }
 
+@media (prefers-reduced-motion: no-preference) {
+  /* From the Work stage: the square, already empty, grows until it is the page. Its text travels by itself. */
+  html[data-vt="stage"]::view-transition-old(root) {
+    animation: 180ms ease both vt-out;
+  }
+
+  html[data-vt="stage"]::view-transition-new(root) {
+    animation: 520ms ease 480ms both vt-in;
+  }
+
+  ::view-transition-old(vt-frame) {
+    transform-origin: center;
+    animation: 900ms cubic-bezier(0.4, 0, 0.2, 1) both vt-frame-grow;
+  }
+
+  /* The picture was half way up when the square began to grow. It goes on up, cut off at the square's top edge
+     (--vt-cut is how much of it was already above that edge). */
+  ::view-transition-old(vt-curtain) {
+    animation: 240ms cubic-bezier(0.2, 0.6, 0.3, 1) both vt-curtain-rise;
+  }
+
+  /* The name, description, year and tags set off then, and take their time to reach the page's header */
+  ::view-transition-group(.vt-travel) {
+    animation-duration: 2080ms;
+    animation-timing-function: cubic-bezier(0.45, 0, 0.15, 1);
+  }
+
+  ::view-transition-old(.vt-travel),
+  ::view-transition-new(.vt-travel) {
+    animation-duration: 2080ms;
+  }
+
+  /* The name keeps its shape, so it simply grows as it travels (the browser's own cross-fade, over the whole way).
+     The description is set on other lines in the header, so each of its two settings keeps its own proportions
+     inside the travelling box: the small one fades out and the large one fades in over the first half of the way. */
+  ::view-transition-old(vt-desc),
+  ::view-transition-new(vt-desc) {
+    object-fit: contain;
+    object-position: left top;
+  }
+
+  ::view-transition-old(vt-desc) {
+    animation: 1000ms ease both vt-out;
+  }
+
+  ::view-transition-new(vt-desc) {
+    animation: 1000ms ease both vt-in;
+  }
+}
+
+@keyframes vt-curtain-rise {
+  from { clip-path: inset(calc(var(--vt-cut, 0.5) * 100%) 0 0 0); }
+  to { clip-path: inset(100% 0 0 0); transform: translateY(calc((var(--vt-cut, 0.5) - 1) * 100%)); }
+}
+@keyframes vt-frame-grow { 10% { opacity: 1; } 65%, 100% { opacity: 0; } to { transform: scale(var(--vt-scale, 4)); } }
 @keyframes vt-out { to { opacity: 0; } }
 @keyframes vt-in { from { opacity: 0; } }
 @keyframes vt-out-fwd { to { transform: translateX(-100%); } }
