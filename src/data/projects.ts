@@ -575,7 +575,7 @@ export const projectsArray: Project[] = [
     "thumbnail": "/media/transitRoute/thumbnail.webp",
     "height": 1080,
     "width": 1080,
-    "year": 2017,
+    "year": 2016,
     "tags": [
       "Machine Learning",
       "Software",

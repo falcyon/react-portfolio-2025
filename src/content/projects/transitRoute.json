@@ -1,7 +1,7 @@
 {
   "name": "Transit Route Optimization",
   "slug": "transitRoute",
-  "year": 2017,
+  "year": 2016,
   "tags": [
     "Machine Learning",
     "Software",
@@ -20,7 +20,7 @@
           "type": "text",
           "size": "t2",
           "text": [
-            "The campus of IIT Bombay covers 600 acres and has more than 10,000 residents, served by a minibus system. This project, over four months in 2017, set out to make its route and timing more efficient.",
+            "The campus of IIT Bombay covers 600 acres and has more than 10,000 residents, served by a minibus system. This project, begun over four months in 2016 and taken further in 2017, set out to make its route and timing more efficient.",
             "This was my thesis project, and in the process I discovered a flaw in ant colony optimization."
           ]
         }
