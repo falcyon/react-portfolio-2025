@@ -11,10 +11,11 @@ import styles from "./ProjectsGrid.module.css";
 import cardStyles from "./Card.module.css";
 import CardName from "./CardName";
 import { GROUPS, HIDDEN_TAGS, TAG_ORDER } from "@/data/groups";
-import { transitionState, openFromStage, whenHalfUp } from "./PageTransitions";
+import { transitionState, openFromStage } from "./PageTransitions";
 
 const FLIP_DURATION = 450; // ms — matches --duration-slow
 const EXIT_DURATION = 620; // a card leaving after a filter change: it shrinks and fades first
+const LIFT_MS = 340;       // the picture lifting, as Card.module.css times it
 const LIFT_PAD = 14;       // the room kept around a card's text when it sits inside the square
 const TAG_DURATION = 320;   // a filter tag coming in or going out
 const MOVE_DURATION = 680; // then the cards that stay slide to their new places
@@ -106,10 +107,13 @@ function GridCard({
     if (!card || !wrap || !tagsEl) return;
     // measured from the layout, so it is right even while the text is on its way up or down
     card.style.setProperty("--shift", `${tagsEl.offsetTop + tagsEl.offsetHeight - wrap.offsetTop - wrap.offsetHeight + LIFT_PAD}px`);
+    // and how far to reach the top of the square, where they go when the card is opened
+    const info = card.querySelector<HTMLElement>(`.${cardStyles.cardInfo}`);
+    if (info) card.style.setProperty("--rise", `${info.offsetTop - wrap.offsetTop - LIFT_PAD}px`);
   };
 
-  // A click lifts the picture right off, and when it is half way up the square grows into the project page
-  // while the name, description, year and tags travel to its header
+  // A click lifts the picture right off while the name, description and tags rise to the top of the square.
+  // Once the picture is gone the square grows into the project page and the text travels on to its header
   const open = (e: React.MouseEvent) => {
     sessionStorage.setItem("navigated-from-landing", "true");
     window.umami?.track("project-click", { project: project.slug });
@@ -122,17 +126,15 @@ function GridCard({
     setOpening(true);
     const card = rootRef.current;
     const wrap = card?.querySelector("[data-vt-thumb]") ?? null;
-    const curtain = card?.querySelector("[data-curtain]") ?? null;
-    whenHalfUp(wrap, curtain, () => {
+    setTimeout(() => {
       openFromStage(go, {
         frame: wrap,
-        curtain,
         title: card?.querySelector(`.${cardStyles.cardName}`) ?? null,
         desc: card?.querySelector(`.${cardStyles.cardDescription}`) ?? null,
         year: card?.querySelector(`.${cardStyles.cardYear}`) ?? null,
         tags: [...(card?.querySelectorAll<HTMLElement>("[data-tag]") ?? [])].map((el): [string, Element] => [el.dataset.tag ?? "", el]),
       });
-    });
+    }, LIFT_MS + 20);
   };
   useVideoVisibility(videoRef, isVideo && canLoadMedia);
 

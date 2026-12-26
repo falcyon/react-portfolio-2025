@@ -17,7 +17,8 @@ export default function Nav() {
     <nav className={styles.nav} data-site-nav>
       <div className={styles.navInner}>
         <Link href="/" className={styles.logo}>
-          Leffin<span className={styles.logoDot} aria-hidden="true" />
+          {/* "L." at rest. The rest of the name slides in between the L and the dot on hover */}
+          L<span className={styles.logoRest}><span>effin</span></span><span className={styles.logoDot} aria-hidden="true" />
         </Link>
 
         <ul className={styles.links}>

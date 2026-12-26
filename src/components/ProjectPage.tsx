@@ -4,6 +4,7 @@ import styles from "./ProjectPage.module.css";
 import UnderConstruction from "./UnderConstruction";
 import CloseButton from "./CloseButton";
 import PagePreloader from "./PagePreloader";
+import SectionReveal from "./SectionReveal";
 import ResponsiveVideo from "./ResponsiveVideo";
 import ExternalIcon from "./ExternalIcon";
 import { HIDDEN_TAGS } from "@/data/groups";
@@ -76,7 +77,8 @@ export default function ProjectPage({ project, exhibitions }: ProjectProps) {
     return (
         <>
             <PagePreloader />
-            <div className={styles.projectPageDiv}>
+            <SectionReveal />
+            <div className={styles.projectPageDiv} data-reveal-root>
                 <CloseButton />
                 <div className={styles.projectHeader}>
                     <div className={styles.headerText}>
@@ -99,7 +101,7 @@ export default function ProjectPage({ project, exhibitions }: ProjectProps) {
                             ))}
                         </div>
                         {(project.interactiveUrl || sourceUrl) && (
-                            <div className={styles.projectLinks}>
+                            <div className={styles.projectLinks} data-reveal>
                                 {project.interactiveUrl && (
                                     <a
                                         href={project.interactiveUrl}
@@ -126,7 +128,7 @@ export default function ProjectPage({ project, exhibitions }: ProjectProps) {
                             { label: "Exhibited at", list: (exhibitions ?? []).filter((ex) => ex.kind !== "hackathon") },
                             { label: "Built at", list: (exhibitions ?? []).filter((ex) => ex.kind === "hackathon") },
                         ].map(({ label, list }) => list.length > 0 && (
-                            <div key={label} className={styles.exhibitions}>
+                            <div key={label} className={styles.exhibitions} data-reveal>
                                 <span className={styles.exhibitionsLabel}>{label}</span>
                                 {list.map((ex, i) => ex.href ? (
                                     <a
@@ -146,7 +148,7 @@ export default function ProjectPage({ project, exhibitions }: ProjectProps) {
                             </div>
                         ))}
                         {project.credits && project.credits.length > 0 && (
-                            <div className={styles.credits}>
+                            <div className={styles.credits} data-reveal>
                                 <span className={styles.creditsLabel}>Credits</span>
                                 {project.credits.map((credit, i) => (
                                     <a
@@ -167,7 +169,7 @@ export default function ProjectPage({ project, exhibitions }: ProjectProps) {
                 <div className={styles.contentContainer}>
                     {hasContent ? (
                         project.content?.map((sectionGroup, index) => (
-                            <div key={index} className={styles.sectionGroup} style={{ "--i": index } as React.CSSProperties}>
+                            <div key={index} className={styles.sectionGroup} data-reveal-group style={{ "--i": index } as React.CSSProperties}>
                                 {sectionGroup.sections.map((section, idx) => {
                                     switch (section.type) {
                                         case "text":

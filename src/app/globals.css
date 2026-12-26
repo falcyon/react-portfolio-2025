@@ -117,12 +117,12 @@ body {
   }
 
   html[data-vt="stage"]::view-transition-new(root) {
-    animation: 520ms ease 480ms both vt-in;
+    animation: 300ms ease 220ms both vt-in;
   }
 
   ::view-transition-old(vt-frame) {
     transform-origin: center;
-    animation: 900ms cubic-bezier(0.4, 0, 0.2, 1) both vt-frame-grow;
+    animation: 450ms cubic-bezier(0.4, 0, 0.2, 1) both vt-frame-grow;
   }
 
   /* The picture was half way up when the square began to grow. It goes on up, cut off at the square's top edge
@@ -133,13 +133,13 @@ body {
 
   /* The name, description, year and tags set off then, and take their time to reach the page's header */
   ::view-transition-group(.vt-travel) {
-    animation-duration: 2080ms;
+    animation-duration: 1040ms;
     animation-timing-function: cubic-bezier(0.45, 0, 0.15, 1);
   }
 
   ::view-transition-old(.vt-travel),
   ::view-transition-new(.vt-travel) {
-    animation-duration: 2080ms;
+    animation-duration: 1040ms;
   }
 
   /* The name keeps its shape, so it simply grows as it travels (the browser's own cross-fade, over the whole way).
@@ -152,11 +152,11 @@ body {
   }
 
   ::view-transition-old(vt-desc) {
-    animation: 1000ms ease both vt-out;
+    animation: 500ms ease both vt-out;
   }
 
   ::view-transition-new(vt-desc) {
-    animation: 1000ms ease both vt-in;
+    animation: 500ms ease both vt-in;
   }
 }
 

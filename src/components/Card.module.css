@@ -238,8 +238,9 @@
 }
 
 /* ── A Work card that opens like a curtain ─────────────────
-   Hovering lifts the picture, and the name, description and tags rise from under the square into it.
-   --shift (set by ProjectsGrid) is how far they rise. A click lifts the picture right off (.opening). */
+   Hovering lifts the picture, and the name, description and tags rise from under the square into it
+   (--shift, set by ProjectsGrid, is how far). A click lifts the picture right off and the text rises
+   to the top of the square (.opening, --rise) before the square grows into the project page. */
 .lift .thumbnailWrap {
   position: relative;
 }
@@ -256,10 +257,6 @@
   height: auto;
   background: var(--card-bg);
   border-bottom: 1.5px solid var(--foreground);
-}
-
-.lift .cardInfo {
-  justify-content: flex-start;
 }
 
 .lift .cardDescription,
@@ -286,39 +283,26 @@
 @media (prefers-reduced-motion: no-preference) {
   .lift .curtain,
   .lift .cardInfo,
+  .lift .cardYear,
   .lift .cardDescription,
   .lift .cardTags {
     transition: transform 340ms cubic-bezier(0.3, 0, 0.1, 1);
   }
 
-  .lift.opening .curtain {
-    transform: translateY(-101%);
-  }
-
-  .lift.opening .cardInfo,
-  .lift.opening .cardDescription,
-  .lift.opening .cardTags {
-    transform: translate(14px, calc(-1 * var(--shift, 0px)));
-  }
-
-  .lift.opening .thumbnailWrapLoaded {
-    border-color: var(--foreground);
-  }
-}
-
-@media (prefers-reduced-motion: no-preference) {
   .lift:hover .curtain {
     transform: translateY(calc(-1 * var(--shift, 0px) - 4px));
-  }
-
-  .lift.opening:hover .curtain {
-    transform: translateY(-101%);
   }
 
   .lift:hover .cardInfo,
   .lift:hover .cardDescription,
   .lift:hover .cardTags {
     transform: translate(14px, calc(-1 * var(--shift, 0px)));
+  }
+
+  /* the year stays at the right, and comes in from the edge so that it is inside the square too */
+  .lift:hover .cardYear,
+  .lift.opening .cardYear {
+    transform: translateX(-28px);
   }
 
   .lift:hover .thumbnailWrapLoaded {
@@ -339,5 +323,25 @@
 
   .lift:hover .cardTag::after {
     display: none;
+  }
+
+  /* opening comes last, so it holds while the pointer is still on the card */
+  .lift.opening .curtain {
+    transform: translateY(-101%);
+  }
+
+  .lift.opening .cardInfo,
+  .lift.opening .cardDescription,
+  .lift.opening .cardTags {
+    transform: translate(14px, calc(-1 * var(--rise, 0px)));
+  }
+
+  .lift.opening .thumbnailWrapLoaded {
+    border-color: var(--foreground);
+  }
+
+  .lift.opening .cardName {
+    color: var(--accent);
+    opacity: 1;
   }
 }
