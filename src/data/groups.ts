@@ -1,11 +1,12 @@
 // Work (/work) holds everything, in three groups that may overlap. Each group is a tag that only
 // marks the group, so those are the presets on Work and are not offered or shown as tags.
 // Each group is also a page of its own, /work/<slug>, sent with just its projects.
-// `word` is what Leffin is when he does that kind of work: the three words on Home and the CV.
+// `word` is what Leffin is when he does that kind of work: the three blocks on Home.
+// The order is the one Home and Work both use: Engineer, Designer, Artist.
 export const GROUPS: { label: string; tag: string; slug: string; word: string }[] = [
-  { label: "Design", tag: "Design", slug: "design", word: "Designer" },
   // Anything whose build is worth showing: code, hardware, calculation
   { label: "Engineering", tag: "Engineering", slug: "engineering", word: "Engineer" },
+  { label: "Design", tag: "Design", slug: "design", word: "Designer" },
   { label: "Art", tag: "Art", slug: "art", word: "Artist" },
 ];
 
