@@ -1,0 +1,111 @@
+/* The three words under the playground, each a door into Work */
+.doors {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 40px;
+  align-items: center;
+  padding: var(--space-xl) var(--page-px);
+  border-top: 1px solid var(--border-light);
+  max-width: var(--content-max-width);
+  margin-left: auto;
+  margin-right: auto;
+}
+
+.words {
+  font-family: var(--font-sans);
+  font-style: normal;
+  font-weight: 700;
+  font-size: clamp(1.6rem, 3.5vw, 2.8rem);
+  line-height: 1.1;
+  margin: 0;
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.word {
+  border: 1.5px solid var(--foreground);
+  padding: 4px 14px;
+  color: var(--foreground);
+  text-decoration: none;
+  transition: color 0.3s ease, border-color 0.3s ease, opacity 0.3s ease;
+}
+
+@media (hover: hover) {
+  .word:hover,
+  .word:focus-visible {
+    color: var(--accent);
+    border-color: var(--accent);
+  }
+
+  /* the other two step back while one is under the pointer */
+  .words:has(.word:hover) .word:not(:hover) {
+    opacity: 0.35;
+  }
+}
+
+/* One project from behind the door, shown while its word is under the pointer */
+.figure {
+  margin: 0;
+  width: 168px;
+  opacity: 0;
+  transition: opacity 0.3s ease;
+}
+
+.figureShown {
+  opacity: 1;
+}
+
+.plate {
+  position: relative;
+  width: 168px;
+  height: 168px;
+  border: 1.5px solid var(--foreground);
+  background: #fff;
+  overflow: hidden;
+}
+
+.film {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  opacity: 0;
+}
+
+.filmShown {
+  opacity: 1;
+}
+
+.caption {
+  font-family: var(--font-sans);
+  font-style: normal;
+  font-size: 0.7rem;
+  margin-top: 6px;
+  opacity: 0.6;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+@media (max-width: 700px) {
+  .doors {
+    grid-template-columns: 1fr;
+    padding: var(--space-lg) var(--page-px-mobile);
+  }
+
+  .words {
+    font-size: 1.4rem;
+    gap: 6px;
+  }
+
+  .word {
+    padding: 3px 10px;
+  }
+
+  /* nothing hovers on a phone */
+  .figure {
+    display: none;
+  }
+}

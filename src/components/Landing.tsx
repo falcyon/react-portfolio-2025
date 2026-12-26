@@ -2,8 +2,7 @@
 
 import PlaygroundHost from "./playground/PlaygroundHost";
 import NewsSection from "./NewsSection";
-import AboutIntro from "./AboutIntro";
-import FeaturedProjects from "./FeaturedProjects";
+import HomeDoors from "./HomeDoors";
 import ThumbnailPreloader from "./ThumbnailPreloader";
 import PagePreloader from "./PagePreloader";
 import { projectsArray } from "../data/projects";
@@ -15,9 +14,8 @@ export default function Landing() {
     <div className={styles.landingContainer}>
       <PagePreloader />
       <PlaygroundHost />
-      <AboutIntro />
+      <HomeDoors />
       <NewsSection items={newsItems} />
-      <FeaturedProjects projects={projectsArray} />
       <ThumbnailPreloader projects={projectsArray} />
     </div>
   );

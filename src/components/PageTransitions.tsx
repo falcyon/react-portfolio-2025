@@ -3,7 +3,7 @@
 import { useEffect, useLayoutEffect } from "react";
 import { usePathname, useRouter } from "next/navigation";
 import { quietFilms } from "./hooks";
-import { isWorkPath } from "@/data/groups";
+import { isWorkPath, doorName } from "@/data/groups";
 
 /*
  * Page changes as one surface changing, with the browser's View Transitions.
@@ -80,8 +80,28 @@ function setOrigin(card: Element | null) {
   root.style.setProperty("--vt-y", `${Math.round(y)}px`);
 }
 
+// A project may stand in several rows of the CV: the row it was opened from is the one it closes back to
 function cardOf(slug: string) {
-  return document.querySelector(`[data-vt-card][data-slug="${CSS.escape(slug)}"]`);
+  const sel = `[data-vt-card][data-slug="${CSS.escape(slug)}"]`;
+  const row = sessionStorage.getItem("vt-return-row");
+  return (row && document.querySelector(`${sel}[data-row="${CSS.escape(row)}"]`)) || document.querySelector(sel);
+}
+
+/**
+ * What is on more than one page travels between them. The three words (data-door): a word on Home, the group's
+ * button on Work, the word again on the CV. And the years (data-year): the year of a card in view on Work goes
+ * to that year's place on the CV's line, and back. Called on the old page and again on the new one.
+ */
+function nameShared() {
+  document.querySelectorAll<HTMLElement>("[data-door]").forEach((el) => travels(el, doorName(el.dataset.door ?? "")));
+  const seen = new Set<string>();
+  document.querySelectorAll<HTMLElement>("[data-year]").forEach((el) => {
+    const year = el.dataset.year ?? "";
+    const r = el.getBoundingClientRect();
+    if (seen.has(year) || !r.width || r.bottom < 0 || r.top > window.innerHeight) return;
+    seen.add(year);
+    travels(el, `vt-y-${year}`);
+  });
 }
 
 type TransitionDocument = Document & {
@@ -240,7 +260,7 @@ export default function PageTransitions() {
       } else {
         const a0 = NAV_ORDER.indexOf(section(from));
         const a1 = NAV_ORDER.indexOf(section(url.pathname));
-        runTransition(go, "page", { dir: a0 !== -1 && a1 !== -1 && a1 < a0 ? "back" : "fwd" });
+        runTransition(go, "page", { dir: a0 !== -1 && a1 !== -1 && a1 < a0 ? "back" : "fwd", before: nameShared, arrived: nameShared });
       }
     };
     document.addEventListener("click", onClick, true);

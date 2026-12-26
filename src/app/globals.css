@@ -79,6 +79,13 @@ body {
     animation-name: vt-in-back;
   }
 
+  /* A part that travels between these pages but has no counterpart on the other one leaves, or comes in,
+     with its page */
+  html[data-vt="page"]::view-transition-old(.vt-travel):only-child { animation: 600ms cubic-bezier(0.65, 0, 0.2, 1) both vt-leave-fwd; }
+  html[data-vt="page"]::view-transition-new(.vt-travel):only-child { animation: 600ms cubic-bezier(0.65, 0, 0.2, 1) both vt-enter-fwd; }
+  html[data-vt="page"][data-vt-dir="back"]::view-transition-old(.vt-travel):only-child { animation-name: vt-leave-back; }
+  html[data-vt="page"][data-vt-dir="back"]::view-transition-new(.vt-travel):only-child { animation-name: vt-enter-back; }
+
   /* Home, Work and About lie side by side: the whole page slides across by the width of the window */
   html[data-vt="page"]::view-transition-old(root),
   html[data-vt="page"]::view-transition-new(root) {
@@ -193,6 +200,10 @@ body {
 @keyframes vt-frame-open { to { transform: translate(-4px, -4px); width: calc(100vw + 8px); height: calc(100vh + 8px); } }
 @keyframes vt-out { to { opacity: 0; } }
 @keyframes vt-in { from { opacity: 0; } }
+@keyframes vt-leave-fwd { to { transform: translateX(-100vw); } }
+@keyframes vt-enter-fwd { from { transform: translateX(100vw); } }
+@keyframes vt-leave-back { to { transform: translateX(100vw); } }
+@keyframes vt-enter-back { from { transform: translateX(-100vw); } }
 @keyframes vt-out-fwd { to { transform: translateX(-100%); } }
 @keyframes vt-in-fwd { from { transform: translateX(100%); } }
 @keyframes vt-out-back { to { transform: translateX(100%); } }

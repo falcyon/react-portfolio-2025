@@ -7,11 +7,20 @@
     "education": [
       {
         "text": "MFA Design & Technology, Parsons",
-        "note": "Honors"
+        "note": "Honors",
+        "period": "2021 - 2023",
+        "kinds": [
+          "Design",
+          "Art"
+        ]
       },
       {
         "text": "B.Tech Aerospace, IIT Bombay",
-        "note": "Minor in Industrial Design"
+        "note": "Minor in Industrial Design",
+        "period": "2013 - 2017",
+        "kinds": [
+          "Engineering"
+        ]
       }
     ],
     "current": "VP, AI Design Product Lead, Citibank"
@@ -29,7 +38,10 @@
       "slug": "uniicode",
       "location": "Shenzhen, China",
       "year": "Jul 2026",
-      "href": "https://www.sgda.cc/news-event/news/news/94.html"
+      "href": "https://www.sgda.cc/news-event/news/news/94.html",
+      "kinds": [
+        "Art"
+      ]
     },
     {
       "venue": "PROMPT",
@@ -37,7 +49,10 @@
       "slug": "revengeForDino",
       "location": "Shenzhen, China",
       "year": "Jul 2026",
-      "href": "https://www.sgda.cc/news-event/news/news/94.html"
+      "href": "https://www.sgda.cc/news-event/news/news/94.html",
+      "kinds": [
+        "Art"
+      ]
     },
     {
       "venue": "Currents New Media Festival",
@@ -45,7 +60,10 @@
       "slug": "ephemera",
       "location": "Santa Fe, NM",
       "year": "Jun 2026",
-      "href": "https://currentsnewmedia.org"
+      "href": "https://currentsnewmedia.org",
+      "kinds": [
+        "Art"
+      ]
     },
     {
       "venue": "Anthropic × The Met Hackathon",
@@ -53,7 +71,10 @@
       "slug": "whoAreYouWearing",
       "location": "New York, NY",
       "year": "Apr 2026",
-      "kind": "hackathon"
+      "kind": "hackathon",
+      "kinds": [
+        "Engineering"
+      ]
     },
     {
       "venue": "NYCxDesign",
@@ -61,7 +82,10 @@
       "slug": "ephemera",
       "location": "New York, NY",
       "year": "May 2025",
-      "href": "https://web.archive.org/web/20250515222849/https://nycxdesign.org/event/what-comes-after-no-one-future-artifacts-for-a-final-generation/"
+      "href": "https://web.archive.org/web/20250515222849/https://nycxdesign.org/event/what-comes-after-no-one-future-artifacts-for-a-final-generation/",
+      "kinds": [
+        "Art"
+      ]
     },
     {
       "venue": "LUMA Festival",
@@ -69,7 +93,10 @@
       "slug": "andWordsWillEchoInMySoul",
       "location": "Binghamton, NY",
       "year": "Sep 2024",
-      "href": "https://lumafestival.com/feature/but-words-will-echo-in-my-soul/"
+      "href": "https://lumafestival.com/feature/but-words-will-echo-in-my-soul/",
+      "kinds": [
+        "Art"
+      ]
     },
     {
       "venue": "Parsons × LG AI Research",
@@ -77,7 +104,10 @@
       "slug": "andWordsWillEchoInMySoul",
       "location": "New York, NY",
       "year": "Dec 2023",
-      "href": "https://tnsadai.com/artistss"
+      "href": "https://tnsadai.com/artistss",
+      "kinds": [
+        "Art"
+      ]
     },
     {
       "venue": "Grace Exhibition Space",
@@ -85,7 +115,10 @@
       "slug": "palimpsest",
       "location": "New York, NY",
       "year": "Jun 2023",
-      "href": "https://pixelmouth.org/follow-the-machine"
+      "href": "https://pixelmouth.org/follow-the-machine",
+      "kinds": [
+        "Art"
+      ]
     },
     {
       "venue": "Entropy, Parsons MFA Thesis",
@@ -93,7 +126,10 @@
       "slug": "palimpsest",
       "location": "New York, NY",
       "year": "May 2023",
-      "href": "https://parsons.edu/dt-2023/palimpsest/"
+      "href": "https://parsons.edu/dt-2023/palimpsest/",
+      "kinds": [
+        "Art"
+      ]
     },
     {
       "venue": "AMT Moving Image Festival",
@@ -101,7 +137,10 @@
       "slug": "humanCondition",
       "location": "New York, NY",
       "year": "Apr 2023",
-      "href": "https://amtmovingimagefetival2023.webflow.io/"
+      "href": "https://amtmovingimagefetival2023.webflow.io/",
+      "kinds": [
+        "Art"
+      ]
     },
     {
       "venue": "MIT Reality Hack",
@@ -110,7 +149,10 @@
       "location": "Cambridge, MA",
       "year": "Jan 2023",
       "href": "https://www.realityhackatmit.com/",
-      "kind": "hackathon"
+      "kind": "hackathon",
+      "kinds": [
+        "Engineering"
+      ]
     },
     {
       "venue": "IBM Quantum Design Jam",
@@ -119,7 +161,11 @@
       "location": "New York, NY",
       "year": "Oct 2021",
       "href": "https://innovationcenter.newschool.edu/quantum-lab/",
-      "kind": "hackathon"
+      "kind": "hackathon",
+      "kinds": [
+        "Art",
+        "Engineering"
+      ]
     }
   ],
   "speaking": [
@@ -127,25 +173,37 @@
       "event": "MIT Reality Hack",
       "role": "Mentor, Hardware Track",
       "year": "Jan 2024",
-      "href": "https://www.realityhackatmit.com/"
+      "href": "https://www.realityhackatmit.com/",
+      "kinds": [
+        "Engineering"
+      ]
     },
     {
       "event": "Parsons School of Design",
       "role": "Guest Lecturer, BFA Design & Technology",
       "year": "Nov 2023",
-      "href": "https://www.newschool.edu/parsons/"
+      "href": "https://www.newschool.edu/parsons/",
+      "kinds": [
+        "Design"
+      ]
     },
     {
       "event": "The New School × IBM Quantum",
       "role": "Speaker & Mentor, Quantum Design Jam",
       "year": "Oct 2023",
-      "href": "https://innovationcenter.newschool.edu/speakers-and-mentors/"
+      "href": "https://innovationcenter.newschool.edu/speakers-and-mentors/",
+      "kinds": [
+        "Engineering"
+      ]
     },
     {
       "event": "The New School × IBM Quantum",
       "role": "Mentor, Quantum Design Jam",
       "year": "Oct 2022",
-      "href": "https://innovationcenter.newschool.edu/quantum-lab/"
+      "href": "https://innovationcenter.newschool.edu/quantum-lab/",
+      "kinds": [
+        "Engineering"
+      ]
     }
   ],
   "press": [
@@ -241,49 +299,75 @@
       "title": "Creative Technologist",
       "description": "Interactive installations and immersive experiences",
       "company": "leff.in",
-      "period": "2021 - Present"
+      "period": "2021 - Present",
+      "kinds": [
+        "Art",
+        "Engineering"
+      ]
     },
     {
       "title": "VP, AI Design Product Lead",
       "description": "Building a design operating system",
       "company": "Citibank",
-      "period": "2026 - Present"
+      "period": "2026 - Present",
+      "kinds": [
+        "Design"
+      ]
     },
     {
       "title": "VP, Experience Design Lead",
       "description": "Designed new interaction patterns for AI",
       "company": "Citibank",
-      "period": "2024 - 2026"
+      "period": "2024 - 2026",
+      "kinds": [
+        "Design"
+      ]
     },
     {
       "title": "Product Manager",
       "description": "0-to-1 launch of B2B product, and innovation projects",
       "company": "Elements Connect",
-      "period": "2023 - 2024"
+      "period": "2023 - 2024",
+      "kinds": [
+        "Design"
+      ]
     },
     {
       "title": "Brand and Editorial Designer",
       "description": "Brand identity systems and visual design for startups",
       "company": "Freelance",
-      "period": "2023"
+      "period": "2023",
+      "kinds": [
+        "Design"
+      ]
     },
     {
       "title": "Graduate Research and Teaching Assistant",
       "description": "AI and interactive design research",
       "company": "Parsons School of Design",
-      "period": "2021 - 2023"
+      "period": "2021 - 2023",
+      "kinds": [
+        "Design",
+        "Engineering"
+      ]
     },
     {
       "title": "Data Scientist",
       "description": "AI, Automation, and web accessibility",
       "company": "Citibank",
-      "period": "2016 - 2021"
+      "period": "2016 - 2021",
+      "kinds": [
+        "Engineering"
+      ]
     },
     {
       "title": "Engineering Intern",
       "description": "MAV to harness high-altitude wind energy",
       "company": "Jetstream Electric",
-      "period": "2015"
+      "period": "2015",
+      "kinds": [
+        "Engineering"
+      ]
     }
   ]
 }

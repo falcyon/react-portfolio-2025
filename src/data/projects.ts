@@ -51,7 +51,7 @@ export const projectsArray: Project[] = [
     "tags": [
       "Gen AI",
       "Machine Learning",
-      "Creative Technology",
+      "Creative Tech",
       "Physical",
       "Art",
       "Engineering"
@@ -73,7 +73,7 @@ export const projectsArray: Project[] = [
     "tags": [
       "Gen AI",
       "Software",
-      "Creative Technology",
+      "Creative Tech",
       "Interactive",
       "Engineering"
     ],
@@ -94,7 +94,7 @@ export const projectsArray: Project[] = [
       "Gen AI",
       "Machine Learning",
       "Software",
-      "Creative Technology",
+      "Creative Tech",
       "Interactive",
       "Installation",
       "Engineering"
@@ -129,7 +129,7 @@ export const projectsArray: Project[] = [
     "width": 1080,
     "year": 2025,
     "tags": [
-      "Creative Technology",
+      "Creative Tech",
       "Installation",
       "Physical Computing",
       "Art",
@@ -185,7 +185,7 @@ export const projectsArray: Project[] = [
     "year": 2024,
     "tags": [
       "Machine Learning",
-      "Creative Technology",
+      "Creative Tech",
       "Interactive",
       "Installation",
       "Art"
@@ -205,7 +205,7 @@ export const projectsArray: Project[] = [
     "year": 2023,
     "tags": [
       "Machine Learning",
-      "Creative Technology",
+      "Creative Tech",
       "Installation",
       "Physical Computing",
       "Performance",
@@ -243,7 +243,7 @@ export const projectsArray: Project[] = [
     "width": 1080,
     "year": 2023,
     "tags": [
-      "Creative Technology",
+      "Creative Tech",
       "Interactive",
       "Engineering"
     ],
@@ -276,7 +276,7 @@ export const projectsArray: Project[] = [
     "year": 2022,
     "tags": [
       "Machine Learning",
-      "Creative Technology",
+      "Creative Tech",
       "Physical",
       "Art"
     ],
@@ -293,7 +293,7 @@ export const projectsArray: Project[] = [
     "width": 720,
     "year": 2022,
     "tags": [
-      "Creative Technology",
+      "Creative Tech",
       "Interactive",
       "Installation",
       "Art"
@@ -346,7 +346,7 @@ export const projectsArray: Project[] = [
     "year": 2021,
     "tags": [
       "Machine Learning",
-      "Creative Technology",
+      "Creative Tech",
       "Interactive",
       "Installation",
       "Art",
@@ -367,7 +367,7 @@ export const projectsArray: Project[] = [
     "year": 2021,
     "tags": [
       "Machine Learning",
-      "Creative Technology",
+      "Creative Tech",
       "Performance",
       "Art"
     ],
@@ -385,7 +385,7 @@ export const projectsArray: Project[] = [
     "year": 2021,
     "tags": [
       "Machine Learning",
-      "Creative Technology",
+      "Creative Tech",
       "Art"
     ],
     "size": "2x1",
@@ -420,7 +420,7 @@ export const projectsArray: Project[] = [
     "year": 2021,
     "tags": [
       "Machine Learning",
-      "Creative Technology",
+      "Creative Tech",
       "Interactive",
       "Installation",
       "Art"
@@ -440,7 +440,7 @@ export const projectsArray: Project[] = [
     "year": 2021,
     "tags": [
       "Machine Learning",
-      "Creative Technology",
+      "Creative Tech",
       "Interactive",
       "Installation",
       "Art"
@@ -494,7 +494,7 @@ export const projectsArray: Project[] = [
     "year": 2021,
     "tags": [
       "Research",
-      "Creative Technology",
+      "Creative Tech",
       "Art"
     ],
     "size": "1x1",

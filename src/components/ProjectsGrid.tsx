@@ -11,7 +11,7 @@ import { loadedMedia, requestLoad, cancelLoad, signalLoaded } from "./mediaLoadS
 import styles from "./ProjectsGrid.module.css";
 import cardStyles from "./Card.module.css";
 import CardName from "./CardName";
-import { GROUPS, HIDDEN_TAGS, TAG_ORDER, workPath, groupFromPath, isWorkPath } from "@/data/groups";
+import { GROUPS, HIDDEN_TAGS, TAG_ORDER, TAG_ALIASES, workPath, groupFromPath, isWorkPath } from "@/data/groups";
 import { transitionState, openFromStage } from "./PageTransitions";
 
 const FLIP_DURATION = 450; // ms — matches --duration-slow
@@ -230,7 +230,7 @@ export function GridCard({
       </div>
       <div className={cardStyles.cardInfo}>
         <CardName name={project.name} />
-        <span className={cardStyles.cardYear} data-vt-year>{project.year}</span>
+        <span className={cardStyles.cardYear} data-vt-year data-year={project.year}>{project.year}</span>
       </div>
       <p className={cardStyles.cardDescription} data-vt-desc>{project.description}</p>
     </>
@@ -291,7 +291,7 @@ export function GridCard({
 type Filter = { group: string | null; tags: Set<string> };
 
 function tagsFrom(search: string) {
-  const tags = new Set((new URLSearchParams(search).get("tags") ?? "").split(",").filter(Boolean));
+  const tags = new Set((new URLSearchParams(search).get("tags") ?? "").split(",").filter(Boolean).map((t) => TAG_ALIASES[t] ?? t));
   HIDDEN_TAGS.forEach((t) => tags.delete(t));
   return tags;
 }
@@ -702,6 +702,7 @@ export default function ProjectsGrid({
               {PRESETS.map((preset) => (
                 <button
                   key={preset.label}
+                  data-door={preset.group ?? undefined}
                   className={`${styles.presetBtn} ${activePreset === preset.label ? styles.presetActive : ""}`}
                   onClick={() => applyPreset(preset)}
                 >
