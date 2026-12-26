@@ -249,7 +249,7 @@ export const projectsArray: Project[] = [
       "Design"
     ],
     "size": "1x1",
-    "description": "A marketing website for a sustainability company where leaves fall as you scroll and everything breathes with the viewport",
+    "description": "A marketing website for a sustainability company",
     "featured": false
   },
   {
@@ -284,7 +284,7 @@ export const projectsArray: Project[] = [
     ],
     "size": "2x1",
     "position": 1,
-    "description": "A collaboration with IBM Quantum & TouchDesigner to create an interactive installation exploring quantum concepts",
+    "description": "A collaboration with IBM and TouchDesigner to create an interactive installation exploring quantum concepts",
     "featured": false
   },
   {
@@ -542,7 +542,7 @@ export const projectsArray: Project[] = [
     ],
     "size": "1x1",
     "position": 4,
-    "description": "An MAV for military use",
+    "description": "A small drone with a novel flight mechanism, designed for tight turns indoors",
     "featured": false
   },
   {

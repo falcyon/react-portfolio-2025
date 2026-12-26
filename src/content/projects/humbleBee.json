@@ -8,7 +8,7 @@
     "Physical Computing",
     "Creative Technology"
   ],
-  "description": "An MAV for military use",
+  "description": "A small drone with a novel flight mechanism, designed for tight turns indoors",
   "thumbnail": "/media/humbleBee/humblebee_sq.webp",
   "thumbnailWidth": 1500,
   "thumbnailHeight": 1500,
