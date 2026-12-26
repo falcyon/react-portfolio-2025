@@ -87,19 +87,21 @@ body {
   html[data-vt="page"][data-vt-dir="back"]::view-transition-new(.vt-travel):only-child { animation-name: vt-enter-back; }
 
   /* From Work back to Home the three group buttons drop out of the window, one after another, each turning its own
-     way as it goes (PageTransitions names them vt-drop-0, 1 and 2) */
+     way as it goes (PageTransitions names them vt-drop-0, 1 and 2). They fall as things fall on Home: from rest,
+     gathering speed, at about the pull Home's scene has (630 px a second, every second), which takes them the
+     height of a window in about a second and a half. */
   html[data-vt="page"]::view-transition-old(.vt-drop) {
-    animation: 560ms cubic-bezier(0.55, 0, 1, 0.7) both vt-drop-a;
+    animation: 1500ms cubic-bezier(0.33, 0, 0.67, 0.33) both vt-drop-a;
   }
 
   html[data-vt="page"]::view-transition-old(vt-drop-1) {
     animation-name: vt-drop-b;
-    animation-delay: 80ms;
+    animation-delay: 130ms;
   }
 
   html[data-vt="page"]::view-transition-old(vt-drop-2) {
     animation-name: vt-drop-c;
-    animation-delay: 160ms;
+    animation-delay: 260ms;
   }
 
   /* Home, Work and About lie side by side: the whole page slides across by the width of the window */
