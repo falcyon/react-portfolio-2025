@@ -51,6 +51,39 @@
 .word[data-door="Design"] { animation: doorWord2 10s ease-in-out infinite; }
 .says[data-says="Design"] { animation: doorSays2 10s ease-in-out infinite; }
 
+/* The full stop takes the other colour: red while its word is black, black while its word is red */
+.dot {
+  color: var(--accent);
+}
+
+.word[data-door="Art"] .dot { animation: doorDot0 10s ease-in-out infinite; }
+.word[data-door="Engineering"] .dot { animation: doorDot1 10s ease-in-out infinite; }
+.word[data-door="Design"] .dot { animation: doorDot2 10s ease-in-out infinite; }
+
+@keyframes doorDot0 {
+  0%, 21% { color: var(--accent); }
+  25%, 46% { color: var(--foreground); }
+  50%, 71% { color: var(--accent); }
+  75%, 96% { color: var(--accent); }
+  100% { color: var(--accent); }
+}
+
+@keyframes doorDot1 {
+  0%, 21% { color: var(--accent); }
+  25%, 46% { color: var(--accent); }
+  50%, 71% { color: var(--foreground); }
+  75%, 96% { color: var(--accent); }
+  100% { color: var(--accent); }
+}
+
+@keyframes doorDot2 {
+  0%, 21% { color: var(--accent); }
+  25%, 46% { color: var(--accent); }
+  50%, 71% { color: var(--accent); }
+  75%, 96% { color: var(--foreground); }
+  100% { color: var(--accent); }
+}
+
 @keyframes doorWord0 {
   0%, 21% { color: inherit; border-color: var(--foreground); opacity: 1; }
   25%, 46% { color: var(--accent); border-color: var(--accent); opacity: 1; }
@@ -116,6 +149,17 @@
     opacity: 1;
   }
 
+  .doors:has(.word:hover) .dot,
+  .doors:has(.word:focus-visible) .dot {
+    animation: none;
+    color: var(--accent);
+  }
+
+  .doors .word:hover .dot,
+  .doors .word:focus-visible .dot {
+    color: var(--foreground);
+  }
+
   .doors:has(.word[data-door="Art"]:hover) .says[data-says="Art"],
   .doors:has(.word[data-door="Art"]:focus-visible) .says[data-says="Art"] {
     color: var(--accent);
@@ -138,7 +182,8 @@
 
 @media (prefers-reduced-motion: reduce) {
   .word,
-  .says {
+  .says,
+  .dot {
     animation: none !important;
   }
 }

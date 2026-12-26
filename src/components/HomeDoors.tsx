@@ -55,7 +55,7 @@ export default function HomeDoors() {
             onFocus={() => setShown(i)}
             onBlur={() => setShown(null)}
           >
-            {d.group.word}.
+            {d.group.word}<span className={styles.dot}>.</span>
           </Link>
         ))}
       </p>
