@@ -34,7 +34,8 @@ export const projectsArray: Project[] = [
       "AI/ML",
       "Digital",
       "Software",
-      "Design"
+      "Design",
+      "Creative Technology"
     ],
     "size": "1x1",
     "description": "A workspace where a person and an AI agent share one screen",

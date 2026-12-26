@@ -75,9 +75,9 @@ function revealTotalMs(count: number, duration: number, maxStepMs = 20): number 
 
 
 // "All" plus the groups. A group is a page of its own (/work/<group>), the tags under it are kept as ?tags=
-const PRESETS: { label: string; group: string | null }[] = [
+const PRESETS: { label: string; group: string | null; unlisted?: boolean }[] = [
   { label: "All", group: null },
-  ...GROUPS.map((g) => ({ label: g.label, group: g.tag })),
+  ...GROUPS.map((g) => ({ label: g.label, group: g.tag, unlisted: g.unlisted })),
 ];
 
 /** A project's card, on Work and under Selected Work on home: the picture lifts on hover, and a click opens the project out of it. */
@@ -698,7 +698,7 @@ export default function ProjectsGrid({
         {presets && (
           <div className={styles.presetsRow}>
             <div className={styles.presets}>
-              {PRESETS.map((preset) => (
+              {PRESETS.filter((p) => !p.unlisted || p.group === activeGroup).map((preset) => (
                 <button
                   key={preset.label}
                   className={`${styles.presetBtn} ${activePreset === preset.label ? styles.presetActive : ""}`}

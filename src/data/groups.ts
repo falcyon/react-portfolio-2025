@@ -1,10 +1,12 @@
 // Work (/work) holds everything, in four groups that may overlap. Each group is a tag that only
 // marks the group, so those are the presets on Work and are not offered or shown as tags.
 // Each group is also a page of its own, /work/<slug>, sent with just its projects.
-export const GROUPS: { label: string; tag: string; slug: string }[] = [
+export const GROUPS: { label: string; tag: string; slug: string; unlisted?: boolean }[] = [
   { label: "Design", tag: "Design", slug: "design" },
   // Software that was written and shipped, and that people use. Narrower than the Digital tag, which is any work on a screen.
-  { label: "Software", tag: "Software", slug: "software" },
+  // Its page is a link to send (every project in it is also in Design or Creative Technology), so it has no
+  // button on Work. On its own page the button is shown, so the page says what it is.
+  { label: "Software", tag: "Software", slug: "software", unlisted: true },
   { label: "Creative Technology", tag: "Creative Technology", slug: "creative-technology" },
   { label: "Art", tag: "Art", slug: "art" },
 ];
