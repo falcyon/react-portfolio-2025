@@ -96,7 +96,8 @@
   color: var(--foreground);
   text-decoration: none;
   white-space: nowrap;
-  background-color: var(--background);
+  /* white, a shade lighter than the page, as the buttons on Work are */
+  background-color: #fff;
   border: 1.5px solid var(--foreground);
   padding: 0.12em 0.4em;
   user-select: none;

@@ -179,7 +179,7 @@ export default function HomeHang() {
     import("planck").then((planck) => {
       if (cancelled || !containerRef.current) return;
 
-      const { World, Vec2, Box, Edge, RevoluteJoint, RopeJoint } = planck;
+      const { World, Vec2, Box, RevoluteJoint, RopeJoint } = planck;
       const cw = containerSize.w;
       const ch = containerSize.h;
 
@@ -214,27 +214,31 @@ export default function HomeHang() {
       // Create world with gravity
       const world = World(Vec2(0, 21));
 
-      // Floor (raised FLOOR_INSET px from bottom)
+      // Four walls round the window: the ground, the two sides and the top. Each is thick, so that nothing flung hard
+      // goes clean through it, and each lets things in but not out. A body that starts outside (a letter let go from
+      // out at the side, a block coming down from above) passes the walls until its middle is inside the window. From
+      // then on it has come in, and the walls stop it for good. (See also "kept in" in the loop below.)
       const floorY = ch - FLOOR_INSET;
-      const floorBody = world.createBody();
-      floorBody.createFixture(
-        Edge(Vec2(toM(-60), toM(floorY)), Vec2(toM(cw + 60), toM(floorY))),
-        { friction: 0.6 }
-      );
-
-      // Left wall
-      const leftBody = world.createBody();
-      leftBody.createFixture(
-        Edge(Vec2(0, toM(-ch)), Vec2(0, toM(ch * 2))),
-        { friction: 0.3 }
-      );
-
-      // Right wall
-      const rightBody = world.createBody();
-      rightBody.createFixture(
-        Edge(Vec2(toM(cw), toM(-ch)), Vec2(toM(cw), toM(ch * 2))),
-        { friction: 0.3 }
-      );
+      const THICK = 400;
+      const wall = (side: string, x0: number, y0: number, x1: number, y1: number) => {
+        world.createBody().createFixture(
+          Box(toM((x1 - x0) / 2), toM((y1 - y0) / 2), Vec2(toM((x0 + x1) / 2), toM((y0 + y1) / 2)), 0),
+          { friction: side === "ground" ? 0.6 : 0.3, userData: side }
+        );
+      };
+      wall("ground", -THICK, floorY, cw + THICK, floorY + THICK);
+      wall("left", -THICK, -ch, 0, floorY);
+      wall("right", cw, -ch, cw + THICK, floorY);
+      wall("top", -THICK, -THICK, cw + THICK, 0);
+      world.on("pre-solve", (contact) => {
+        const a = contact.getFixtureA(), b = contact.getFixtureB();
+        const side = (typeof a.getUserData() === "string" ? a.getUserData() : b.getUserData()) as string | undefined;
+        if (typeof side !== "string") return;
+        const body = (a.getUserData() === side ? b : a).getBody();
+        if (!cameIn.has(body)) contact.setEnabled(false);
+      });
+      // the bodies that have come in
+      const cameIn = new Set<Body>();
 
       // --- Hanging letters on their strings ---
       const nameW = WORDMARK_W * unit;
@@ -498,6 +502,21 @@ export default function HomeHang() {
         while (accumulator >= timeStep) {
           world.step(timeStep, 12, 10);
           accumulator -= timeStep;
+        }
+
+        // Kept in: the pointer can press a body into a wall with any force, which a wall alone does not withstand.
+        // So a letter or block that has come in is never left with its middle outside the window: it is put back on
+        // the edge it was forced over, and loses the speed that was carrying it out.
+        for (const id in bodies) {
+          const body = bodies[id];
+          const at = body.getPosition();
+          const x = toPx(at.x), y = toPx(at.y);
+          const inside = x > 0 && x < cw && y > 0 && y < floorY;
+          if (!cameIn.has(body)) { if (inside) cameIn.add(body); continue; }
+          if (inside) continue;
+          const v = body.getLinearVelocity();
+          body.setPosition(Vec2(toM(Math.max(1, Math.min(cw - 1, x))), toM(Math.max(1, Math.min(floorY - 1, y)))));
+          body.setLinearVelocity(Vec2(x <= 0 ? Math.max(0, v.x) : x >= cw ? Math.min(0, v.x) : v.x, y <= 0 ? Math.max(0, v.y) : y >= floorY ? Math.min(0, v.y) : v.y));
         }
 
         // Sync letters
