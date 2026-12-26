@@ -42,7 +42,7 @@ const STRING_LINKS = 10;
 // Collision groups: a string is only touched by the cursor
 const CAT_CURSOR = 0x0002;
 const CAT_STRING = 0x0004;
-// The lines of the three sentences are ledges that only the blocks land on (the letters swing past them)
+// The three sentences together are a ledge that only the blocks land on (the letters swing past it)
 const CAT_BLOCK = 0x0100;
 const CAT_LEDGE = 0x0010;
 
@@ -239,8 +239,9 @@ export default function HomeHang() {
         under.style.top = `${beside ? hangPx + (WORDMARK_H * unit - under.offsetHeight) / 2 : hangPx + WORDMARK_H * unit + blockH + Math.max(18, ch * 0.04)}px`;
       }
 
-      // The text is what the blocks land on, and nothing wider or taller than the text: every line of every sentence
-      // is a ledge of its own, a body that does not move, as long as the words on that line and as tall as its letters
+      // The text is what the blocks land on: one ledge, a body that does not move, from the top of the first line to
+      // the foot of the last, and exactly as wide as the words. (A sentence's own box is wider than its two lines,
+      // which left the blocks lying on nothing past the end of the text, so the lines themselves are measured.)
       const box = containerRef.current!.getBoundingClientRect();
       const lines: { x: number; y: number; w: number; h: number }[] = [];
       for (const p of saysRefs.current) {
@@ -254,11 +255,11 @@ export default function HomeHang() {
           else lines.push({ x: r.left - box.left, y: r.top - box.top, w: r.width, h: r.height });
         }
       }
-      for (const l of lines) {
-        // a line's box is taller than its letters: the ledge starts where the tall letters start and ends at the foot of the line
-        const top = l.y + l.h * 0.1, bottom = l.y + l.h * 0.86;
-        world.createBody({ type: "static", position: Vec2(toM(l.x + l.w / 2), toM((top + bottom) / 2)) })
-          .createFixture(Box(toM(l.w / 2), toM((bottom - top) / 2)), { friction: 0.8, filterCategoryBits: CAT_LEDGE, filterMaskBits: CAT_BLOCK });
+      if (lines.length) {
+        const left = Math.min(...lines.map((l) => l.x)), right = Math.max(...lines.map((l) => l.x + l.w));
+        const top = Math.min(...lines.map((l) => l.y)), bottom = Math.max(...lines.map((l) => l.y + l.h));
+        world.createBody({ type: "static", position: Vec2(toM((left + right) / 2), toM((top + bottom) / 2)) })
+          .createFixture(Box(toM((right - left) / 2), toM((bottom - top) / 2)), { friction: 0.8, filterCategoryBits: CAT_LEDGE, filterMaskBits: CAT_BLOCK });
       }
       const textLeft = lines.length ? Math.min(...lines.map((l) => l.x)) : cw / 2;
 
