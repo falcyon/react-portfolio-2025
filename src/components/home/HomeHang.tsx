@@ -272,8 +272,10 @@ export default function HomeHang() {
       };
       drawBox(nameBoxRef.current, startX, hangPx, nameW, WORDMARK_H * unit);
       if (lines.length) {
-        const left = Math.min(...lines.map((l) => l.x)), right = Math.max(...lines.map((l) => l.x + l.w));
-        const top = Math.min(...lines.map((l) => l.y)), bottom = Math.max(...lines.map((l) => l.y + l.h));
+        // (a hair wider and taller than the words on every side: fitted exactly, it looked too tight)
+        const pad = 3;
+        const left = Math.min(...lines.map((l) => l.x)) - pad, right = Math.max(...lines.map((l) => l.x + l.w)) + pad;
+        const top = Math.min(...lines.map((l) => l.y)) - pad, bottom = Math.max(...lines.map((l) => l.y + l.h)) + pad;
         drawBox(textBoxRef.current, left, top, right - left, bottom - top);
         world.createBody({ type: "static", position: Vec2(toM((left + right) / 2), toM((top + bottom) / 2)) })
           .createFixture(Box(toM((right - left) / 2), toM((bottom - top) / 2)), { friction: 0.8, filterCategoryBits: CAT_LEDGE, filterMaskBits: CAT_BLOCK });
@@ -403,7 +405,7 @@ export default function HomeHang() {
           // from above the window. On a narrow window the name hangs over the sentences, so there the block is let go
           // just under the name, clear of the letters
           // (never so far right that it would come down past the end of the text and miss it)
-          position: Vec2(toM(Math.min(textRight - size.w * 0.62, textLeft + size.w / 2 + 2 + [0, 0.62, 1.85][n] * size.w)), toM(beside ? -size.h : hangPx + WORDMARK_H * unit + size.h * 0.2)),
+          position: Vec2(toM(Math.min(textRight - size.w * 0.55, textLeft + size.w / 2 + 2 + [0, 0.62, 2.05][n] * size.w)), toM(beside ? -size.h : hangPx + WORDMARK_H * unit + size.h * 0.2)),
           angle: lean,
           linearDamping: 0.3,
           angularDamping: 0.6,
