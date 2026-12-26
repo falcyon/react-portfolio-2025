@@ -23,15 +23,15 @@ type Bar = [number, number, number, number, number?];
 const stem = (x: number): Bar => [x, 0, 3, 15];
 const arm = (x: number, y: number): Bar => [x, y, 9, 3];
 // ties: where a string holds the letter, on the ink of its top edge. One string sits above the letter's
-// centre of mass so the letter hangs straight. The N is held by one too, where its slope begins at the top left,
-// which is off its centre, so the N hangs a little tilted.
+// centre of mass so the letter hangs straight. The N is held by two, where its slope begins at the top left and
+// at its top right, so that it hangs level.
 const LETTERS: { id: string; left: number; right: number; bars: Bar[]; ties: [number, number][] }[] = [
   { id: "L", left: 0, right: 9, bars: [stem(0), arm(0, 12)], ties: [[2.625, 0]] },
   { id: "E", left: 11, right: 20, bars: [stem(11), arm(11, 0), arm(11, 6), arm(11, 12)], ties: [[14.43, 0]] },
   { id: "F1", left: 22, right: 31, bars: [stem(22), arm(22, 0), arm(22, 6)], ties: [[25.14, 0]] },
   { id: "F2", left: 33, right: 42, bars: [stem(33), arm(33, 0), arm(33, 6)], ties: [[36.14, 0]] },
   { id: "I", left: 44, right: 47, bars: [stem(44)], ties: [[45.5, 0]] },
-  { id: "N", left: 49, right: 61, bars: [stem(49), stem(58), [47.1, 6, 15.84, 3, 57.55]], ties: [[51, 0]] },
+  { id: "N", left: 49, right: 61, bars: [stem(49), stem(58), [47.1, 6, 15.84, 3, 57.55]], ties: [[51, 0], [60.5, 0]] },
 ];
 const STRINGS = LETTERS.flatMap((l) => l.ties.map((_, i) => `${l.id}-${i}`));
 const WORDMARK_W = 61;
