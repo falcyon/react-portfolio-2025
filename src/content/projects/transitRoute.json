@@ -1,7 +1,7 @@
 {
   "name": "Transit Route Optimization",
   "slug": "transitRoute",
-  "year": 2016,
+  "year": 2017,
   "tags": [
     "Machine Learning",
     "Software",
@@ -20,7 +20,7 @@
           "type": "text",
           "size": "t2",
           "text": [
-            "The campus of IIT Bombay covers 600 acres and has more than 10,000 residents, served by a minibus system. This project, over four months in 2016, set out to make its route and timing more efficient.",
+            "The campus of IIT Bombay covers 600 acres and has more than 10,000 residents, served by a minibus system. This project, over four months in 2017, set out to make its route and timing more efficient.",
             "This was my thesis project, and in the process I discovered a flaw in ant colony optimization."
           ]
         }
@@ -44,6 +44,7 @@
           "size": "t",
           "text": [
             "The buses are fondly called tum-tums. There were 17 stops, 14 buses, 32 drivers, and a quota of 60 km for each driver in a shift.",
+            "On the map each circle is a stop, and its width is the number of people expected to board there. The model had to account for how many people there are as well as how far apart the stops lie.",
             "The project had two parts. Route optimization would make a fixed timetable from the best route and timings. Disturbance optimization would manage the route and the buses in real time, around closed roads, breakdowns and changes in the students' schedule."
           ]
         },
@@ -87,28 +88,10 @@
           "alt": "An ant at a point where three roads leave. The thickest road is marked most pheromone, the next less, and the thinnest least"
         },
         {
-          "type": "image",
-          "size": "t",
-          "src": "/media/transitRoute/network.webp",
-          "width": 1622,
-          "height": 1420,
-          "alt": "A small network of dashed roads joining filled dots, marked stop, and hollow dots, marked junction"
-        }
-      ]
-    },
-    {
-      "sections": [
-        {
           "type": "text",
           "size": "t",
           "text": [
-            "The thing to optimize was the wait at the stops. The function took the length of each road and the speed on it, where a speed of zero meant the road was closed. Junctions, where roads meet without a stop, were added as a second kind of node."
-          ]
-        },
-        {
-          "type": "text",
-          "size": "t",
-          "text": [
+            "The thing to optimize was the wait at the stops. The function took the length of each road and the speed on it, where a speed of zero meant the road was closed. Junctions, where roads meet without a stop, were added as a second kind of node.",
             "A bus might need to go back to a stop to pick up more people. Traditional ant colony optimization does not let an ant double back on its path, so I modelled one that could visit the same point twice."
           ]
         }
@@ -136,8 +119,16 @@
           ]
         },
         {
+          "type": "video",
+          "size": "t",
+          "src": "/media/transitRoute/collapse_campus.mp4",
+          "width": 720,
+          "height": 816,
+          "alt": "The campus drawn as a network of blue roads on white. Filled dots are the 17 stops, larger where more people board, and hollow dots are junctions. The roads round one block in the middle grow thicker and darker while every other road fades"
+        },
+        {
           "type": "image",
-          "size": "t2",
+          "size": "t",
           "src": "/media/transitRoute/run.webp",
           "width": 1228,
           "height": 678,
@@ -192,16 +183,14 @@
           "text": [
             "Ant colony optimization is modelled on real ants, so I went back to how they deal with this. To my surprise, they have the same problem.",
             "Army ants are almost blind and follow the trail of the ants ahead. When some double back on their own trail they form an ant mill, or death spiral, and walk it until the colony dies of exhaustion.",
-            "Footage by George Lin, Tandayapa Bird Lodge, Ecuador, 2013."
+            "The film is by George Lin of [GeoNaturalist](https://www.youtube.com/watch?v=N0HoqjxfvJ4), taken at Tandayapa Bird Lodge in Ecuador in 2013."
           ]
         },
         {
-          "type": "video",
+          "type": "youtube",
           "size": "t2",
-          "src": "/media/transitRoute/ant_mill.mp4",
-          "width": 960,
-          "height": 540,
-          "alt": "Army ants on bare ground walking round and round in one dense ring, an ant mill"
+          "id": "N0HoqjxfvJ4",
+          "alt": "Army Ant Death Spiral, a film by George Lin"
         }
       ]
     },

@@ -256,6 +256,13 @@
     pointer-events: none;
 }
 
+.embed {
+    display: block;
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    border: 0;
+}
+
 .videoSection video {
     display: block;
     width: 100%;

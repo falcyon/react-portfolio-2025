@@ -19,7 +19,7 @@ function renderText(text: string) {
 }
 
 interface Section {
-    type: "text" | "image" | "video" | "heading" | "placeholder";
+    type: "text" | "image" | "video" | "youtube" | "heading" | "placeholder";
     size: "h" | "f" | "t" | "t2" | "q" | "s";
     label?: string;
     text?: string[];
@@ -33,6 +33,8 @@ interface Section {
     style?: string;
     controls?: boolean;
     poster?: string;
+    /** a YouTube film shown from YouTube itself, for work that is someone else's: the id in its address */
+    id?: string;
 }
 
 interface Exhibition {
@@ -207,6 +209,23 @@ export default function ProjectPage({ project, exhibitions }: ProjectProps) {
                                             return (
                                                 <div key={idx} className={`${styles[section.size]} ${styles.videoSection}`}>
                                                     <div className={styles.frame}><ResponsiveVideo src={section.src || ""} controls={section.controls} poster={section.poster} aspect={section.width && section.height ? `${section.width} / ${section.height}` : undefined} /></div>
+                                                </div>
+                                            );
+                                        case "youtube":
+                                            // Someone else's film is played from where they published it, with their name on it
+                                            return (
+                                                <div key={idx} className={`${styles[section.size]} ${styles.videoSection}`}>
+                                                    <div className={styles.frame}>
+                                                        <iframe
+                                                            className={styles.embed}
+                                                            src={`https://www.youtube-nocookie.com/embed/${section.id}?rel=0`}
+                                                            title={section.alt ?? "A film on YouTube"}
+                                                            loading="lazy"
+                                                            allow="encrypted-media; picture-in-picture; fullscreen"
+                                                            referrerPolicy="strict-origin-when-cross-origin"
+                                                            allowFullScreen
+                                                        />
+                                                    </div>
                                                 </div>
                                             );
                                         case "placeholder":
