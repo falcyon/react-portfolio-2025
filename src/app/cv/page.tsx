@@ -47,6 +47,20 @@ export default function CvPage() {
       </div>
       </div>
 
+      <section className={styles.section}>
+        <h2 className={styles.sectionTitle}>Professional Experience</h2>
+        <ul className={styles.list}>
+          {aboutData.experience.map((e) => (
+            <li key={e.company + e.period} className={styles.exhibRow}>
+              <span className={styles.rowName}>{e.title}</span>
+              <span className={styles.rowDesc}>{e.description}</span>
+              <span className={styles.rowMeta}>{e.company}</span>
+              <span className={styles.rowYear}>{e.period}</span>
+            </li>
+          ))}
+        </ul>
+      </section>
+
       {/* Exhibitions */}
       <section className={styles.section}>
         <h2 className={styles.sectionTitle}>Exhibitions, Hackathons & Festivals</h2>
@@ -102,19 +116,6 @@ export default function CvPage() {
 
       {/* Press and the coverage of the shows are kept in about.json (press, coverage) and not shown for now */}
 
-      <section className={styles.section}>
-        <h2 className={styles.sectionTitle}>Professional Experience</h2>
-        <ul className={styles.list}>
-          {aboutData.experience.map((e) => (
-            <li key={e.company + e.period} className={styles.exhibRow}>
-              <span className={styles.rowName}>{e.title}</span>
-              <span className={styles.rowDesc}>{e.description}</span>
-              <span className={styles.rowMeta}>{e.company}</span>
-              <span className={styles.rowYear}>{e.period}</span>
-            </li>
-          ))}
-        </ul>
-      </section>
     </main>
   );
 }
