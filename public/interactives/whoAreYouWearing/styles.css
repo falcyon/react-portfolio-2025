@@ -198,7 +198,8 @@ body.stage-3 .part.active { opacity: 1; }
   position: relative;
   flex: 1 1 auto; min-height: 0; min-width: 0;
   display: flex; align-items: center; justify-content: center;
-  overflow: hidden;
+  /* a label that names a mark from the left sits outside the canvas, between the photo and the work */
+  overflow: visible;
 }
 .carousel-canvas img {
   /* a gutter on the right keeps the labels off the work */
@@ -288,18 +289,21 @@ body.stage-3 .part.active { opacity: 1; }
 }
 body.stage-4 .route-svg path.route-arrow { opacity: 1; }
 
+/* Two columns, the stops alternating between them and each a step lower than the last (the rows are set from
+   the number of stops, in buildRouteGrid) */
 .route-grid {
   position: relative; z-index: 2;
   display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  grid-auto-rows: 1fr;
-  gap: 1.5rem 1.2rem;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 0 1.2rem;
   height: 100%;
   padding: 1rem 0.5rem;
   overflow: hidden;
 }
 .route-cell {
   display: flex; flex-direction: column; align-items: center; gap: 0.3rem;
+  /* room round each work for the arrow that leads on from it */
+  padding: 1.5rem 16%;
   cursor: pointer;
   min-width: 0; min-height: 0;
   opacity: 0;

@@ -535,10 +535,38 @@ function annotateArtCanvas(imgEl) {
     }))
     .sort((a, b) => a.py - b.py);
 
-  const n = order.length;
+  // A mark near the left edge of the work is named from the left, level with it, so its line does not run
+  // right across the work to reach a label on the far side. The rest stack down the right as before.
+  const LEFT_OF = 25, LEFT_GAP = 26;
+  const leftOnes = order.filter(o => o.t.x_pct < LEFT_OF);
+  const rightOnes = order.filter(o => o.t.x_pct >= LEFT_OF);
+  leftOnes.forEach(({ t, px, py }) => {
+    const dot = document.createElementNS('http://www.w3.org/2000/svg', 'circle');
+    dot.setAttribute('cx', px); dot.setAttribute('cy', py);
+    dot.setAttribute('r', 3);
+    dot.setAttribute('class', 'art-dot');
+    svg.appendChild(dot);
+    const pill = document.createElement('div');
+    pill.className = 'art-tag-label art-tag-left';
+    pill.textContent = t.label;
+    labels.appendChild(pill);
+    const r = pill.getBoundingClientRect();
+    const right = offsetX - LEFT_GAP;            // the pill ends a little short of the work's left edge
+    pill.style.left = Math.round(right - r.width) + 'px';
+    pill.style.top = Math.round(py - r.height / 2) + 'px';
+    ['art-line-halo', 'art-line'].forEach(cls => {
+      const line = document.createElementNS('http://www.w3.org/2000/svg', 'line');
+      line.setAttribute('x1', right); line.setAttribute('y1', py);
+      line.setAttribute('x2', px); line.setAttribute('y2', py);
+      line.setAttribute('class', cls);
+      svg.insertBefore(line, dot);
+    });
+  });
+
+  const n = rightOnes.length || 1;
   const RIGHT_INSET = 4;
 
-  order.forEach(({ t, px, py }, slot) => {
+  rightOnes.forEach(({ t, px, py }, slot) => {
     // Dot on the image — fixed end of the leader line.
     const dot = document.createElementNS('http://www.w3.org/2000/svg', 'circle');
     dot.setAttribute('cx', px); dot.setAttribute('cy', py);
@@ -577,7 +605,8 @@ function annotateArtCanvas(imgEl) {
   });
 }
 
-// ---- Stage 4 route zigzag: row 0 L→R, row 1 R→L, row 2 L→R, ... ----
+// ---- Stage 4 route: a zigzag down the column. The first stop is top left, the next lower on the right, the next
+// lower again on the left, and so on, each arrow pointing down and across to the stop after it. ----
 // Only the works stage 3 shows are on the route, in the order the data gives (gallery order).
 function routeStops() {
   const ids = new Set(ELEMENTS.map(shownMatch).filter(Boolean).map(m => m.object_id));
@@ -586,18 +615,15 @@ function routeStops() {
 function buildRouteGrid() {
   const routeGrid = document.getElementById('route-grid');
   routeGrid.innerHTML = '';
-  const perRow = 3;
-  routeStops().forEach((stop, idx) => {
-    // logical index 'idx' is route order; compute visual column with boustrophedon flip
-    const ri = Math.floor(idx / perRow);
-    const colInRow = idx % perRow;
-    const visualCol = (ri % 2 === 0) ? colInRow : (perRow - 1 - colInRow);
-
+  const stops = routeStops();
+  // one step down for each stop. A stop is two steps tall, so the two columns overlap like a zip.
+  routeGrid.style.gridTemplateRows = 'repeat(' + (stops.length + 1) + ', 1fr)';
+  stops.forEach((stop, idx) => {
     const cell = document.createElement('div');
     cell.className = 'route-cell';
     cell.id = 'route-' + stop.object_id;
-    cell.style.gridColumn = (visualCol + 1);
-    cell.style.gridRow = (ri + 1);
+    cell.style.gridColumn = (idx % 2) + 1;
+    cell.style.gridRow = (idx + 1) + ' / span 2';
     cell.onclick = () => openModal(stop);
     cell.innerHTML =
       '<span class="route-num">' + String(idx + 1).padStart(2,'0') + '</span>' +
@@ -621,37 +647,31 @@ function buildRouteArrowPaths() {
   svg.appendChild(defs);
 
   const cells = Array.from(grid.querySelectorAll('.route-cell'));
-  const margin = 10;
+  const margin = 12;
+  // The work as it is drawn (the picture is fitted inside its box, so the box is often wider than the work)
   const pts = cells.map(c => {
-    const r = c.getBoundingClientRect();
     const img = c.querySelector('img');
-    const ir = img ? img.getBoundingClientRect() : r;
-    return {
-      cx: r.left - gridRect.left + r.width / 2,
-      cy: r.top  - gridRect.top  + r.height / 2,
-      imgLeft:   ir.left   - gridRect.left - margin,
-      imgRight:  ir.right  - gridRect.left + margin,
-      imgTop:    ir.top    - gridRect.top  - margin,
-      imgBottom: ir.bottom - gridRect.top  + margin,
-    };
+    const ir = (img || c).getBoundingClientRect();
+    let w = ir.width, h = ir.height;
+    if (img && img.naturalWidth && img.naturalHeight) {
+      const k = Math.min(ir.width / img.naturalWidth, ir.height / img.naturalHeight);
+      w = img.naturalWidth * k; h = img.naturalHeight * k;
+    }
+    return { cx: ir.left - gridRect.left + ir.width / 2, cy: ir.top - gridRect.top + ir.height / 2, hw: w / 2 + margin, hh: h / 2 + margin };
   });
   if (pts.length < 2) return [];
+  // Where the straight line from one work's middle to the next leaves the first work's box
+  const leave = (p, q) => {
+    const dx = q.cx - p.cx, dy = q.cy - p.cy;
+    const k = Math.min(dx ? p.hw / Math.abs(dx) : Infinity, dy ? p.hh / Math.abs(dy) : Infinity);
+    return [p.cx + dx * k, p.cy + dy * k];
+  };
 
   const paths = [];
   for (let i = 0; i < pts.length - 1; i++) {
     const a = pts[i], b = pts[i+1];
-    const dx = b.cx - a.cx, dy = b.cy - a.cy;
-    let d;
-    if (Math.abs(dy) < 10) {
-      const sx = dx > 0 ? a.imgRight : a.imgLeft;
-      const ex = dx > 0 ? b.imgLeft  : b.imgRight;
-      d = 'M ' + sx + ' ' + a.cy + ' L ' + ex + ' ' + b.cy;
-    } else {
-      const sy = dy > 0 ? a.imgBottom : a.imgTop;
-      const ey = dy > 0 ? b.imgTop    : b.imgBottom;
-      const midY = (sy + ey) / 2;
-      d = 'M ' + a.cx + ' ' + sy + ' C ' + a.cx + ' ' + midY + ', ' + b.cx + ' ' + midY + ', ' + b.cx + ' ' + ey;
-    }
+    const [sx, sy] = leave(a, b), [ex, ey] = leave(b, a);
+    const d = 'M ' + sx + ' ' + sy + ' L ' + ex + ' ' + ey;
     const p = document.createElementNS('http://www.w3.org/2000/svg', 'path');
     p.setAttribute('d', d);
     p.setAttribute('class', 'route-arrow');
