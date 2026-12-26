@@ -551,6 +551,7 @@ export const projectsArray: Project[] = [
     "year": 2017,
     "tags": [
       "Engineering",
+      "Physical Computing",
       "Creative Technology"
     ],
     "size": "1x1",
