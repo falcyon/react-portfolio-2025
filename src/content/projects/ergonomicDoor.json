@@ -8,12 +8,24 @@
     "Design"
   ],
   "description": "An inclusive classroom door for people with disabilities.",
-  "thumbnail": "/media/ergonomicDoor/thumbnail.webp",
+  "thumbnail": "/media/ergonomicDoor/thumbnail.mp4",
   "thumbnailWidth": 1080,
   "thumbnailHeight": 1080,
   "size": "1x1",
   "order": 300,
   "content": [
+    {
+      "sections": [
+        {
+          "type": "video",
+          "size": "f",
+          "src": "/media/ergonomicDoor/film_run.mp4",
+          "width": 1600,
+          "height": 900,
+          "alt": "An illustration of the genetic algorithm at work. A door changes from child to child while a table lists each child's height, width, thickness, material, opening, handle, status panel and vent, and a chart of the fitness function climbs. The numbers are made up to show how a run goes."
+        }
+      ]
+    },
     {
       "sections": [
         {

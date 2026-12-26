@@ -101,6 +101,42 @@ body {
   }
 }
 
+@media (prefers-reduced-motion: no-preference) {
+  /* From the Work stage: the square, already empty, grows until it is the page. Its text travels by itself. */
+  html[data-vt="stage"]::view-transition-old(root) {
+    animation: 180ms ease both vt-out;
+  }
+
+  html[data-vt="stage"]::view-transition-new(root) {
+    animation: 320ms ease 300ms both vt-in;
+  }
+
+  ::view-transition-old(vt-frame) {
+    transform-origin: center;
+    animation: 560ms cubic-bezier(0.4, 0, 0.2, 1) both vt-frame-grow;
+  }
+
+  ::view-transition-group(vt-title),
+  ::view-transition-group(vt-desc),
+  ::view-transition-group(vt-year) {
+    animation-duration: 520ms;
+  }
+
+  /* The name and the description: the small one goes quickly at its own size, the large one grows into place */
+  ::view-transition-old(vt-title),
+  ::view-transition-old(vt-desc) {
+    width: auto;
+    height: auto;
+    animation: 140ms ease both vt-out;
+  }
+
+  ::view-transition-new(vt-title),
+  ::view-transition-new(vt-desc) {
+    animation: 300ms ease 100ms both vt-in;
+  }
+}
+
+@keyframes vt-frame-grow { 10% { opacity: 1; } 65%, 100% { opacity: 0; } to { transform: scale(var(--vt-scale, 4)); } }
 @keyframes vt-out { to { opacity: 0; } }
 @keyframes vt-in { from { opacity: 0; } }
 @keyframes vt-out-fwd { to { opacity: 0; transform: translateX(-18px); } }

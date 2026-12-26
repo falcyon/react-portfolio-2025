@@ -8,10 +8,12 @@ import { usePathname, useRouter } from "next/navigation";
  *   page   Home, Work and About: the content slides a little towards the page's side of the nav
  *   open   a card to its project: the view zooms into the card and the project is what is inside it
  *   close  a project back to where it was opened: the view pulls back out to the card
+ *   stage  a project opened from the Work stage: its square grows into the page, and its name, description,
+ *          year and tags travel to their places in the page's header (see WorkStage)
  * A browser without View Transitions, or a visitor who asked for reduced motion, changes pages at once.
  */
 
-type Kind = "page" | "open" | "close";
+type Kind = "page" | "open" | "close" | "stage";
 
 /** Read by components that behave differently once the site is running in the browser. */
 export const transitionState = {
@@ -27,6 +29,23 @@ const NAV_ORDER = ["/", "/projects", "/about"];
 
 /** Called when the new page is in the document. */
 let arrive: (() => void) | null = null;
+
+/** Parts that travel from one page to the next carry a view-transition-name for the length of the transition. */
+export function nameEl(el: Element | null | undefined, name: string) {
+  if (!(el instanceof HTMLElement)) return;
+  el.style.setProperty("view-transition-name", name);
+  el.dataset.vtNamed = "";
+}
+
+function clearNames() {
+  document.querySelectorAll<HTMLElement>("[data-vt-named]").forEach((el) => {
+    el.style.removeProperty("view-transition-name");
+    delete el.dataset.vtNamed;
+  });
+}
+
+/** A tag's name as a view-transition-name: the same on the stage and on the project page. */
+export const tagTransitionName = (tag: string) => `vt-tag-${tag.toLowerCase().replace(/[^a-z0-9]+/g, "-")}`;
 
 /** The point the page zooms into or out of: the middle of a card's picture, or of the screen. */
 function setOrigin(card: Element | null) {
@@ -49,12 +68,13 @@ type TransitionDocument = Document & {
 
 /**
  * Change the page inside a view transition.
- * `before` runs on the old page, `ready` once the new page has been drawn and is about to be shown.
+ * `before` runs on the old page, `arrived` as soon as the new page is in the document (before it is drawn),
+ * `ready` once the new page has been drawn and is about to be shown.
  */
 export function runTransition(
   go: () => void,
   kind: Kind,
-  { before, ready, dir }: { before?: () => void; ready?: () => void; dir?: "fwd" | "back" } = {},
+  { before, arrived, ready, dir }: { before?: () => void; arrived?: () => void; ready?: () => void; dir?: "fwd" | "back" } = {},
 ) {
   const doc = document as TransitionDocument;
   const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -64,6 +84,7 @@ export function runTransition(
   }
 
   const root = document.documentElement;
+  clearNames();
   before?.();
   root.dataset.vt = kind;
   if (dir) root.dataset.vtDir = dir;
@@ -75,6 +96,8 @@ export function runTransition(
         arrive = () => {
           arrive = null;
           clearTimeout(timer);
+          clearNames();
+          arrived?.();
           resolve();
         };
         go();
@@ -85,10 +108,39 @@ export function runTransition(
   transition.finished
     .catch(() => {})
     .finally(() => {
+      clearNames();
       delete root.dataset.vt;
       delete root.dataset.vtDir;
       transitionState.returnSlug = null;
     });
+}
+
+/**
+ * Open a project from the Work stage. `parts` are the stage's own elements, already in place in the square:
+ * each takes the name its counterpart on the project page gets, so the browser carries one to the other.
+ */
+export function openFromStage(go: () => void, parts: { frame: Element | null; title: Element | null; desc: Element | null; year: Element | null; tags: [string, Element][] }) {
+  const root = document.documentElement;
+  runTransition(go, "stage", {
+    before: () => {
+      const r = parts.frame?.getBoundingClientRect();
+      if (r && r.width) root.style.setProperty("--vt-scale", String(1.2 * Math.max(window.innerWidth / r.width, window.innerHeight / r.height)));
+      nameEl(parts.frame, "vt-frame");
+      nameEl(parts.title, "vt-title");
+      nameEl(parts.desc, "vt-desc");
+      nameEl(parts.year, "vt-year");
+      parts.tags.forEach(([tag, el]) => nameEl(el, tagTransitionName(tag)));
+    },
+    arrived: () => {
+      nameEl(document.querySelector("[data-vt-title]"), "vt-title");
+      nameEl(document.querySelector("[data-vt-desc]"), "vt-desc");
+      nameEl(document.querySelector("[data-vt-year]"), "vt-year");
+      document.querySelectorAll<HTMLElement>("[data-vt-tag]").forEach((el) => nameEl(el, tagTransitionName(el.dataset.vtTag ?? "")));
+      // the rest of the page arrives piece by piece (ProjectPage.module.css reads this)
+      root.dataset.arrive = "stage";
+      setTimeout(() => { delete root.dataset.arrive; }, 3000);
+    },
+  });
 }
 
 /** Leave a project page for the place it was opened from: the view pulls back out to the project's card. */
@@ -120,7 +172,7 @@ export default function PageTransitions() {
     const onClick = (e: MouseEvent) => {
       if (e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
       const a = (e.target as Element | null)?.closest?.("a");
-      if (!a || (a.target && a.target !== "_self") || a.hasAttribute("download")) return;
+      if (!a || (a.target && a.target !== "_self") || a.hasAttribute("download") || a.hasAttribute("data-vt-own")) return;
       const url = new URL(a.href, window.location.href);
       const from = window.location.pathname;
       if (url.origin !== window.location.origin || url.pathname === from || !ROUTE.test(url.pathname)) return;

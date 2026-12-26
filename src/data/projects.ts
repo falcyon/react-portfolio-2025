@@ -565,7 +565,7 @@ export const projectsArray: Project[] = [
   {
     "name": "Ergonomics of a Door",
     "slug": "ergonomicDoor",
-    "thumbnail": "/media/ergonomicDoor/thumbnail.webp",
+    "thumbnail": "/media/ergonomicDoor/thumbnail.mp4",
     "height": 1080,
     "width": 1080,
     "year": 2016,

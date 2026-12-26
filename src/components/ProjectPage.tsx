@@ -1,4 +1,4 @@
-import { Fragment } from "react";
+import React, { Fragment } from "react";
 import Image from "next/image";
 import styles from "./ProjectPage.module.css";
 import UnderConstruction from "./UnderConstruction";
@@ -80,13 +80,13 @@ export default function ProjectPage({ project, exhibitions }: ProjectProps) {
                 <CloseButton />
                 <div className={styles.tagsContainer}>
                     {project.tags.filter((tag) => !HIDDEN_TAGS.has(tag)).map((tag, index) => (
-                        <span key={index} className={styles.tag}>{tag}</span>
+                        <span key={index} className={styles.tag} data-vt-tag={tag}>{tag}</span>
                     ))}
                 </div>
                 <div className={styles.projectHeader}>
                     <div className={styles.headerText}>
                         {/* The name as its card shows it: capitals, with the "|" in the regular weight */}
-                        <h1>
+                        <h1 data-vt-title>
                             {project.name.split("|").map((part, i) => (
                                 <Fragment key={i}>
                                     {i > 0 && <span className={styles.namePipe}>|</span>}
@@ -94,8 +94,9 @@ export default function ProjectPage({ project, exhibitions }: ProjectProps) {
                                 </Fragment>
                             ))}
                         </h1>
-                        <h2>{project.description}</h2>
-                        <h2>[{project.year}]</h2>
+                        <h2 data-vt-desc>{project.description}</h2>
+                        {/* the year as its card sets it */}
+                        <p className={styles.year}><span data-vt-year>{project.year}</span></p>
                         {(project.interactiveUrl || sourceUrl) && (
                             <div className={styles.projectLinks}>
                                 {project.interactiveUrl && (
@@ -165,7 +166,7 @@ export default function ProjectPage({ project, exhibitions }: ProjectProps) {
                 <div className={styles.contentContainer}>
                     {hasContent ? (
                         project.content?.map((sectionGroup, index) => (
-                            <div key={index} className={styles.sectionGroup}>
+                            <div key={index} className={styles.sectionGroup} style={{ "--i": index } as React.CSSProperties}>
                                 {sectionGroup.sections.map((section, idx) => {
                                     switch (section.type) {
                                         case "text":

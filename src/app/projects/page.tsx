@@ -1,6 +1,6 @@
 import { Suspense } from "react";
 import { projectsArray } from "@/data/projects";
-import ProjectsGrid from "@/components/ProjectsGrid";
+import WorkPage from "@/components/WorkPage";
 import type { Metadata } from "next";
 
 export const metadata: Metadata = {
@@ -12,7 +12,7 @@ export const metadata: Metadata = {
 export default function ProjectsPage() {
   return (
     <Suspense fallback={null}>
-      <ProjectsGrid projects={projectsArray} />
+      <WorkPage projects={projectsArray} />
     </Suspense>
   );
 }
