@@ -76,6 +76,10 @@ const NAME_MIDDLE = 0.46;
 
 export default function HomeHang() {
   const underRef = useRef<HTMLDivElement>(null);
+  // For looking at the layout: with ?boxes in the address the box of the hanging name (where it comes to rest) and
+  // the box of the three sentences (the ledge the blocks land on) are drawn
+  const nameBoxRef = useRef<HTMLDivElement>(null);
+  const textBoxRef = useRef<HTMLDivElement>(null);
   // the block that is lit (null until they have landed), and whether the pointer is holding one lit
   const [lit, setLit] = useState<number | null>(null);
   const [held, setHeld] = useState(false);
@@ -261,9 +265,16 @@ export default function HomeHang() {
           else lines.push({ x: r.left - box.left, y: r.top - box.top, w: r.width, h: r.height });
         }
       }
+      const showBoxes = new URLSearchParams(window.location.search).has("boxes");
+      const drawBox = (el: HTMLDivElement | null, left: number, top: number, w: number, h: number) => {
+        if (!el) return;
+        Object.assign(el.style, { display: showBoxes ? "block" : "none", left: `${left}px`, top: `${top}px`, width: `${w}px`, height: `${h}px` });
+      };
+      drawBox(nameBoxRef.current, startX, hangPx, nameW, WORDMARK_H * unit);
       if (lines.length) {
         const left = Math.min(...lines.map((l) => l.x)), right = Math.max(...lines.map((l) => l.x + l.w));
         const top = Math.min(...lines.map((l) => l.y)), bottom = Math.max(...lines.map((l) => l.y + l.h));
+        drawBox(textBoxRef.current, left, top, right - left, bottom - top);
         world.createBody({ type: "static", position: Vec2(toM((left + right) / 2), toM((top + bottom) / 2)) })
           .createFixture(Box(toM((right - left) / 2), toM((bottom - top) / 2)), { friction: 0.8, filterCategoryBits: CAT_LEDGE, filterMaskBits: CAT_BLOCK });
       }
@@ -606,6 +617,8 @@ export default function HomeHang() {
           {block.word}.
         </Link>
       ))}
+      <div ref={nameBoxRef} className={styles.box} />
+      <div ref={textBoxRef} className={styles.box} />
       <div ref={cursorElRef} className={styles.cursorDot} />
     </div>
   );

@@ -133,3 +133,12 @@
   color: var(--accent);
   border-color: var(--accent);
 }
+
+/* The two boxes drawn with ?boxes in the address, for looking at the layout */
+.box {
+  display: none;
+  position: absolute;
+  box-sizing: border-box;
+  border: 1px dashed var(--accent);
+  pointer-events: none;
+}
