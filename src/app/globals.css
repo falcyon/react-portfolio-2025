@@ -212,3 +212,10 @@ body {
 @keyframes vt-arrive { from { opacity: 0; transform: scale(0.94); } }
 @keyframes vt-fall-back { to { opacity: 0; transform: scale(0.94); } }
 @keyframes vt-zoom-out-of { from { opacity: 0; transform: scale(2.6); } 40% { opacity: 1; } }
+
+/* Home is one scene that fills the window down to the footer (components/home/HomeHang): the page's usual
+   minimum height and the space under it would make it scroll */
+#main-content:has([data-home-scene]) {
+  min-height: 0 !important;
+  padding-bottom: 0 !important;
+}

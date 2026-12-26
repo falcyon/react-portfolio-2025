@@ -1,9 +1,9 @@
 /* The whole window is the scene */
+/* Its height is set from the window and the footer (HomeHang), so that the two together fill the window exactly */
 .container {
   position: relative;
   width: 100%;
   height: 100svh;
-  min-height: 520px;
   overflow: hidden;
 }
 
@@ -87,19 +87,24 @@
   transition: color 0.3s ease, border-color 0.3s ease, opacity 0.3s ease;
 }
 
-.blockLit {
-  color: var(--accent);
-  border-color: var(--accent);
-}
-
-.groundLine {
+/* The tags of Work, smaller bodies that fall in after the three blocks */
+.tag {
   position: absolute;
+  top: 0;
   left: 0;
-  right: 0;
-  height: 1px;
-  background-color: var(--foreground);
-  opacity: 0.2;
-  pointer-events: none;
+  font-family: var(--font-sans);
+  font-style: normal;
+  font-weight: 400;
+  line-height: 1.2;
+  color: var(--foreground);
+  text-decoration: none;
+  white-space: nowrap;
+  background-color: var(--background);
+  border: 1px solid var(--foreground);
+  padding: 0.25em 0.7em;
+  user-select: none;
+  will-change: transform;
+  transition: color 0.3s ease, border-color 0.3s ease, opacity 0.3s ease;
 }
 
 .cursorDot {
@@ -112,4 +117,10 @@
   opacity: 0;
   pointer-events: none;
   will-change: transform, opacity;
+}
+
+/* The block whose turn it is, and the tags found in its group's projects (after .block and .tag, so that it wins) */
+.blockLit {
+  color: var(--accent);
+  border-color: var(--accent);
 }

@@ -4,16 +4,19 @@ import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import type { Body } from "planck";
 import aboutData from "@/content/about.json";
-import { GROUPS, workPath } from "@/data/groups";
+import { projectsArray } from "@/data/projects";
+import { GROUPS, HIDDEN_TAGS, TAG_ORDER, workPath, workLink } from "@/data/groups";
 import styles from "./HomeHang.module.css";
 
 /*
- * The home page as one scene of bodies, the whole window.
- * The name hangs from the top of the window, each letter on its own string (a chain of short links the pointer
- * can pluck). Artist, Engineer and Designer fall in as three blocks and come to rest on the ground. Then the
- * three take turns being lit. Their three sentences stand under the hanging name, and the lit block's turns red.
- * Each block is a door into Work, to the group of that name (data-door: PageTransitions carries it across to
- * the group's button). The letters and strings come from the earlier physics playground (commit 1b89cef).
+ * The home page as one scene of bodies, the whole window, with the footer's top edge as the ground. It does not scroll.
+ * The letters of the name fall from above and are caught by their strings (each string then becomes a chain of short
+ * links the pointer can pluck). Designer, Engineer and Artist fall in as three blocks beside the name, and after them
+ * every tag that Work can be filtered by. Then the three blocks take turns being lit: the lit block, its sentence
+ * under the name and the tags found in that group's projects all turn red, and the rest step back.
+ * Each block is a door into Work, to the group of that name (data-door: PageTransitions carries it across to the
+ * group's button), and each tag opens Work filtered by it. A body pushed through the ground comes back from the top.
+ * The letters and strings come from the earlier physics playground (commit 1b89cef).
  */
 
 // The wordmark as the brand book draws it: 17 bars on a unit of 3. Each bar is [x, y, width, height, degrees?]
@@ -40,24 +43,32 @@ const STRING_LINKS = 10;
 const CAT_CURSOR = 0x0002;
 const CAT_STRING = 0x0004;
 
-// The three blocks, in the order they read, with the sentence each one brings up
-const BLOCKS = [
-  { tag: "Art", says: aboutData.summaryArt },
-  { tag: "Engineering", says: aboutData.summaryCorp },
-  { tag: "Design", says: aboutData.summaryDesign },
-].map((b) => ({ ...b, id: `b_${b.tag}`, word: GROUPS.find((g) => g.tag === b.tag)!.word }));
+// The three blocks, in the order Work has its groups, with the sentence each one brings up
+const SAYS: Record<string, string> = { Design: aboutData.summaryDesign, Engineering: aboutData.summaryCorp, Art: aboutData.summaryArt };
+const BLOCKS = GROUPS.map((g) => ({ tag: g.tag, id: `b_${g.tag}`, word: g.word, says: SAYS[g.tag] }));
+// Every tag Work can be filtered by, in Work's order, and the groups whose projects carry it
+const TAGS = [...new Set(projectsArray.flatMap((p) => p.tags))]
+  .filter((t) => !HIDDEN_TAGS.has(t))
+  .sort((a, b) => (TAG_ORDER.indexOf(a) + 1 || 99) - (TAG_ORDER.indexOf(b) + 1 || 99))
+  .map((tag, i) => ({
+    tag,
+    id: `t_${i}`,
+    groups: GROUPS.filter((g) => projectsArray.some((p) => p.tags.includes(g.tag) && p.tags.includes(tag))).map((g) => g.tag),
+  }));
+const FALLING = [...BLOCKS.map((b) => b.id), ...TAGS.map((t) => t.id)];
 /** how long one block stays lit */
 const TURN_MS = 3600;
 /** the rest between two rounds of turns, with none lit */
 const REST_MS = 2400;
 /** the blocks have landed by then, and the turns begin */
-const LANDED_MS = 3200;
+const LANDED_MS = 5200;
 
 // Pixels per meter for Box2D coordinate conversion
 const PPM = 30;
 const toM = (px: number) => px / PPM;
 const toPx = (m: number) => m * PPM;
-const FLOOR_INSET = 30;
+// the ground is the bottom edge of the scene, which is the top edge of the footer
+const FLOOR_INSET = 0;
 
 /** how far down the letters hang, as a share of the height */
 const hang = 0.3;
@@ -82,6 +93,18 @@ export default function HomeHang() {
   const cleanupRef = useRef<(() => void) | null>(null);
   const mousePos = useRef<{ x: number; y: number } | null>(null);
   const [containerSize, setContainerSize] = useState({ w: 0, h: 0 });
+
+  // The scene fills the window down to the footer, so the page does not scroll
+  useEffect(() => {
+    const el = containerRef.current, footer = document.querySelector("footer");
+    if (!el || !footer) return;
+    const fit = () => { el.style.height = `${Math.max(320, window.innerHeight - footer.offsetHeight)}px`; };
+    fit();
+    const observer = new ResizeObserver(fit);
+    observer.observe(footer);
+    window.addEventListener("resize", fit);
+    return () => { observer.disconnect(); window.removeEventListener("resize", fit); };
+  }, []);
 
   // Observe container size
   useEffect(() => {
@@ -140,10 +163,15 @@ export default function HomeHang() {
       // One wordmark unit in pixels: letters are 90px tall on desktop, about 30px on a phone
       const unit = Math.max(2, Math.min(cw * 0.0056, 6));
       const blockFontSize = Math.max(14, Math.min(cw * 0.018, 24));
+      const tagFontSize = Math.max(10, Math.min(cw * 0.011, 13));
 
       for (const block of BLOCKS) {
         const el = elRefs.current[block.id];
         if (el) el.style.fontSize = `${blockFontSize}px`;
+      }
+      for (const tag of TAGS) {
+        const el = elRefs.current[tag.id];
+        if (el) el.style.fontSize = `${tagFontSize}px`;
       }
 
       // Measure text elements
@@ -156,13 +184,13 @@ export default function HomeHang() {
           el.style.height = `${elSizes[letter.id].h}px`;
         }
       }
-      for (const block of BLOCKS) {
-        const el = elRefs.current[block.id];
-        if (el) elSizes[block.id] = { w: el.offsetWidth, h: el.offsetHeight };
+      for (const id of FALLING) {
+        const el = elRefs.current[id];
+        if (el) elSizes[id] = { w: el.offsetWidth, h: el.offsetHeight };
       }
 
       // Create world with gravity
-      const world = World(Vec2(0, 15));
+      const world = World(Vec2(0, 18));
 
       // Floor (raised FLOOR_INSET px from bottom)
       const floorY = ch - FLOOR_INSET;
@@ -197,16 +225,19 @@ export default function HomeHang() {
       }
 
       const bodies: Record<string, Body> = {};
-      // Per string: the ceiling point, the links from top to bottom, their length, and the tie (local to the letter)
-      const strings: Record<string, { topX: number; links: Body[]; linkPx: number; body: Body; tie: ReturnType<typeof Vec2> }> = {};
+      // Per string: the ceiling point and its body, the links from top to bottom (none until the string has caught its
+      // letter), the string's length and its links', and the tie (local to the letter)
+      const strings: Record<string, { topX: number; anchor: Body; links: Body[]; lengthPx: number; linkPx: number; body: Body; tie: ReturnType<typeof Vec2> }> = {};
 
       for (const letter of LETTERS) {
         const size = elSizes[letter.id];
         const centreX = (letter.left + letter.right) / 2;
 
-        // Letter body, one box per bar
+        // Letter body, one box per bar. It starts above the window and falls, one letter a little after the last,
+        // until its string goes taut and catches it
+        const n = LETTERS.indexOf(letter);
         const body = world.createDynamicBody({
-          position: Vec2(toM(startX + centreX * unit), toM(hangPx + size.h / 2)),
+          position: Vec2(toM(startX + centreX * unit), toM(-size.h * 0.6 - n * hangPx * 0.09)),
           linearDamping: 0.5,
           angularDamping: 0.3,
         });
@@ -220,8 +251,8 @@ export default function HomeHang() {
             { density: 0.8, friction: 0.3, restitution: 0.2 }
           );
         }
-        // A small push so the word is swinging when the page opens
-        body.setLinearVelocity(Vec2((Math.random() - 0.5) * 6, 0));
+        // A small push sideways, so the letters are swinging when they are caught
+        body.setLinearVelocity(Vec2((Math.random() - 0.5) * 3, 0));
         bodies[letter.id] = body;
 
         letter.ties.forEach(([tx, ty], n) => {
@@ -236,25 +267,9 @@ export default function HomeHang() {
             position: Vec2(toM(anchorXPx), 0),
           });
 
-          // The string: short links hinged end to end, from the ceiling down to the letter
-          const links: Body[] = [];
-          let above: Body = anchorBody;
-          for (let i = 0; i < STRING_LINKS; i++) {
-            const link = world.createDynamicBody({
-              position: Vec2(toM(anchorXPx), toM((i + 0.5) * linkPx)),
-              linearDamping: 0.4,
-              angularDamping: 0.6,
-            });
-            link.createFixture(
-              Box(toM(1.5), toM(linkPx / 2)),
-              { density: 1, friction: 0, filterCategoryBits: CAT_STRING, filterMaskBits: CAT_CURSOR }
-            );
-            world.createJoint(RevoluteJoint({}, above, link, Vec2(toM(anchorXPx), toM(i * linkPx))));
-            links.push(link);
-            above = link;
-          }
-          world.createJoint(RevoluteJoint({}, above, body, Vec2(toM(anchorXPx), toM(lengthPx))));
-          // Keeps the chain from stretching under the letter's weight
+          // While the letter falls the string is slack: only its length holds, and the chain of links is made at
+          // the moment it goes taut (see catchLetter below).
+          // The string's length: it catches the falling letter, and later keeps the chain from stretching under its weight
           world.createJoint(RopeJoint({
             maxLength: toM(lengthPx),
             localAnchorA: Vec2(0, 0),
@@ -262,28 +277,66 @@ export default function HomeHang() {
             bodyA: anchorBody,
             bodyB: body,
           }));
-          strings[`${letter.id}-${n}`] = { topX: anchorXPx, links, linkPx, body, tie };
+          strings[`${letter.id}-${n}`] = { topX: anchorXPx, anchor: anchorBody, links: [], lengthPx, linkPx, body, tie };
         });
       }
 
-      // --- The three blocks, falling in one after another from above the window. They are plain bodies like any
-      // other. They are let go to either side of the hanging name (two to its left, one to its right), so that they
-      // reach the ground and do not come to rest on top of the letters ---
+      // The string catches its letter: from now it is a chain of short links hinged end to end, laid along the line
+      // from the ceiling to the tie, which the pointer can pluck
+      const catchLetter = (string: (typeof strings)[string]) => {
+        const end = string.body.getWorldPoint(string.tie);
+        const dx = toPx(end.x) - string.topX, dy = toPx(end.y);
+        const len = Math.hypot(dx, dy) || 1;
+        const ux = dx / len, uy = dy / len;
+        const turn = Math.atan2(-ux, uy);
+        let above: Body = string.anchor;
+        for (let i = 0; i < STRING_LINKS; i++) {
+          const link = world.createDynamicBody({
+            position: Vec2(toM(string.topX + ux * (i + 0.5) * string.linkPx), toM(uy * (i + 0.5) * string.linkPx)),
+            angle: turn,
+            linearDamping: 0.4,
+            angularDamping: 0.6,
+          });
+          link.createFixture(
+            Box(toM(1.5), toM(string.linkPx / 2)),
+            { density: 1, friction: 0, filterCategoryBits: CAT_STRING, filterMaskBits: CAT_CURSOR }
+          );
+          world.createJoint(RevoluteJoint({}, above, link, Vec2(toM(string.topX + ux * i * string.linkPx), toM(uy * i * string.linkPx))));
+          string.links.push(link);
+          above = link;
+        }
+        world.createJoint(RevoluteJoint({}, above, string.body, end));
+      };
+
+      // --- The three blocks and then the tags, falling in one after another from above the window. They are plain
+      // bodies like any other, let go beside the hanging name so that they reach the ground and do not come to rest
+      // on top of the letters: Designer just left of the name, Engineer just right of it, Artist beyond Engineer ---
       const nameLeft = startX, nameRight = startX + WORDMARK_W * unit;
-      const drops = [nameLeft * 0.3, nameLeft * 0.72, nameRight + (cw - nameRight) * 0.5];
-      BLOCKS.forEach((block, i) => {
-        const size = elSizes[block.id] || { w: 160, h: 48 };
+      const gap = Math.max(30, cw * 0.03);
+      const half = (id: string) => (elSizes[id]?.w ?? 120) / 2;
+      const drops = [
+        nameLeft - gap - half(BLOCKS[0].id),
+        nameRight + gap + half(BLOCKS[1].id),
+        nameRight + gap * 2 + half(BLOCKS[1].id) * 2 + half(BLOCKS[2].id),
+      ];
+      const fall = (id: string, x: number, y: number, density: number) => {
+        const size = elSizes[id] || { w: 120, h: 30 };
         const body = world.createDynamicBody({
-          position: Vec2(toM(drops[i]), toM(-80 - i * 260)),
+          position: Vec2(toM(Math.max(size.w / 2 + 4, Math.min(cw - size.w / 2 - 4, x))), toM(y)),
           angle: (Math.random() - 0.5) * 0.3,
           linearDamping: 0.3,
           angularDamping: 0.6,
         });
-        body.createFixture(
-          Box(toM(size.w / 2), toM(size.h / 2)),
-          { density: 1.2, friction: 0.6, restitution: 0.15 }
-        );
-        bodies[block.id] = body;
+        body.createFixture(Box(toM(size.w / 2), toM(size.h / 2)), { density, friction: 0.6, restitution: 0.15 });
+        bodies[id] = body;
+      };
+      BLOCKS.forEach((block, i) => fall(block.id, drops[i], -ch * 0.9 - i * 220, 1.2));
+      // the tags come down on both sides of the name, away from the letters
+      TAGS.forEach((tag, i) => {
+        const left = i % 2 === 0;
+        const room = left ? nameLeft - gap * 2 : cw - nameRight - gap * 2;
+        const x = left ? gap + Math.random() * Math.max(10, room - gap) : nameRight + gap * 2 + Math.random() * Math.max(10, room - gap);
+        fall(tag.id, x, -ch * 0.9 - BLOCKS.length * 220 - 200 - i * 110, 0.8);
       });
 
       // --- Cursor body (visible red box, follows mouse via kinematic) ---
@@ -358,13 +411,24 @@ export default function HomeHang() {
           const stringEl = stringElRefs.current[id];
           if (!string || !stringEl) continue;
 
+          const end = string.body.getWorldPoint(string.tie);
+          const ex = toPx(end.x), ey = toPx(end.y);
+          if (!string.links.length) {
+            // still falling: the string is slack, and hangs in a loose bow from the ceiling to the letter
+            const reach = Math.hypot(ex - string.topX, ey);
+            if (reach >= string.lengthPx * 0.985) catchLetter(string);
+            else {
+              const slack = Math.sqrt(Math.max(0, string.lengthPx ** 2 - reach ** 2)) * 0.55;
+              stringEl.setAttribute("d", `M${string.topX.toFixed(1)} 0Q${((string.topX + ex) / 2 + slack * 0.25).toFixed(1)} ${((ey / 2) + slack).toFixed(1)} ${ex.toFixed(1)} ${ey.toFixed(1)}`);
+              continue;
+            }
+          }
           const pts: [number, number][] = [[string.topX, 0]];
           for (let i = 0; i < string.links.length - 1; i++) {
             const p = string.links[i].getWorldPoint(Vec2(0, toM(string.linkPx / 2)));
             pts.push([toPx(p.x), toPx(p.y)]);
           }
-          const end = string.body.getWorldPoint(string.tie);
-          pts.push([toPx(end.x), toPx(end.y)]);
+          pts.push([ex, ey]);
 
           let d = `M${pts[0][0].toFixed(1)} ${pts[0][1].toFixed(1)}`;
           for (let i = 1; i < pts.length - 1; i++) {
@@ -377,13 +441,19 @@ export default function HomeHang() {
           stringEl.setAttribute("d", d);
         }
 
-        // The blocks
-        for (const block of BLOCKS) {
-          const el = elRefs.current[block.id];
-          const body = bodies[block.id];
+        // The blocks and the tags
+        for (const id of FALLING) {
+          const el = elRefs.current[id];
+          const body = bodies[id];
           if (!el || !body) continue;
 
-          const size = elSizes[block.id] || { w: 160, h: 48 };
+          const size = elSizes[id] || { w: 120, h: 30 };
+          // one that has been pushed through the ground, or out past a wall, comes back down from the top
+          if (toPx(body.getPosition().y) > ch + size.w || toPx(body.getPosition().x) < -size.w || toPx(body.getPosition().x) > cw + size.w) {
+            body.setPosition(Vec2(toM(Math.max(size.w, Math.min(cw - size.w, toPx(body.getPosition().x)))), toM(-size.h * 2)));
+            body.setLinearVelocity(Vec2(0, 0));
+            body.setAngularVelocity(0);
+          }
           const pos = body.getPosition();
           const angle = body.getAngle();
           el.style.transform = `translate(${toPx(pos.x) - size.w / 2}px, ${toPx(pos.y) - size.h / 2}px) rotate(${angle}rad)`;
@@ -408,7 +478,7 @@ export default function HomeHang() {
   }, [containerSize]);
 
   return (
-    <div ref={containerRef} className={styles.container}>
+    <div ref={containerRef} className={styles.container} data-home-scene>
       {/* Under the hanging name: the three sentences, always there. The one whose block is lit turns red and the
           other two step back. They are not bodies, the letters and blocks pass over them */}
       <div ref={underRef} className={styles.under}>
@@ -466,8 +536,17 @@ export default function HomeHang() {
           {block.word}.
         </Link>
       ))}
+      {TAGS.map((t) => (
+        <Link
+          key={t.id}
+          href={workLink(t.tag)}
+          ref={(el) => { elRefs.current[t.id] = el; }}
+          className={`${styles.tag} ${lit === null ? "" : t.groups.includes(BLOCKS[lit].tag) ? styles.blockLit : styles.dim}`}
+        >
+          {t.tag}
+        </Link>
+      ))}
       <div ref={cursorElRef} className={styles.cursorDot} />
-      <div className={styles.groundLine} style={{ bottom: `${FLOOR_INSET}px` }} />
     </div>
   );
 }
