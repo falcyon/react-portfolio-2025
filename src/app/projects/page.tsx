@@ -2,11 +2,11 @@ import { permanentRedirect } from "next/navigation";
 import { GROUPS, workPath } from "@/data/groups";
 
 // The old address of Work. A link that named a group (?group=Art, or the group among ?tags=) goes to that
-// group's page, and keeps its other tags. Software was a group once and is a tag now.
+// group's page, and keeps its other tags. Software and Creative Technology were groups once and are tags now.
 export default async function Page({ searchParams }: { searchParams: Promise<{ group?: string; tags?: string }> }) {
   const { group, tags } = await searchParams;
   const list = (tags ?? "").split(",").filter(Boolean);
-  if (group === "Software" && !list.includes("Software")) list.push("Software");
+  if ((group === "Software" || group === "Creative Technology") && !list.includes(group)) list.push(group);
   // AI/ML was one tag and is two now
   const ai = list.indexOf("AI/ML");
   if (ai !== -1) list.splice(ai, 1, "Gen AI", "Machine Learning");

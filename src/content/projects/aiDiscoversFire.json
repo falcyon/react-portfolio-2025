@@ -4,8 +4,8 @@
   "year": 2021,
   "tags": [
     "Machine Learning",
-    "Art",
-    "Creative Technology"
+    "Creative Technology",
+    "Art"
   ],
   "description": "Media Art created using DCGAN trained on images of fire",
   "thumbnail": "/media/aiDiscoversFire/fire_gif_sq_720p.mp4",

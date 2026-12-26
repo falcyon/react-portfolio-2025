@@ -4,8 +4,8 @@
   "year": 2016,
   "tags": [
     "Machine Learning",
-    "Engineering",
-    "Creative Technology"
+    "Simulation",
+    "Engineering"
   ],
   "description": "Ant colony optimisation, used to find efficient routes for a campus bus",
   "thumbnail": "/media/transitRoute/thumbnail.webp",

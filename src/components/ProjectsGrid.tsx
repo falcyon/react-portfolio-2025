@@ -21,6 +21,7 @@ const LIFT_MS = 340;       // the picture lifting, as Card.module.css times it
 const LIFT_PAD = 14;       // the room kept around a card's text when it sits inside the square
 const TAG_FADE = 200;     // a filter tag fading out or in
 const TAG_MOVE = 240;     // the other tags sliding to their new places
+const TAGS_SHOWN = 14;      // the tags offered before "more"
 const MOVE_DURATION = 680; // then the cards that stay slide to their new places
 
 /* ── Animation helpers ── */
@@ -620,7 +621,7 @@ export default function ProjectsGrid({
 
   // Show/hide individual tags
   const [showAllTags, setShowAllTags] = useState(false);
-  const visibleTags = showAllTags ? allTags : allTags.slice(0, 12);
+  const visibleTags = showAllTags ? allTags : allTags.slice(0, TAGS_SHOWN);
 
   // The row of tags changes in three steps, each of them only a fade or a slide (nothing that makes the page
   // lay itself out again on every frame): the dropped tags fade away, the rest slide together, and the new ones
@@ -723,12 +724,12 @@ export default function ProjectsGrid({
               {tag}
             </button>
           ))}
-          {allTags.length > 12 && (
+          {allTags.length > TAGS_SHOWN && (
             <button
               className={styles.tagBtn}
               onClick={() => setShowAllTags(!showAllTags)}
             >
-              {showAllTags ? "Less" : `+${allTags.length - 12} more`}
+              {showAllTags ? "Less" : `+${allTags.length - TAGS_SHOWN} more`}
             </button>
           )}
         </div>

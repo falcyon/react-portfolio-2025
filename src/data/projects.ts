@@ -33,7 +33,8 @@ export const projectsArray: Project[] = [
       "Product Design",
       "Gen AI",
       "Software",
-      "Design"
+      "Design",
+      "Engineering"
     ],
     "size": "1x1",
     "description": "A workspace where a person and an AI agent share one screen",
@@ -50,9 +51,10 @@ export const projectsArray: Project[] = [
     "tags": [
       "Gen AI",
       "Machine Learning",
+      "Creative Technology",
       "Physical",
       "Art",
-      "Creative Technology"
+      "Engineering"
     ],
     "size": "2x2",
     "position": 2,
@@ -71,8 +73,9 @@ export const projectsArray: Project[] = [
     "tags": [
       "Gen AI",
       "Software",
+      "Creative Technology",
       "Interactive",
-      "Creative Technology"
+      "Engineering"
     ],
     "size": "1x1",
     "description": "A Gemini 3 Pro powered Google Doodle",
@@ -91,9 +94,10 @@ export const projectsArray: Project[] = [
       "Gen AI",
       "Machine Learning",
       "Software",
+      "Creative Technology",
       "Interactive",
       "Installation",
-      "Creative Technology"
+      "Engineering"
     ],
     "size": "1x1",
     "description": "An interactive installation for museum goers to explore art pieces",
@@ -125,10 +129,11 @@ export const projectsArray: Project[] = [
     "width": 1080,
     "year": 2025,
     "tags": [
+      "Creative Technology",
       "Installation",
       "Physical Computing",
       "Art",
-      "Creative Technology"
+      "Engineering"
     ],
     "size": "2x2",
     "position": 2,
@@ -180,10 +185,10 @@ export const projectsArray: Project[] = [
     "year": 2024,
     "tags": [
       "Machine Learning",
+      "Creative Technology",
       "Interactive",
       "Installation",
-      "Art",
-      "Creative Technology"
+      "Art"
     ],
     "size": "2x2",
     "position": 2,
@@ -200,11 +205,12 @@ export const projectsArray: Project[] = [
     "year": 2023,
     "tags": [
       "Machine Learning",
+      "Creative Technology",
       "Installation",
       "Physical Computing",
       "Performance",
       "Art",
-      "Creative Technology"
+      "Engineering"
     ],
     "size": "2x2",
     "position": 2,
@@ -237,8 +243,9 @@ export const projectsArray: Project[] = [
     "width": 1080,
     "year": 2023,
     "tags": [
+      "Creative Technology",
       "Interactive",
-      "Creative Technology"
+      "Engineering"
     ],
     "size": "1x1",
     "description": "A shared canvas in mixed reality, where people in one room draw in the air together",
@@ -269,9 +276,9 @@ export const projectsArray: Project[] = [
     "year": 2022,
     "tags": [
       "Machine Learning",
+      "Creative Technology",
       "Physical",
-      "Art",
-      "Creative Technology"
+      "Art"
     ],
     "size": "1x2",
     "position": 2,
@@ -286,10 +293,10 @@ export const projectsArray: Project[] = [
     "width": 720,
     "year": 2022,
     "tags": [
+      "Creative Technology",
       "Interactive",
       "Installation",
-      "Art",
-      "Creative Technology"
+      "Art"
     ],
     "size": "2x1",
     "position": 1,
@@ -339,10 +346,11 @@ export const projectsArray: Project[] = [
     "year": 2021,
     "tags": [
       "Machine Learning",
+      "Creative Technology",
       "Interactive",
       "Installation",
       "Art",
-      "Creative Technology"
+      "Engineering"
     ],
     "size": "1x2",
     "position": 3,
@@ -359,6 +367,7 @@ export const projectsArray: Project[] = [
     "year": 2021,
     "tags": [
       "Machine Learning",
+      "Creative Technology",
       "Performance",
       "Art"
     ],
@@ -376,8 +385,8 @@ export const projectsArray: Project[] = [
     "year": 2021,
     "tags": [
       "Machine Learning",
-      "Art",
-      "Creative Technology"
+      "Creative Technology",
+      "Art"
     ],
     "size": "2x1",
     "position": 3,
@@ -411,10 +420,10 @@ export const projectsArray: Project[] = [
     "year": 2021,
     "tags": [
       "Machine Learning",
+      "Creative Technology",
       "Interactive",
       "Installation",
-      "Art",
-      "Creative Technology"
+      "Art"
     ],
     "size": "1x1",
     "position": 1,
@@ -431,10 +440,10 @@ export const projectsArray: Project[] = [
     "year": 2021,
     "tags": [
       "Machine Learning",
+      "Creative Technology",
       "Interactive",
       "Installation",
-      "Art",
-      "Creative Technology"
+      "Art"
     ],
     "size": "1x2",
     "position": 2,
@@ -485,8 +494,8 @@ export const projectsArray: Project[] = [
     "year": 2021,
     "tags": [
       "Research",
-      "Art",
-      "Creative Technology"
+      "Creative Technology",
+      "Art"
     ],
     "size": "1x1",
     "description": "Using IBM’s Quantum Composer to act as an editor for a short film",
@@ -519,7 +528,8 @@ export const projectsArray: Project[] = [
     "tags": [
       "Machine Learning",
       "Software",
-      "Design"
+      "Design",
+      "Engineering"
     ],
     "size": "1x1",
     "description": "An automated reviewer that checks a website for accessibility",
@@ -536,7 +546,8 @@ export const projectsArray: Project[] = [
       "Product Design",
       "Research",
       "Software",
-      "Design"
+      "Design",
+      "Engineering"
     ],
     "size": "1x1",
     "description": "A digital validation process for audit reports, backed by a blockchain",
@@ -550,9 +561,8 @@ export const projectsArray: Project[] = [
     "width": 1500,
     "year": 2017,
     "tags": [
-      "Engineering",
       "Physical Computing",
-      "Creative Technology"
+      "Engineering"
     ],
     "size": "1x1",
     "position": 4,
@@ -568,8 +578,8 @@ export const projectsArray: Project[] = [
     "year": 2016,
     "tags": [
       "Machine Learning",
-      "Engineering",
-      "Creative Technology"
+      "Simulation",
+      "Engineering"
     ],
     "size": "1x1",
     "description": "Ant colony optimisation, used to find efficient routes for a campus bus",
@@ -586,9 +596,9 @@ export const projectsArray: Project[] = [
     "tags": [
       "Research",
       "Machine Learning",
-      "Engineering",
       "Physical",
-      "Design"
+      "Design",
+      "Engineering"
     ],
     "size": "1x1",
     "description": "An inclusive classroom door for people with disabilities",
@@ -603,8 +613,8 @@ export const projectsArray: Project[] = [
     "width": 1080,
     "year": 2016,
     "tags": [
-      "Engineering",
-      "Creative Technology"
+      "Simulation",
+      "Engineering"
     ],
     "size": "1x1",
     "description": "A wave solver written to run on an NVIDIA graphics card",
@@ -618,8 +628,8 @@ export const projectsArray: Project[] = [
     "width": 1080,
     "year": 2016,
     "tags": [
-      "Engineering",
-      "Creative Technology"
+      "Simulation",
+      "Engineering"
     ],
     "size": "1x1",
     "description": "Conical and bell rocket nozzles, drawn in code and simulated to compare their flow",

@@ -5,7 +5,8 @@
   "tags": [
     "Machine Learning",
     "Software",
-    "Design"
+    "Design",
+    "Engineering"
   ],
   "description": "An automated reviewer that checks a website for accessibility",
   "thumbnail": "/media/webAccessibilityMonitor/thumbnail.webp",

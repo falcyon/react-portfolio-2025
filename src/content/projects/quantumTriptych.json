@@ -4,8 +4,8 @@
   "year": 2021,
   "tags": [
     "Research",
-    "Art",
-    "Creative Technology"
+    "Creative Technology",
+    "Art"
   ],
   "description": "Using IBM’s Quantum Composer to act as an editor for a short film",
   "thumbnail": "/media/quantumTriptych/thumbnail.mp4",

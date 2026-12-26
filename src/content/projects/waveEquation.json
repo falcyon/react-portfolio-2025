@@ -3,8 +3,8 @@
   "slug": "waveEquation",
   "year": 2016,
   "tags": [
-    "Engineering",
-    "Creative Technology"
+    "Simulation",
+    "Engineering"
   ],
   "description": "A wave solver written to run on an NVIDIA graphics card",
   "thumbnail": "/media/waveEquation/thumbnail.mp4",

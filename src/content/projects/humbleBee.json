@@ -3,9 +3,8 @@
   "slug": "humbleBee",
   "year": 2017,
   "tags": [
-    "Engineering",
     "Physical Computing",
-    "Creative Technology"
+    "Engineering"
   ],
   "description": "A small drone with a novel flight mechanism, designed for tight turns indoors",
   "thumbnail": "/media/humbleBee/humblebee_sq.webp",
