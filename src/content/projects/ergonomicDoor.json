@@ -55,7 +55,8 @@
           "type": "text",
           "size": "t",
           "text": [
-            "From Introduction to Ergonomics I took the way of looking at the problem. It was taken from three sides, the person, the door and the environment. Each side had its own issues and needed its own solutions."
+            "From Introduction to Ergonomics I took the way of looking at the problem. It was taken from three sides, the person, the door and the environment. Each side had its own issues and needed its own solutions.",
+            "From Engineering Design Optimization I took the way of arriving at the door, a genetic algorithm."
           ]
         },
         {
@@ -71,10 +72,61 @@
     {
       "sections": [
         {
+          "type": "heading",
+          "size": "f",
+          "text": [
+            "The ergonomics"
+          ]
+        }
+      ]
+    },
+    {
+      "sections": [
+        {
           "type": "text",
           "size": "t",
           "text": [
-            "From Engineering Design Optimization I took the way of arriving at the door. A genetic algorithm took the height, width, thickness and material of the door, with properties such as temperature resistance and toughness.",
+            "The door was designed for blind students, students in a wheelchair, students without hands, and people of very different heights.",
+            "Using a door was broken into steps. Finding the right door, knowing the state of the class behind it, opening it, getting in without disturbing the class, and getting out again."
+          ]
+        },
+        {
+          "type": "text",
+          "size": "t",
+          "text": [
+            "Four ideas came out of this. A status board on the door, an LCD screen with the class name and its status. A sliding door that opens by itself and takes less space. Vents that control the pressure and the air across the door. A phone app that vibrates near the right classroom, opens the door and marks attendance.",
+            "Smaller ideas included a stopper in the hinged corner to cut noise, one-way glass, and detecting a person as they approach."
+          ]
+        },
+        {
+          "type": "text",
+          "size": "t",
+          "text": [
+            "Each idea had a cost. The status board uses energy all day, and it is a single point of failure, as is the app. Not everyone has a smartphone. The vents need their sensors maintained.",
+            "The environment set its own demands. Temperature and humidity act on the door's material, a handle has to work with wet hands, and an open door lets the air conditioning out."
+          ]
+        }
+      ]
+    },
+    {
+      "sections": [
+        {
+          "type": "heading",
+          "size": "f",
+          "text": [
+            "The algorithm"
+          ]
+        }
+      ]
+    },
+    {
+      "sections": [
+        {
+          "type": "text",
+          "size": "t",
+          "text": [
+            "Each door in the algorithm had a height, a width, a thickness and a material. The material was one of wood, aluminium, glass, fibreglass and vinyl, and each carried a density and a rating for temperature resistance and for toughness.",
+            "The fitness function rewarded a taller, wider and thicker door, counted temperature resistance and toughness double, and counted the door's weight against it.",
             "It ran ten generations of ten doors each, with a one in five chance of mutation, and kept the door with the best fitness. I wrote it as Excel macros in VBA."
           ]
         },
@@ -112,7 +164,7 @@
           "type": "text",
           "size": "t",
           "text": [
-            "In a run of 250 doors the algorithm settled on aluminium, 208 cm tall, at the thinnest setting it was allowed. It also made the door 149 cm wide, much wider than a classroom door usually is."
+            "In a run of 250 doors the algorithm settled on aluminium, 208 cm tall, at the thinnest setting it was allowed. It also made the door 149 cm wide, much wider than a classroom door usually is. Width earned twice the credit of height in the fitness function, so the algorithm kept widening the door."
           ]
         },
         {
