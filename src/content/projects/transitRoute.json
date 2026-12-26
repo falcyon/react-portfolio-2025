@@ -125,7 +125,7 @@
           "src": "/media/transitRoute/collapse_campus.mp4",
           "width": 720,
           "height": 816,
-          "alt": "A run of the ant colony code on the campus, drawn as a graph of straight blue roads on white. Filled dots are the 17 stops, larger where more people board, hollow dots are junctions, and the red dot is where the ants set out. As the run goes on some roads grow thick and dark, others fade away, and the stops beyond them are cut off"
+          "alt": "A run of the ant colony code on the campus, drawn as a graph of straight blue roads on white. Filled dots are the 17 stops, larger where more people board, hollow dots are junctions, and the red dot is where the ants set out. Every road starts with the same pheromone. As the run goes on, roads the ants neglect thin and vanish, leaving stops on the west and east sides cut off"
         },
         {
           "type": "image",
