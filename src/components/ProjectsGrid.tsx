@@ -75,11 +75,9 @@ function revealTotalMs(count: number, duration: number, maxStepMs = 20): number 
 }
 
 
-// "All" plus the groups. A group is a page of its own (/work/<group>), the tags under it are kept as ?tags=
-const PRESETS: { label: string; group: string | null }[] = [
-  { label: "All", group: null },
-  ...GROUPS.map((g) => ({ label: g.label, group: g.tag })),
-];
+// The groups. A group is a page of its own (/work/<group>), the tags under it are kept as ?tags=.
+// With no group chosen every project shows: there is no "All" button, a second click on the chosen group lets it go.
+const PRESETS: { label: string; group: string }[] = GROUPS.map((g) => ({ label: g.label, group: g.tag }));
 
 /** A project's card, on Work and under Selected Work on home: the picture lifts on hover, and a click opens the project out of it. */
 export function GridCard({
@@ -381,7 +379,7 @@ export default function ProjectsGrid({
       .map(([tag]) => tag);
   }, [inGroup]);
 
-  const activePreset = PRESETS.find((p) => p.group === activeGroup)?.label ?? "All";
+  const activePreset = PRESETS.find((p) => p.group === activeGroup)?.label ?? null;
 
   // Before a filter change: where every card is, and a stand-in for each card that is about to leave.
   // Only a card that leaves and is in view gets one, and its film's frame is copied at the size it is shown
@@ -433,6 +431,7 @@ export default function ProjectsGrid({
 
   // The group pages are fetched ahead, so a click on one answers at once
   useEffect(() => {
+    router.prefetch(workPath(null));
     PRESETS.forEach((p) => router.prefetch(workPath(p.group)));
   }, [router]);
 
@@ -482,9 +481,10 @@ export default function ProjectsGrid({
   const applyPreset = useCallback(
     (preset: (typeof PRESETS)[number]) => {
       window.umami?.track("preset-click", { preset: preset.label });
-      change(preset.group, new Set());
+      // the chosen group, clicked again, is let go and every project shows
+      change(preset.group === activeGroup ? null : preset.group, new Set());
     },
-    [change]
+    [change, activeGroup]
   );
 
   // The open group's projects that carry the active tag
@@ -702,7 +702,8 @@ export default function ProjectsGrid({
               {PRESETS.map((preset) => (
                 <button
                   key={preset.label}
-                  data-door={preset.group ?? undefined}
+                  data-door={preset.group}
+                  aria-pressed={activePreset === preset.label}
                   className={`${styles.presetBtn} ${activePreset === preset.label ? styles.presetActive : ""}`}
                   onClick={() => applyPreset(preset)}
                 >
