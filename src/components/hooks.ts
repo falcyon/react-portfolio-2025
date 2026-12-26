@@ -130,6 +130,11 @@ export function quietFilms(ms: number) {
 /** How long the films still have to hold still, in ms (0 when they are free to play). */
 const quietLeft = () => Math.max(0, quietUntil - performance.now());
 
+// Where each film had got to when it was last on screen. A film that comes back carries on from there, so it
+// does not start again from its opening frame (often blank) every time its page is opened.
+const lastTime = new Map<string, number>();
+const HOLD_AT = 1.2; // a film held still that has never played is shown this far in, in seconds, past any blank opening
+
 // Hook to play/pause video based on visibility
 export function useVideoVisibility(
   videoRef: React.RefObject<HTMLVideoElement | null>,
@@ -142,14 +147,24 @@ export function useVideoVisibility(
 
     let isVisible = false;
 
+    const key = video.getAttribute("src") ?? video.currentSrc;
+    const seek = (t: number) => {
+      const go = () => { try { video.currentTime = Math.max(0, Math.min(t, (video.duration || t + 1) - 0.2)); } catch { /* not seekable yet */ } };
+      if (video.readyState >= 1) go();
+      else video.addEventListener("loadedmetadata", go, { once: true });
+    };
+    const was = lastTime.get(key);
+    if (was && video.currentTime < 0.05) seek(was);
+
     let later: ReturnType<typeof setTimeout> | undefined;
     const tryPlay = () => {
       // not while the page is animating: wait for it to finish
       const wait = quietLeft();
       if (wait > 0) {
-        // A film that has not drawn anything yet would leave its square empty meanwhile:
-        // let it start, and stop it on its first frame
-        if (video.readyState < 2 || video.currentTime === 0) {
+        // A film that has not drawn anything yet would leave its square empty meanwhile, and one that has never
+        // played would sit on its opening frame: move it on a little, let it start, and stop it there
+        if (!was && video.currentTime < 0.05) seek(HOLD_AT);
+        if (video.readyState < 2 || video.currentTime < HOLD_AT + 0.1) {
           video.play().then(() => { if (quietLeft() > 0) video.pause(); }).catch(() => {});
         }
         clearTimeout(later);
@@ -178,6 +193,10 @@ export function useVideoVisibility(
     );
 
     observer.observe(video);
-    return () => { observer.disconnect(); clearTimeout(later); };
+    return () => {
+      observer.disconnect();
+      clearTimeout(later);
+      if (video.currentTime > 0) lastTime.set(key, video.currentTime);
+    };
   }, [videoRef, isActive]);
 }
