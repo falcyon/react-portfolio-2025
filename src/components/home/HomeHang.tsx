@@ -386,7 +386,10 @@ export default function HomeHang() {
           string.links.push(link);
           above = link;
         }
-        world.createJoint(RevoluteJoint({}, above, string.body, end));
+        // The last link is hinged to the letter where the chain ends, which is the string's full length from the
+        // ceiling. (It used to be hinged at the tie as it stood when the string was caught, a little short of that,
+        // which left a dropped letter hanging a few pixels higher than the others.)
+        world.createJoint(RevoluteJoint({}, above, string.body, Vec2(toM(string.topX + ux * string.lengthPx), toM(uy * string.lengthPx))));
       };
 
       // a letter that starts with its string pulled out straight has its chain from the first moment
@@ -499,7 +502,7 @@ export default function HomeHang() {
           if (!string.links.length) {
             // still falling: the string is slack, and hangs in a loose bow from the ceiling to the letter
             const reach = Math.hypot(ex - string.topX, ey);
-            if (reach >= string.lengthPx * 0.985) catchLetter(string);
+            if (reach >= string.lengthPx * 0.996) catchLetter(string);
             else {
               const slack = Math.sqrt(Math.max(0, string.lengthPx ** 2 - reach ** 2)) * 0.55;
               stringEl.setAttribute("d", `M${string.topX.toFixed(1)} 0Q${((string.topX + ex) / 2 + slack * 0.25).toFixed(1)} ${((ey / 2) + slack).toFixed(1)} ${ex.toFixed(1)} ${ey.toFixed(1)}`);
