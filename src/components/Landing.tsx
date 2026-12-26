@@ -1,8 +1,7 @@
 "use client";
 
-import PlaygroundHost from "./playground/PlaygroundHost";
+import HomeHang from "./home/HomeHang";
 import NewsSection from "./NewsSection";
-import HomeDoors from "./HomeDoors";
 import ThumbnailPreloader from "./ThumbnailPreloader";
 import PagePreloader from "./PagePreloader";
 import { projectsArray } from "../data/projects";
@@ -13,8 +12,7 @@ export default function Landing() {
   return (
     <div className={styles.landingContainer}>
       <PagePreloader />
-      <PlaygroundHost />
-      <HomeDoors />
+      <HomeHang />
       <NewsSection items={newsItems} />
       <ThumbnailPreloader projects={projectsArray} />
     </div>
