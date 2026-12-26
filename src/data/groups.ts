@@ -34,4 +34,4 @@ export const HIDDEN_TAGS = new Set(GROUPS.map((g) => g.tag));
 // Research is work that began from studying people. Installation is work built into a room.
 // Physical Computing is electronics and code that sense or move things. Physical is an object you can touch.
 // A tag is offered once a project carries it.
-export const TAG_ORDER = ["Product Design", "Research", "Gen AI", "Machine Learning", "Software", "Creative Technology", "Interactive", "Installation", "Physical Computing", "Simulation", "Physical", "Branding", "Performance"];
+export const TAG_ORDER = ["Creative Technology", "Product Design", "Installation", "Research", "Gen AI", "Machine Learning", "Interactive", "Software", "Physical Computing", "Physical", "Branding", "Performance"];

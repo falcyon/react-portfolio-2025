@@ -578,7 +578,7 @@ export const projectsArray: Project[] = [
     "year": 2016,
     "tags": [
       "Machine Learning",
-      "Simulation",
+      "Software",
       "Engineering"
     ],
     "size": "1x1",
@@ -613,7 +613,7 @@ export const projectsArray: Project[] = [
     "width": 1080,
     "year": 2016,
     "tags": [
-      "Simulation",
+      "Software",
       "Engineering"
     ],
     "size": "1x1",
@@ -628,7 +628,7 @@ export const projectsArray: Project[] = [
     "width": 1080,
     "year": 2016,
     "tags": [
-      "Simulation",
+      "Software",
       "Engineering"
     ],
     "size": "1x1",
