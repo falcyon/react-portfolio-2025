@@ -42,7 +42,7 @@ const STRING_LINKS = 10;
 // Collision groups: a string is only touched by the cursor
 const CAT_CURSOR = 0x0002;
 const CAT_STRING = 0x0004;
-// The three sentences together are a ledge that only the blocks land on (the letters swing past it)
+// The lines of the three sentences are ledges that only the blocks land on (the letters swing past them)
 const CAT_BLOCK = 0x0100;
 const CAT_LEDGE = 0x0010;
 
@@ -65,8 +65,8 @@ const toPx = (m: number) => m * PPM;
 // the ground is the bottom edge of the scene, which is the top edge of the footer
 const FLOOR_INSET = 0;
 
-/** how far down the letters hang, as a share of the height */
-const hang = 0.3;
+/** where the middle of the hanging name is, as a share of the height: a little above the middle of the window */
+const NAME_MIDDLE = 0.46;
 
 export default function HomeHang() {
   const underRef = useRef<HTMLDivElement>(null);
@@ -221,25 +221,46 @@ export default function HomeHang() {
       // The name is one thing and the three sentences together are another: the space between the two is clearly
       // wider than any space inside either, and the two are centred on each other up and down
       const between = Math.max(48, WORDMARK_H * unit * 0.9);
-      const hangPx = ch * hang;
+      const hangPx = Math.max(60, ch * NAME_MIDDLE - (WORDMARK_H * unit) / 2);
       const blockH = elSizes[BLOCKS[0].id]?.h ?? 34;
       let startX = (cw - nameW) / 2;
       const under = underRef.current;
       if (under) {
         under.style.width = beside ? "" : `${Math.min(cw * 0.88, 440)}px`;
+        // beside the name the text is set at the size at which its longest line is about as wide as the name
+        under.style.fontSize = "";
+        if (beside) {
+          const base = parseFloat(getComputedStyle(under).fontSize);
+          under.style.fontSize = `${Math.max(12, Math.min(22, (base * nameW) / under.offsetWidth))}px`;
+        }
         const underW = under.offsetWidth;
         if (beside) startX = (cw - nameW - between - underW) / 2;
         under.style.left = `${beside ? startX + nameW + between : (cw - underW) / 2}px`;
         under.style.top = `${beside ? hangPx + (WORDMARK_H * unit - under.offsetHeight) / 2 : hangPx + WORDMARK_H * unit + blockH + Math.max(18, ch * 0.04)}px`;
       }
 
-      // The three sentences, one under another, are one ledge: a body that does not move, the size of the text, for
-      // the blocks to land on
+      // The text is what the blocks land on, and nothing wider or taller than the text: every line of every sentence
+      // is a ledge of its own, a body that does not move, as long as the words on that line and as tall as its letters
       const box = containerRef.current!.getBoundingClientRect();
-      const r = under?.getBoundingClientRect();
-      const ledge = r ? { x: r.left - box.left, y: r.top - box.top, w: r.width, h: r.height } : { x: cw / 2, y: ch / 2, w: 300, h: 120 };
-      world.createBody({ type: "static", position: Vec2(toM(ledge.x + ledge.w / 2), toM(ledge.y + ledge.h / 2)) })
-        .createFixture(Box(toM(ledge.w / 2), toM(ledge.h / 2)), { friction: 0.8, filterCategoryBits: CAT_LEDGE, filterMaskBits: CAT_BLOCK });
+      const lines: { x: number; y: number; w: number; h: number }[] = [];
+      for (const p of saysRefs.current) {
+        if (!p) continue;
+        const range = document.createRange();
+        range.selectNodeContents(p);
+        for (const r of range.getClientRects()) {
+          if (r.width < 2) continue;
+          const line = lines.find((l) => Math.abs(l.y - (r.top - box.top)) < 2);
+          if (line) { const right = Math.max(line.x + line.w, r.right - box.left); line.x = Math.min(line.x, r.left - box.left); line.w = right - line.x; }
+          else lines.push({ x: r.left - box.left, y: r.top - box.top, w: r.width, h: r.height });
+        }
+      }
+      for (const l of lines) {
+        // a line's box is taller than its letters: the ledge starts where the tall letters start and ends at the foot of the line
+        const top = l.y + l.h * 0.1, bottom = l.y + l.h * 0.86;
+        world.createBody({ type: "static", position: Vec2(toM(l.x + l.w / 2), toM((top + bottom) / 2)) })
+          .createFixture(Box(toM(l.w / 2), toM((bottom - top) / 2)), { friction: 0.8, filterCategoryBits: CAT_LEDGE, filterMaskBits: CAT_BLOCK });
+      }
+      const textLeft = lines.length ? Math.min(...lines.map((l) => l.x)) : cw / 2;
 
       const bodies: Record<string, Body> = {};
       // Per string: the ceiling point and its body, the links from top to bottom (none until the string has caught its
@@ -258,8 +279,9 @@ export default function HomeHang() {
           // (not far to either side, or two letters can change places and hang with their strings crossed)
           position: Vec2(toM(startX + centreX * unit + (Math.random() - 0.5) * unit * 3), toM(-size.h * 0.6 - Math.random() * hangPx * 0.55)),
           // a letter on two strings (the N) is thrown more gently: spun hard, it can come to rest lying across its neighbour
-          angle: (Math.random() - 0.5) * (letter.ties.length > 1 ? 0.5 : 2.0),
-          angularVelocity: (Math.random() - 0.5) * (letter.ties.length > 1 ? 2 : 7),
+          // (and no letter is spun so hard that it can turn right over and come to rest on top of the next)
+          angle: (Math.random() - 0.5) * (letter.ties.length > 1 ? 0.5 : 1.3),
+          angularVelocity: (Math.random() - 0.5) * (letter.ties.length > 1 ? 2 : 3.5),
           linearDamping: 0.5,
           angularDamping: 0.3,
         });
@@ -270,7 +292,9 @@ export default function HomeHang() {
           );
           body.createFixture(
             Box(toM((bw * unit) / 2), toM((bh * unit) / 2), centre, ((deg ?? 0) * Math.PI) / 180),
-            { density: 0.8, friction: 0.3, restitution: 0.2 }
+            // while they fall, the letters pass through one another (one group, set never to meet): a letter that
+            // strikes its neighbour as it tumbles can come to rest lying on top of it. See "the letters meet" below
+            { density: 0.8, friction: 0.3, restitution: 0.2, filterGroupIndex: -1 }
           );
         }
         // A small push sideways, so the letters are swinging when they are caught
@@ -342,7 +366,7 @@ export default function HomeHang() {
         const body = world.createDynamicBody({
           // from above the window. On a narrow window the name hangs over the sentences, so there the block is let go
           // just under the name, clear of the letters
-          position: Vec2(toM(ledge.x + size.w / 2 + 2 + [0, 0.62, 1.6][n] * size.w), toM(beside ? -size.h : hangPx + WORDMARK_H * unit + size.h * 0.2)),
+          position: Vec2(toM(textLeft + size.w / 2 + 2 + [0, 0.62, 1.6][n] * size.w), toM(beside ? -size.h : hangPx + WORDMARK_H * unit + size.h * 0.2)),
           angle: lean,
           linearDamping: 0.3,
           angularDamping: 0.6,
@@ -375,6 +399,10 @@ export default function HomeHang() {
       let lastTime = performance.now();
       let accumulator = 0;
       let cursorWasOffscreen = true;
+      // the letters meet: once every one hangs on its string and a moment has passed, they strike one another like
+      // any other bodies
+      let lettersMeet = false;
+      let caughtAt = 0;
 
       const animate = (now: number) => {
         const frameDelta = Math.min((now - lastTime) / 1000, 0.05);
@@ -405,6 +433,18 @@ export default function HomeHang() {
           cursorBody.setPosition(Vec2(toM(-100), toM(-100)));
           cursorWasOffscreen = true;
           if (cursorEl) cursorEl.style.opacity = "0";
+        }
+
+        if (!lettersMeet && Object.values(strings).every((st) => st.links.length)) {
+          caughtAt = caughtAt || now;
+          if (now - caughtAt > 1200) {
+            lettersMeet = true;
+            for (const letter of LETTERS) {
+              for (let f = bodies[letter.id].getFixtureList(); f; f = f.getNext()) {
+                f.setFilterData({ groupIndex: 0, categoryBits: 0x0001, maskBits: 0xffff });
+              }
+            }
+          }
         }
 
         // Fixed timestep physics

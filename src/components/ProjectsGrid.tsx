@@ -77,7 +77,8 @@ function revealTotalMs(count: number, duration: number, maxStepMs = 20): number 
 
 // The groups. A group is a page of its own (/work/<group>), the tags under it are kept as ?tags=.
 // With no group chosen every project shows: there is no "All" button, a second click on the chosen group lets it go.
-const PRESETS: { label: string; group: string }[] = GROUPS.map((g) => ({ label: g.label, group: g.tag }));
+// Each is named with the word Home has on its block (Engineer. Designer. Artist.), full stop and all
+const PRESETS: { label: string; group: string }[] = GROUPS.map((g) => ({ label: `${g.word}.`, group: g.tag }));
 
 /** A project's card, on Work and under Selected Work on home: the picture lifts on hover, and a click opens the project out of it. */
 export function GridCard({
