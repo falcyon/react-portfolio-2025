@@ -20,37 +20,21 @@
     {
       "sections": [
         {
-          "type": "image",
-          "size": "f",
-          "src": "/media/uniicode/prompt_scrolls_front.webp",
-          "width": 2800,
-          "height": 2100,
-          "alt": "The four printed scrolls of unIIcode side by side on a dark wall at PROMPT in Shenzhen, every character in grey with the invented ones in red"
-        }
-      ]
-    },
-    {
-      "sections": [
-        {
           "type": "text",
           "size": "t",
           "text": [
-            "The [unicode](https://en.wikipedia.org/wiki/Unicode) is a text encoding standard used by most modern computers to support 161 scripts used by the world's major writing systems."
-          ]
-        },
-        {
-          "type": "text",
-          "size": "t",
-          "text": [
-            "Unicode encoding contains gaps between scripts and ensures that a new script starts from a '00'. This allows for new characters to be added to existing scripts without having to disrupt other scripts."
-          ]
-        },
-        {
-          "type": "text",
-          "size": "t",
-          "text": [
+            "The [unicode](https://en.wikipedia.org/wiki/Unicode) is a text encoding standard used by most modern computers to support 161 scripts used by the world's major writing systems.",
+            "Unicode encoding contains gaps between scripts and ensures that a new script starts from a '00'. This allows for new characters to be added to existing scripts without having to disrupt other scripts.",
             "What would a character look like if it belonged to a script, but nobody had ever written it? Since 2021 I have been training machine learning models to fill these gaps with characters of their own."
           ]
+        },
+        {
+          "type": "image",
+          "size": "t2",
+          "src": "/media/uniicode/prompt_detail_angle.webp",
+          "width": 2800,
+          "height": 2100,
+          "alt": "Close to one scroll, at an angle. Script names run down the margin beside rows of characters"
         }
       ]
     },
@@ -202,10 +186,10 @@
         {
           "type": "image",
           "size": "t2",
-          "src": "/media/uniicode/prompt_detail_angle.webp",
+          "src": "/media/uniicode/prompt_scrolls_front.webp",
           "width": 2800,
           "height": 2100,
-          "alt": "Close to one scroll, at an angle. Script names run down the margin beside rows of characters"
+          "alt": "The four printed scrolls of unIIcode side by side on a dark wall at PROMPT in Shenzhen, every character in grey with the invented ones in red"
         }
       ]
     },
