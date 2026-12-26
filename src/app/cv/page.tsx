@@ -7,7 +7,7 @@ import styles from "./cv.module.css";
 export const metadata: Metadata = {
   title: "CV",
   description:
-    "The CV of Leffin (Leffin Christopher): exhibitions, festivals, speaking, press and professional experience.",
+    "The CV of Leffin (Leffin Christopher): exhibitions, festivals, speaking and professional experience.",
   alternates: { canonical: "/cv" },
 };
 
@@ -77,40 +77,7 @@ export default function CvPage() {
         </ul>
       </section>
 
-      <section className={styles.section}>
-        <h2 className={styles.sectionTitle}>Press</h2>
-        <ul className={styles.list}>
-          {aboutData.press.map((p) => (
-            <li key={p.publication + p.href} className={styles.exhibRow}>
-              <a href={p.href} target="_blank" rel="noopener noreferrer" className={styles.rowLink}>
-                {p.publication}
-              </a>
-              <span className={styles.rowDesc}>{p.type}</span>
-              <span />
-              <span className={styles.rowYear}>{p.year}</span>
-              <ExternalIcon className={styles.extIcon} />
-            </li>
-          ))}
-        </ul>
-      </section>
-
-      {/* Articles about the shows he was part of. They cover the show and do not name him. */}
-      <section className={styles.section}>
-        <h2 className={styles.sectionTitle}>Coverage of exhibitions I was part of</h2>
-        <ul className={styles.list}>
-          {aboutData.coverage.map((p) => (
-            <li key={p.publication + p.href} className={styles.exhibRow}>
-              <a href={p.href} target="_blank" rel="noopener noreferrer" className={styles.rowLink}>
-                {p.publication}
-              </a>
-              <span className={styles.rowDesc}>{p.type}</span>
-              <span />
-              <span className={styles.rowYear}>{p.year}</span>
-              <ExternalIcon className={styles.extIcon} />
-            </li>
-          ))}
-        </ul>
-      </section>
+      {/* Press and the coverage of the shows are kept in about.json (press, coverage) and not shown for now */}
 
       <section className={styles.section}>
         <h2 className={styles.sectionTitle}>Professional Experience</h2>
