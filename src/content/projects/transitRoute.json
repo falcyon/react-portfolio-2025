@@ -91,8 +91,9 @@
           "type": "text",
           "size": "t",
           "text": [
-            "The thing to optimize was the wait at the stops. The function took the length of each road and the speed on it, where a speed of zero meant the road was closed. Junctions, where roads meet without a stop, were added as a second kind of node.",
-            "A bus might need to go back to a stop to pick up more people. Traditional ant colony optimization does not let an ant double back on its path, so I modelled one that could visit the same point twice."
+            "The road network was first simplified into a graph. Each road became a straight line between its two ends that carries the road's real length, so only the distances and the connections are kept. Junctions, where roads meet without a stop, were added as a second kind of node.",
+            "The thing to optimize was the wait at the stops. The function took the length of each road and the speed on it, where a speed of zero meant the road was closed.",
+            "A bus might need to go back to a stop to pick up more people. Traditional ant colony optimization does not let an ant visit a point twice, so I modelled one that could. The one thing an ant could not do was turn straight back down the road it had just walked, unless it was at a dead end."
           ]
         }
       ]
@@ -115,7 +116,7 @@
           "size": "t",
           "text": [
             "The colony started collapsing. An ant would reach a junction or a stop it had already crossed, and its own fresh pheromone made it likely to turn down the same path again.",
-            "Pheromone built up in that one loop, more and more ants preferred it, and in the end every ant circled the loop without reaching a solution."
+            "Pheromone built up in that one loop and more and more ants preferred it. The roads they neglected dried up, the stops beyond those roads could no longer be reached, and in the end the ants circled without reaching a solution."
           ]
         },
         {
@@ -124,7 +125,7 @@
           "src": "/media/transitRoute/collapse_campus.mp4",
           "width": 720,
           "height": 816,
-          "alt": "A run of the ant colony code on the campus, drawn as a network of blue roads on white. Filled dots are the 17 stops, larger where more people board, and hollow dots are junctions. As the run goes on a few short roads grow thick and dark while most stay thin"
+          "alt": "A run of the ant colony code on the campus, drawn as a graph of straight blue roads on white. Filled dots are the 17 stops, larger where more people board, hollow dots are junctions, and the red dot is where the ants set out. As the run goes on some roads grow thick and dark, others fade away, and the stops beyond them are cut off"
         },
         {
           "type": "image",
