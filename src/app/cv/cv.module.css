@@ -1,0 +1,332 @@
+.about {
+  padding: var(--page-pt) var(--page-px) 100px;
+  max-width: var(--content-max-width);
+  margin-left: auto;
+  margin-right: auto;
+}
+
+/* ── What he studied, what he does now, the names he is credited under ── */
+/* The credentials, with where to reach him to their right */
+.top {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 60px;
+  align-items: start;
+  margin-bottom: var(--space-2xl);
+}
+
+.credentials {
+  display: flex;
+  gap: var(--space-xl);
+}
+
+.contact {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.contact a {
+  font-family: var(--font-sans);
+  font-style: normal;
+  font-weight: 700;
+  font-size: 0.8rem;
+  color: var(--foreground);
+  text-decoration: none;
+  transition: color var(--duration-base);
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  white-space: nowrap;
+}
+
+.contact a:hover {
+  color: var(--accent);
+}
+
+.contactExt {
+  width: 10px;
+  height: 10px;
+  flex-shrink: 0;
+  opacity: 0.4;
+}
+
+.credential {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.credential span {
+  font-family: var(--font-sans);
+  font-style: normal;
+  font-weight: 400;
+  font-size: 0.85rem;
+}
+
+.credLabel {
+  font-weight: 700;
+  font-size: 0.7rem;
+  letter-spacing: 0.01em;
+  opacity: 0.5;
+  margin-bottom: 4px;
+}
+
+.credential em {
+  font-style: italic;
+  font-family: var(--font-serif);
+}
+
+/* ── Sections ── */
+.section {
+  margin-bottom: var(--space-2xl);
+}
+
+.sectionTitle {
+  font-family: var(--font-sans);
+  font-weight: 700;
+  font-style: normal;
+  font-size: 0.7rem;
+  letter-spacing: 0.01em;
+  margin: 0 0 0;
+  padding: 12px 0;
+  border-bottom: 1px solid var(--foreground);
+  opacity: 0.5;
+}
+
+.list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+/* ── Shared row base ──
+   Each row owns its top border. The last row also owns a bottom border.
+   Each visible line is exactly one border — no overlaps. */
+.row,
+.exhibRow {
+  position: relative;
+  border-top: 1px solid var(--foreground);
+  transition: border-color var(--duration-base);
+}
+
+.row:last-child,
+.exhibRow:last-child {
+  border-bottom: 1px solid var(--foreground);
+}
+
+/* ── Row hover ──
+   Only a row with an outside link (.rowLink, stretched over the row) reacts, and only what would open turns
+   red: the name, the arrow and the row's two lines. The work title is its own link: over it the row stands
+   down and the title alone lights. Kept to devices that hover, so a tap leaves nothing stuck red. */
+@media (hover: hover) {
+  .row:has(.rowLink):hover,
+  .exhibRow:has(.rowLink):hover,
+  .row:has(.rowLink):hover + .row,
+  .exhibRow:has(.rowLink):hover + .exhibRow {
+    border-top-color: var(--accent);
+  }
+
+  .row:has(.rowLink):last-child:hover,
+  .exhibRow:has(.rowLink):last-child:hover {
+    border-bottom-color: var(--accent);
+  }
+
+  .row:hover .rowLink,
+  .exhibRow:hover .rowLink {
+    color: var(--accent);
+  }
+
+  .row:hover .extIcon,
+  .exhibRow:hover .extIcon {
+    opacity: 1;
+    color: var(--accent);
+  }
+
+  .workLink:hover {
+    color: var(--accent);
+    text-decoration-color: var(--accent);
+  }
+
+  .exhibRow:has(.workLink:hover),
+  .exhibRow:has(.workLink:hover) + .exhibRow {
+    border-top-color: var(--foreground);
+  }
+
+  .exhibRow:last-child:has(.workLink:hover) {
+    border-bottom-color: var(--foreground);
+  }
+
+  .exhibRow:has(.workLink:hover) .rowLink {
+    color: var(--foreground);
+  }
+
+  .exhibRow:has(.workLink:hover) .extIcon {
+    opacity: 0.5;
+    color: var(--foreground);
+  }
+}
+
+/* ── Row (3-col: speaking, press, experience) ── */
+.row {
+  display: grid;
+  grid-template-columns: 1fr auto auto;
+  gap: var(--space-lg);
+  align-items: baseline;
+  padding: 14px 40px 14px 0;
+}
+
+/* ── Exhibition row (4-col: fixed widths so columns align across sections) ── */
+.exhibRow {
+  display: grid;
+  grid-template-columns: 1fr 1fr 180px 110px;
+  gap: var(--space-lg);
+  align-items: baseline;
+  padding: 14px 40px 14px 0;
+}
+
+/* ── Stretched link — .rowLink::after covers entire row ── */
+.rowLink {
+  /* position: static (default) so ::after positions relative to the <li> */
+  font-family: var(--font-sans);
+  font-style: normal;
+  font-weight: 700;
+  font-size: clamp(1rem, 1.5vw, 1.3rem);
+  letter-spacing: 0.02em;
+  color: var(--foreground);
+  text-decoration: none;
+  transition: color var(--duration-base);
+}
+
+.rowLink::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+}
+
+/* ── Work link (exhibitions) — elevated above stretched link, sized to text only ── */
+/* The work or works of one showing, side by side */
+.works {
+  justify-self: start;
+  font-style: italic;
+  font-size: 0.95rem;
+}
+
+.workLink {
+  position: relative;
+  z-index: 1;
+  justify-self: start;
+  font-style: italic;
+  font-size: 0.95rem;
+  color: var(--foreground);
+  /* a thin underline at rest says "this opens", also where nothing hovers (phones) */
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 4px;
+  text-decoration-color: color-mix(in srgb, var(--foreground) 35%, transparent);
+  transition: color var(--duration-base), text-decoration-color var(--duration-base);
+}
+
+/* ── Row description (2nd col: speaking role, experience description) ── */
+.rowDesc {
+  font-style: italic;
+  font-family: var(--font-serif);
+  font-size: 0.95rem;
+  color: var(--foreground);
+  transition: color var(--duration-base);
+}
+
+.rowMain {
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+  min-width: 0;
+}
+
+.rowName {
+  font-family: var(--font-sans);
+  font-style: normal;
+  font-weight: 700;
+  font-size: clamp(1rem, 1.5vw, 1.3rem);
+  letter-spacing: 0.02em;
+  transition: color var(--duration-base);
+}
+
+.rowType {
+  font-family: var(--font-sans);
+  font-style: normal;
+  font-weight: 400;
+  font-size: 0.75rem;
+  color: var(--foreground);
+  letter-spacing: 0.01em;
+  transition: color var(--duration-base);
+}
+
+.rowMeta {
+  font-family: var(--font-sans);
+  font-style: normal;
+  font-weight: 400;
+  font-size: 0.85rem;
+  color: var(--foreground);
+  white-space: nowrap;
+  transition: color var(--duration-base);
+}
+
+.rowYear {
+  font-family: var(--font-sans);
+  font-style: normal;
+  font-weight: 400;
+  font-size: 0.85rem;
+  color: var(--foreground);
+  white-space: nowrap;
+  min-width: 32px;
+  transition: color var(--duration-base);
+}
+
+/* ── Row external icon — absolute right edge ── */
+.extIcon {
+  position: absolute;
+  right: var(--space-md);
+  top: 50%;
+  transform: translateY(-50%);
+  width: 14px;
+  height: 14px;
+  opacity: 0.5;
+  color: var(--foreground);
+  transition: opacity var(--duration-base), color var(--duration-base);
+}
+
+/* ── Mobile ── */
+@media (max-width: 700px) {
+  .about {
+    padding: var(--page-pt-mobile) var(--page-px-mobile) 60px;
+  }
+
+  .top {
+    grid-template-columns: 1fr;
+    gap: 24px;
+  }
+
+  .contact {
+    flex-direction: row;
+    flex-wrap: wrap;
+    gap: var(--space-sm);
+  }
+
+  .credentials {
+    flex-direction: column;
+    gap: 20px;
+  }
+
+  .row,
+  .exhibRow {
+    grid-template-columns: 1fr;
+    gap: var(--space-xs);
+    padding: 12px 0;
+  }
+
+  .rowMeta,
+  .rowYear {
+    text-align: left;
+  }
+}
