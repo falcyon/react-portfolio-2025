@@ -93,7 +93,10 @@ function cardOf(slug: string) {
  * to that year's place on the CV's line, and back. Called on the old page and again on the new one.
  */
 function nameShared() {
-  document.querySelectorAll<HTMLElement>("[data-door]").forEach((el) => travels(el, doorName(el.dataset.door ?? "")));
+  document.querySelectorAll<HTMLElement>("[data-door]").forEach((el) => {
+    // a block on Home that has not come down yet is not there to travel
+    if (getComputedStyle(el).visibility !== "hidden") travels(el, doorName(el.dataset.door ?? ""));
+  });
   const seen = new Set<string>();
   document.querySelectorAll<HTMLElement>("[data-year]").forEach((el) => {
     const year = el.dataset.year ?? "";
@@ -221,6 +224,17 @@ export function closeProject(slug: string, go: () => void) {
   }), page && !still ? 240 : 0);
 }
 
+/**
+ * From Work back to Home the three group buttons do not travel anywhere: Home lets its three blocks fall in from the
+ * top again, so on Work they simply drop, one after another, down and out of the window (there is no floor there).
+ */
+function nameDrop() {
+  document.querySelectorAll<HTMLElement>("[data-door]").forEach((el, i) => {
+    nameEl(el, `vt-drop-${i}`);
+    el.style.setProperty("view-transition-class", "vt-drop");
+  });
+}
+
 export default function PageTransitions() {
   const pathname = usePathname();
   const router = useRouter();
@@ -260,7 +274,12 @@ export default function PageTransitions() {
       } else {
         const a0 = NAV_ORDER.indexOf(section(from));
         const a1 = NAV_ORDER.indexOf(section(url.pathname));
-        runTransition(go, "page", { dir: a0 !== -1 && a1 !== -1 && a1 < a0 ? "back" : "fwd", before: nameShared, arrived: nameShared });
+        const toHome = url.pathname === "/" && isWorkPath(from);
+        runTransition(go, "page", {
+          dir: a0 !== -1 && a1 !== -1 && a1 < a0 ? "back" : "fwd",
+          before: toHome ? nameDrop : nameShared,
+          arrived: toHome ? undefined : nameShared,
+        });
       }
     };
     document.addEventListener("click", onClick, true);

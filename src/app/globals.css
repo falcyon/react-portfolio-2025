@@ -86,6 +86,22 @@ body {
   html[data-vt="page"][data-vt-dir="back"]::view-transition-old(.vt-travel):only-child { animation-name: vt-leave-back; }
   html[data-vt="page"][data-vt-dir="back"]::view-transition-new(.vt-travel):only-child { animation-name: vt-enter-back; }
 
+  /* From Work back to Home the three group buttons drop out of the window, one after another, each turning its own
+     way as it goes (PageTransitions names them vt-drop-0, 1 and 2) */
+  html[data-vt="page"]::view-transition-old(.vt-drop) {
+    animation: 560ms cubic-bezier(0.55, 0, 1, 0.7) both vt-drop-a;
+  }
+
+  html[data-vt="page"]::view-transition-old(vt-drop-1) {
+    animation-name: vt-drop-b;
+    animation-delay: 80ms;
+  }
+
+  html[data-vt="page"]::view-transition-old(vt-drop-2) {
+    animation-name: vt-drop-c;
+    animation-delay: 160ms;
+  }
+
   /* Home, Work and About lie side by side: the whole page slides across by the width of the window */
   html[data-vt="page"]::view-transition-old(root),
   html[data-vt="page"]::view-transition-new(root) {
@@ -200,6 +216,9 @@ body {
 @keyframes vt-frame-open { to { transform: translate(-4px, -4px); width: calc(100vw + 8px); height: calc(100vh + 8px); } }
 @keyframes vt-out { to { opacity: 0; } }
 @keyframes vt-in { from { opacity: 0; } }
+@keyframes vt-drop-a { to { transform: translateY(120vh) rotate(16deg); } }
+@keyframes vt-drop-b { to { transform: translateY(120vh) rotate(-11deg); } }
+@keyframes vt-drop-c { to { transform: translateY(120vh) rotate(24deg); } }
 @keyframes vt-leave-fwd { to { transform: translateX(-100vw); } }
 @keyframes vt-enter-fwd { from { transform: translateX(100vw); } }
 @keyframes vt-leave-back { to { transform: translateX(100vw); } }
