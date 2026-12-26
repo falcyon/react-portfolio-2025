@@ -71,6 +71,8 @@ const toPx = (m: number) => m * PPM;
 // the ground is the bottom edge of the scene, which is the top edge of the footer
 const FLOOR_INSET = 0;
 
+/** the size of the type on the three blocks, in pixels (the sentences' size is in the stylesheet) */
+const BLOCK_PX = 20;
 /** where the middle of the hanging name is, as a share of the height: a little above the middle of the window */
 const NAME_MIDDLE = 0.46;
 
@@ -186,7 +188,8 @@ export default function HomeHang() {
       // one (a phone) the name is in the middle, drawn larger for the window's width, and the sentences are under it.
       const beside = cw >= 760;
       const unit = beside ? Math.max(2, Math.min(cw * 0.0056, 6)) : Math.min(6, cw * 0.0105);
-      const blockFontSize = Math.max(14, Math.min(cw * 0.018, 24));
+      // one size on every window that has the name and the text side by side. Only a narrow window gets a smaller one
+      const blockFontSize = beside ? BLOCK_PX : 16;
 
       for (const block of BLOCKS) {
         const el = elRefs.current[block.id];
@@ -243,13 +246,12 @@ export default function HomeHang() {
       let startX = (cw - nameW) / 2;
       const under = underRef.current;
       if (under) {
+        // Beside the name the text has one fixed size and its lines break only where the sentences say, so it is the
+        // same on every window. (It used to be scaled to the name's width from the width of the text's box, which
+        // depended on how much room the window left it: tiny on a wide window, huge on a small one.)
+        if (beside) under.dataset.beside = ""; else delete under.dataset.beside;
+        under.style.left = "0px";
         under.style.width = beside ? "" : `${Math.min(cw * 0.88, 440)}px`;
-        // beside the name the text is set at the size at which its longest line is about as wide as the name
-        under.style.fontSize = "";
-        if (beside) {
-          const base = parseFloat(getComputedStyle(under).fontSize);
-          under.style.fontSize = `${Math.max(12, Math.min(22, (base * nameW) / under.offsetWidth))}px`;
-        }
         const underW = under.offsetWidth;
         if (beside) startX = (cw - nameW - between - underW) / 2;
         under.style.left = `${beside ? startX + nameW + between : (cw - underW) / 2}px`;

@@ -14,9 +14,19 @@
   display: flex;
   flex-direction: column;
   gap: 1.5em;
-  /* on a wide window the size is set so that the text is as wide as the name (HomeHang) */
-  font-size: clamp(0.8rem, 1.05vw, 0.95rem);
+  font-size: 0.85rem;
   pointer-events: none;
+}
+
+/* Beside the name: one fixed size, at which the longest line is as wide as the name at its full size (366 px), and
+   lines that break only where the sentences say (the line breaks in about.json), whatever the window's width */
+.under[data-beside] {
+  font-size: 15.7px;
+}
+
+.under[data-beside] .says {
+  max-width: none;
+  white-space: pre;
 }
 
 /* Each sentence is two lines of about the same length */
