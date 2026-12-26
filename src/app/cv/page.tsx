@@ -11,6 +11,14 @@ export const metadata: Metadata = {
   alternates: { canonical: "/cv" },
 };
 
+// One row for each showing. Two works shown at the same place and time (PROMPT) share a row.
+const shows = aboutData.exhibitions.reduce<(typeof aboutData.exhibitions[number] & { works: { work: string; slug: string }[] })[]>((rows, e) => {
+  const last = rows[rows.length - 1];
+  if (last && last.venue === e.venue && last.year === e.year) last.works.push({ work: e.work, slug: e.slug });
+  else rows.push({ ...e, works: [{ work: e.work, slug: e.slug }] });
+  return rows;
+}, []);
+
 export default function CvPage() {
   return (
     <main className={styles.about}>
@@ -35,7 +43,7 @@ export default function CvPage() {
       <section className={styles.section}>
         <h2 className={styles.sectionTitle}>Exhibitions, Hackathons & Festivals</h2>
         <ul className={styles.list}>
-          {aboutData.exhibitions.map((e) => (
+          {shows.map((e) => (
             <li key={e.venue + e.year} className={styles.exhibRow}>
               {e.href ? (
                 <a href={e.href} target="_blank" rel="noopener noreferrer" className={styles.rowLink}>
@@ -44,9 +52,16 @@ export default function CvPage() {
               ) : (
                 <span className={styles.rowName}>{e.venue}</span>
               )}
-              <Link href={`/projects/${e.slug}`} className={styles.workLink}>
-                {e.work}
-              </Link>
+              <span className={styles.works}>
+                {e.works.map((w, i) => (
+                  <span key={w.slug}>
+                    {i > 0 && ", "}
+                    <Link href={`/projects/${w.slug}`} className={styles.workLink}>
+                      {w.work}
+                    </Link>
+                  </span>
+                ))}
+              </span>
               <span className={styles.rowMeta}>{e.location}</span>
               <span className={styles.rowYear}>{e.year}</span>
               {e.href && <ExternalIcon className={styles.extIcon} />}

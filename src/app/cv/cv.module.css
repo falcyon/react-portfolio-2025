@@ -166,6 +166,13 @@
 }
 
 /* ── Work link (exhibitions) — elevated above stretched link, sized to text only ── */
+/* The work or works of one showing, side by side */
+.works {
+  justify-self: start;
+  font-style: italic;
+  font-size: 0.95rem;
+}
+
 .workLink {
   position: relative;
   z-index: 1;
