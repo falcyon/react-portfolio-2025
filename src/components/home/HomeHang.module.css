@@ -7,20 +7,24 @@
   overflow: hidden;
 }
 
-/* The three sentences under the hanging name. Their top, left and width are set from the letters, so the text is
-   exactly as wide as the name */
+/* The three sentences, one under another. Their place is set from the letters (HomeHang): beside the name on a wide
+   window, under it on a narrow one */
 .under {
   position: absolute;
   display: flex;
   flex-direction: column;
-  gap: 8px;
+  gap: 10px;
   pointer-events: none;
 }
 
+/* Each sentence is two lines of about the same length */
 .says {
+  width: fit-content;
+  max-width: 24em;
   margin: 0;
   font-size: clamp(0.8rem, 1.05vw, 0.95rem);
   line-height: 1.4;
+  text-wrap: balance;
   transition: color 0.3s ease, opacity 0.3s ease;
 }
 
@@ -84,6 +88,8 @@
   padding: 0.12em 0.4em;
   user-select: none;
   will-change: transform;
+  /* not seen until it is let go from above (HomeHang) */
+  visibility: hidden;
   transition: color 0.3s ease, border-color 0.3s ease, opacity 0.3s ease;
 }
 
