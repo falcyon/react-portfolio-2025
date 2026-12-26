@@ -64,17 +64,24 @@
 @media (prefers-reduced-motion: no-preference) {
     :global([data-reveal-on] [data-rv]) {
         opacity: 0;
-        transform: translateY(16px);
     }
 
-    :global([data-reveal-on] [data-rv="media"]) {
-        transform: scale(0.85);
+    :global([data-reveal-on] [data-rv="zoom"]) {
+        transform: scale(0.8);
     }
 
     :global([data-reveal-on] [data-rv][data-shown]) {
         opacity: 1;
         transform: none;
         transition: opacity 520ms ease var(--rv-delay, 0ms), transform 620ms cubic-bezier(0.2, 0.7, 0.2, 1) var(--rv-delay, 0ms);
+    }
+
+    /* Closing: everything but the header's travelling text goes first (PageTransitions marks the page as leaving) */
+    .projectPageDiv:global([data-leaving]) :global([data-rv]),
+    .projectPageDiv:global([data-leaving]) .closeButton,
+    .projectPageDiv:global([data-leaving]) .endOfPage {
+        opacity: 0;
+        transition: opacity 220ms ease;
     }
 }
 

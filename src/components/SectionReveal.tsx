@@ -4,19 +4,20 @@ import { useLayoutEffect } from "react";
 
 /**
  * Brings a project page's pieces in one by one: the ones in view when the page opens, then each next lot as it is
- * scrolled to. Pictures and films grow in from a little smaller, text rises a little (ProjectPage.module.css).
- * The pieces are the children of every [data-reveal-group], and anything marked [data-reveal], inside [data-reveal-root].
+ * scrolled to, in the order they are on the page. The header's lines (marked [data-reveal]) fade in. The sections,
+ * text and pictures alike (the children of every [data-reveal-group]), grow in from a little smaller.
+ * All of it inside [data-reveal-root], styled in ProjectPage.module.css.
  */
 export default function SectionReveal() {
   useLayoutEffect(() => {
     const root = document.querySelector<HTMLElement>("[data-reveal-root]");
     if (!root || window.matchMedia("(prefers-reduced-motion: reduce)").matches || !("IntersectionObserver" in window)) return;
     const items = [...root.querySelectorAll<HTMLElement>("[data-reveal], [data-reveal-group] > *")];
-    items.forEach((el) => { el.dataset.rv = el.querySelector("img, video") ? "media" : "text"; });
+    items.forEach((el) => { el.dataset.rv = el.hasAttribute("data-reveal") ? "fade" : "zoom"; });
     root.dataset.revealOn = "";
 
-    // Opened from Work, the header's text is still travelling to its place: the rest waits for it
-    let wait = document.documentElement.dataset.arrive === "stage" ? 420 : 60;
+    // Opened from Work, the header's text is still travelling to its place: the rest waits until it has landed
+    let wait = document.documentElement.dataset.vt === "stage" ? 820 : 60;
     const io = new IntersectionObserver((entries) => {
       const seen = entries.filter((e) => e.isIntersecting).map((e) => e.target as HTMLElement);
       seen.sort((a, b) => items.indexOf(a) - items.indexOf(b));

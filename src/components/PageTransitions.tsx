@@ -169,10 +169,13 @@ export function openFromStage(go: () => void, parts: { frame: Element | null; cu
 
 /** Leave a project page for the place it was opened from: the view pulls back out to the project's card. */
 export function closeProject(slug: string, go: () => void) {
-  // The way in, backwards: the header's text travels back to the top of the project's square on Work while the
+  // Everything but the header's text goes first (ProjectPage.module.css), then the way in, backwards: the header's text travels back to the top of the project's square on Work while the
   // outline closes in from the edges of the window. The card arrives open (ProjectsGrid reads returnSlug) and
   // lets its picture down afterwards.
-  runTransition(go, "unstage", {
+  const page = document.querySelector<HTMLElement>("[data-reveal-root]");
+  const still = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  if (page && !still) page.dataset.leaving = "";
+  setTimeout(() => runTransition(go, "unstage", {
     before: () => {
       transitionState.returnSlug = slug;
       travels(document.querySelector("[data-vt-title]"), "vt-title");
@@ -189,7 +192,7 @@ export function closeProject(slug: string, go: () => void) {
       travels(card.querySelector("[data-vt-year]"), "vt-year");
       card.querySelectorAll<HTMLElement>("[data-vt-tag]").forEach((el) => travels(el, tagTransitionName(el.dataset.vtTag ?? "")));
     },
-  });
+  }), page && !still ? 240 : 0);
 }
 
 export default function PageTransitions() {
