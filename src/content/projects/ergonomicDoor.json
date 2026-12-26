@@ -22,8 +22,8 @@
           "type": "text",
           "size": "t",
           "text": [
-            "I was taking two courses at IIT Bombay. One was Engineering Optimization, for my aerospace degree, and the other was Human Ergonomics, for my minor in industrial design. I took this opportunity to combine my learnings from both courses into one project.",
-            "I used a genetic algorithm to re-envision a classroom door from first principles, for people with disabilities. This was my first foray into machine learning and intelligence."
+            "In 2015 I was taking two courses at IIT Bombay, Engineering Design Optimization for my aerospace degree and Introduction to Ergonomics for my minor in industrial design. Each needed a project, and I saw that one could serve both.",
+            "The ergonomics project was a classroom door, redesigned from first principles for people with disabilities. I used a genetic algorithm from the optimization course to find its dimensions and material. It was my first foray into machine learning."
           ]
         },
         {
@@ -53,7 +53,7 @@
           "type": "text",
           "size": "t",
           "text": [
-            "From Human Ergonomics I took the way of looking at the problem. It was taken from three sides, the person, the door and the environment. Each side had its own issues and needed its own solutions."
+            "From Introduction to Ergonomics I took the way of looking at the problem. It was taken from three sides, the person, the door and the environment. Each side had its own issues and needed its own solutions."
           ]
         },
         {
@@ -72,25 +72,17 @@
           "type": "text",
           "size": "t",
           "text": [
-            "From Engineering Optimization I took the way of arriving at the door. A genetic algorithm took the height, width, thickness and material of the door, with properties such as temperature resistance and toughness.",
+            "From Engineering Design Optimization I took the way of arriving at the door. A genetic algorithm took the height, width, thickness and material of the door, with properties such as temperature resistance and toughness.",
             "It ran ten generations of ten doors each, with a one in five chance of mutation, and kept the door with the best fitness. I wrote it as Excel macros in VBA."
           ]
         },
         {
           "type": "image",
-          "size": "t",
+          "size": "t2",
           "src": "/media/ergonomicDoor/code.webp",
           "width": 1343,
           "height": 702,
           "alt": "A snapshot of the genetic algorithm’s code in the Excel macro editor"
-        },
-        {
-          "type": "image",
-          "size": "t",
-          "src": "/media/ergonomicDoor/fitness.webp",
-          "width": 1303,
-          "height": 580,
-          "alt": "The output of one run. A table of doors with their height, width, thickness and material, and a chart of the fitness function levelling off over the generations"
         }
       ]
     },
@@ -109,10 +101,25 @@
       "sections": [
         {
           "type": "text",
-          "size": "t2",
+          "size": "t",
           "text": [
-            "The door is non-intrusive in a classroom, and it shows whether a class is in session without being opened."
+            "The door slides open, which takes the least effort and the least space. A status board on it shows the class and whether it is in session, so nobody has to open it to find out. Vents even out the pressure across the door, and the handle can be gripped with wet hands."
           ]
+        },
+        {
+          "type": "text",
+          "size": "t",
+          "text": [
+            "In a run of 250 doors the algorithm settled on aluminium, 208 cm tall, at the thinnest setting it was allowed. It also made the door 149 cm wide, much wider than a classroom door usually is."
+          ]
+        },
+        {
+          "type": "image",
+          "size": "t",
+          "src": "/media/ergonomicDoor/fitness.webp",
+          "width": 1303,
+          "height": 580,
+          "alt": "The output of one run. A table of doors with their height, width, thickness and material, and a chart of the fitness function levelling off over the generations"
         }
       ]
     }
