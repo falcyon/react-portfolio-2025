@@ -117,26 +117,41 @@ function buildParts() {
   ELEMENTS.forEach((el, i) => {
     if (!el.cutout_path) return;
     const bb = el.bbox_pct;
-    const img = document.createElement('img');
-    img.className = 'part'; img.id = 'part-' + i; img.src = el.cutout_path; img.alt = '';
-    img.style.left = bb[0] + '%'; img.style.top = bb[1] + '%';
-    img.style.width = (bb[2] - bb[0]) + '%'; img.style.height = (bb[3] - bb[1]) + '%';
-    layer.appendChild(img);
+    // The arms are one cutout holding both arms. It is laid down twice, each copy showing one side of it,
+    // so that in the exploded view the two arms can part to the left and to the right.
+    const sides = PART_SPLIT[el.key] ? ['left', 'right'] : [''];
+    sides.forEach((side) => {
+      const img = document.createElement('img');
+      img.className = 'part'; img.id = 'part-' + i + (side ? '-' + side : ''); img.src = el.cutout_path; img.alt = '';
+      img.style.left = bb[0] + '%'; img.style.top = bb[1] + '%';
+      img.style.width = (bb[2] - bb[0]) + '%'; img.style.height = (bb[3] - bb[1]) + '%';
+      if (side) img.style.clipPath = side === 'left' ? 'inset(0 50% 0 0)' : 'inset(0 0 0 50%)';
+      layer.appendChild(img);
+    });
   });
 }
 
 // How far each part travels in the exploded view, as a share of the photo's width and height.
 // An element the table does not name moves straight out from the middle of the photo.
 const PART_PUSH = { 'head': [5, -7], 'upper-clothes': [-16, -2], 'arms': [24, 0], 'pants': [-6, 4], 'shoes': [8, 6] };
+// An element whose cutout holds a left and a right half that part from each other: how far each half travels.
+const PART_SPLIT = { 'arms': { left: [-26, 0], right: [9, 0] } };
 function explodeParts(on) {
   const box = document.getElementById('photo-box');
-  ELEMENTS.forEach((el, i) => {
-    const img = document.getElementById('part-' + i);
+  const move = (img, p) => {
     if (!img) return;
-    const p = PART_PUSH[el.key] || [((el.x_pct || 50) - 50) * 0.4, ((el.y_pct || 50) - 50) * 0.4];
     img.style.transform = on
       ? 'translate(' + (p[0] / 100 * box.offsetWidth).toFixed(1) + 'px,' + (p[1] / 100 * box.offsetHeight).toFixed(1) + 'px)'
       : '';
+  };
+  ELEMENTS.forEach((el, i) => {
+    const split = PART_SPLIT[el.key];
+    if (split) {
+      move(document.getElementById('part-' + i + '-left'), split.left);
+      move(document.getElementById('part-' + i + '-right'), split.right);
+      return;
+    }
+    move(document.getElementById('part-' + i), PART_PUSH[el.key] || [((el.x_pct || 50) - 50) * 0.4, ((el.y_pct || 50) - 50) * 0.4]);
   });
 }
 
@@ -460,7 +475,7 @@ function stage3Render() {
   if (!match) return;
 
   // The element in question stays solid on the photo. The rest of the photo is translucent (see .part in the stylesheet).
-  document.querySelectorAll('.part').forEach(p => p.classList.toggle('active', p.id === 'part-' + ei));
+  document.querySelectorAll('.part').forEach(p => p.classList.toggle('active', p.id === 'part-' + ei || p.id.startsWith('part-' + ei + '-')));
 
   const img = document.getElementById('carousel-img');
   img._tags = Array.isArray(match.tags) ? match.tags : [];

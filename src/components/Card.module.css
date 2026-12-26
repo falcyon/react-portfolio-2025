@@ -234,7 +234,13 @@
   }
 
   .cardTags {
-    display: none;
+    gap: 3px;
+    margin-top: 6px;
+  }
+
+  .cardTag {
+    font-size: 0.6rem;
+    padding: 1px 5px;
   }
 }
 

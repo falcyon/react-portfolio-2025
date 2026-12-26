@@ -50,8 +50,11 @@ body.stage-2 .person-column { transform: translateX(-180px); }
 }
 body.stage-3 .lineage-column,
 body.stage-4 .route-column { display: flex; flex-direction: column; opacity: 1; }
-/* Delay the fade-in so col 1 shrink + col 2 FLIP finish first (~1s). */
-body.stage-3 .lineage-column { transition: opacity 0.4s ease 1s; }
+/* The work waits until the photo has closed up and finished sliding (~1s), then fades in. An animation, because
+   the column comes from display: none, and a transition does not run from there (the work used to appear at once,
+   while the photo was still in parts). */
+body.stage-3 .lineage-column { animation: column-in 0.4s ease 1.1s both; }
+@keyframes column-in { from { opacity: 0; } }
 
 /* ===== photo ===== */
 .photo-box {
