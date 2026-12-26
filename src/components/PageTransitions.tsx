@@ -13,7 +13,7 @@ import { usePathname, useRouter } from "next/navigation";
  * A browser without View Transitions, or a visitor who asked for reduced motion, changes pages at once.
  */
 
-type Kind = "page" | "open" | "close" | "stage";
+type Kind = "page" | "open" | "close" | "stage" | "unstage";
 
 /** Read by components that behave differently once the site is running in the browser. */
 export const transitionState = {
@@ -169,12 +169,26 @@ export function openFromStage(go: () => void, parts: { frame: Element | null; cu
 
 /** Leave a project page for the place it was opened from: the view pulls back out to the project's card. */
 export function closeProject(slug: string, go: () => void) {
-  runTransition(go, "close", {
+  // The way in, backwards: the header's text travels back to the top of the project's square on Work while the
+  // outline closes in from the edges of the window. The card arrives open (ProjectsGrid reads returnSlug) and
+  // lets its picture down afterwards.
+  runTransition(go, "unstage", {
     before: () => {
       transitionState.returnSlug = slug;
+      travels(document.querySelector("[data-vt-title]"), "vt-title");
+      travels(document.querySelector("[data-vt-desc]"), "vt-desc");
+      travels(document.querySelector("[data-vt-year]"), "vt-year");
+      document.querySelectorAll<HTMLElement>("[data-vt-tag]").forEach((el) => travels(el, tagTransitionName(el.dataset.vtTag ?? "")));
     },
-    // By now the browser has put the scroll position back, so the card is where it will be seen
-    ready: () => setOrigin(cardOf(slug)),
+    arrived: () => {
+      const card = cardOf(slug);
+      if (!card || !card.hasAttribute("data-lift")) return;
+      nameEl(card.querySelector("[data-vt-thumb]"), "vt-frame");
+      travels(card.querySelector("[data-vt-title]"), "vt-title");
+      travels(card.querySelector("[data-vt-desc]"), "vt-desc");
+      travels(card.querySelector("[data-vt-year]"), "vt-year");
+      card.querySelectorAll<HTMLElement>("[data-vt-tag]").forEach((el) => travels(el, tagTransitionName(el.dataset.vtTag ?? "")));
+    },
   });
 }
 

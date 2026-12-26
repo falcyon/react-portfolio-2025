@@ -16,7 +16,7 @@ export default function SectionReveal() {
     root.dataset.revealOn = "";
 
     // Opened from Work, the header's text is still travelling to its place: the rest waits for it
-    let wait = document.documentElement.dataset.arrive === "stage" ? 560 : 60;
+    let wait = document.documentElement.dataset.arrive === "stage" ? 420 : 60;
     const io = new IntersectionObserver((entries) => {
       const seen = entries.filter((e) => e.isIntersecting).map((e) => e.target as HTMLElement);
       seen.sort((a, b) => items.indexOf(a) - items.indexOf(b));

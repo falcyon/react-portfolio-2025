@@ -46,9 +46,19 @@
   transition: grid-template-columns 360ms cubic-bezier(0.3, 0, 0.1, 1);
 }
 
+/* The letters keep to the right end of the growing gap, so they slide out from under the L's edge */
+.logoRest {
+  overflow-x: clip;
+}
+
 .logoRest > span {
   min-width: 0;
-  overflow-x: clip;
+  display: flex;
+  justify-content: flex-end;
+}
+
+.logoRest > span > span {
+  flex: none;
 }
 
 .logo:hover .logoRest,

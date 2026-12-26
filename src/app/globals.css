@@ -117,7 +117,16 @@ body {
   }
 
   html[data-vt="stage"]::view-transition-new(root) {
-    animation: 300ms ease 220ms both vt-in;
+    animation: 225ms ease 165ms both vt-in;
+  }
+
+  /* And back out to Work, the same way in reverse */
+  html[data-vt="unstage"]::view-transition-old(root) {
+    animation: 180ms ease both vt-out;
+  }
+
+  html[data-vt="unstage"]::view-transition-new(root) {
+    animation: 225ms ease 165ms both vt-in;
   }
 
   /* The square's outline grows until it passes the edges of the window, in step with the text that travels:
@@ -126,7 +135,15 @@ body {
   ::view-transition-group(vt-frame) {
     box-sizing: border-box;
     border: 1.5px solid var(--foreground);
-    animation: 1040ms cubic-bezier(0.45, 0, 0.15, 1) both vt-frame-open;
+    animation: 780ms cubic-bezier(0.45, 0, 0.15, 1) both vt-frame-open;
+  }
+
+  html[data-vt="unstage"]::view-transition-group(vt-frame) {
+    animation-name: vt-frame-close;
+  }
+
+  ::view-transition-new(vt-frame) {
+    display: none;
   }
 
   ::view-transition-old(vt-frame) {
@@ -141,13 +158,13 @@ body {
 
   /* The name, description, year and tags set off then, and take their time to reach the page's header */
   ::view-transition-group(.vt-travel) {
-    animation-duration: 1040ms;
+    animation-duration: 780ms;
     animation-timing-function: cubic-bezier(0.45, 0, 0.15, 1);
   }
 
   ::view-transition-old(.vt-travel),
   ::view-transition-new(.vt-travel) {
-    animation-duration: 1040ms;
+    animation-duration: 780ms;
   }
 
   /* The name keeps its shape, so it simply grows as it travels (the browser's own cross-fade, over the whole way).
@@ -160,11 +177,11 @@ body {
   }
 
   ::view-transition-old(vt-desc) {
-    animation: 500ms ease both vt-out;
+    animation: 375ms ease both vt-out;
   }
 
   ::view-transition-new(vt-desc) {
-    animation: 500ms ease both vt-in;
+    animation: 375ms ease both vt-in;
   }
 }
 
@@ -172,6 +189,7 @@ body {
   from { clip-path: inset(calc(var(--vt-cut, 0.5) * 100%) 0 0 0); }
   to { clip-path: inset(100% 0 0 0); transform: translateY(calc((var(--vt-cut, 0.5) - 1) * 100%)); }
 }
+@keyframes vt-frame-close { from { transform: translate(-4px, -4px); width: calc(100vw + 8px); height: calc(100vh + 8px); } }
 @keyframes vt-frame-open { to { transform: translate(-4px, -4px); width: calc(100vw + 8px); height: calc(100vh + 8px); } }
 @keyframes vt-out { to { opacity: 0; } }
 @keyframes vt-in { from { opacity: 0; } }

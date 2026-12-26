@@ -15,6 +15,7 @@ import { transitionState, openFromStage } from "./PageTransitions";
 
 const FLIP_DURATION = 450; // ms — matches --duration-slow
 const EXIT_DURATION = 620; // a card leaving after a filter change: it shrinks and fades first
+const TRAVEL_MS = 780;    // the text travelling between a card and its project page, as globals.css times it
 const LIFT_MS = 340;       // the picture lifting, as Card.module.css times it
 const LIFT_PAD = 14;       // the room kept around a card's text when it sits inside the square
 const TAG_DURATION = 320;   // a filter tag coming in or going out
@@ -97,7 +98,16 @@ function GridCard({
   const videoRef = useRef<HTMLVideoElement>(null);
   const router = useRouter();
   const rootRef = useRef<HTMLDivElement | null>(null);
-  const [opening, setOpening] = useState(false);
+  // Coming back from this project's page, the card arrives as it left: picture up, text at the top of the square
+  const [opening, setOpening] = useState(() => !project.locked && transitionState.returnSlug === project.slug);
+  useLayoutEffect(() => {
+    if (!opening) return;
+    measure();
+    const timer = setTimeout(() => setOpening(false), TRAVEL_MS + 60);
+    return () => clearTimeout(timer);
+    // only on arrival
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
 
   // How far the name, description and tags have to rise to sit inside the square, a little above its bottom edge
   const measure = () => {
@@ -212,9 +222,9 @@ function GridCard({
       </div>
       <div className={cardStyles.cardInfo}>
         <CardName name={project.name} />
-        <span className={cardStyles.cardYear}>{project.year}</span>
+        <span className={cardStyles.cardYear} data-vt-year>{project.year}</span>
       </div>
-      <p className={cardStyles.cardDescription}>{project.description}</p>
+      <p className={cardStyles.cardDescription} data-vt-desc>{project.description}</p>
     </>
   );
 
@@ -223,6 +233,7 @@ function GridCard({
       ref={(el) => { rootRef.current = el; cardRef?.(el); }}
       className={`${cardStyles.card} ${project.locked ? "" : cardStyles.lift} ${opening ? cardStyles.opening : ""}`}
       data-vt-card
+      data-lift={project.locked ? undefined : ""}
       data-slug={project.slug}
       onPointerEnter={measure}
     >
@@ -257,6 +268,7 @@ function GridCard({
           <button
             key={tag}
             data-tag={tag}
+            data-vt-tag={tag}
             className={`${cardStyles.cardTag} ${activeTags.has(tag) ? cardStyles.cardTagActive : ""}`}
             onClick={() => onTagClick(tag)}
           >
@@ -545,12 +557,17 @@ export default function ProjectsGrid({
 
   // The tags on show, with the ones just dropped kept in their old places while they shrink away
   const visibleKey = visibleTags.join("|");
-  const [tagList, setTagList] = useState(() => visibleTags.map((tag) => ({ tag, leaving: false })));
+  const [tagList, setTagList] = useState(() => visibleTags.map((tag) => ({ tag, leaving: false, wait: 0 })));
   useEffect(() => {
     const now = visibleKey ? visibleKey.split("|") : [];
     setTagList((prev) => {
-      const out = now.map((tag) => ({ tag, leaving: false }));
-      prev.forEach((it, i) => { if (!now.includes(it.tag)) out.splice(Math.min(i, out.length), 0, { tag: it.tag, leaving: true }); });
+      // First the dropped ones shrink away and the row closes up. Only then do the new ones grow in, pushing the rest along
+      const going = prev.some((it) => !it.leaving && !now.includes(it.tag));
+      const out = now.map((tag) => {
+        const was = prev.find((it) => it.tag === tag && !it.leaving);
+        return { tag, leaving: false, wait: was ? was.wait : going ? TAG_DURATION : 0 };
+      });
+      prev.forEach((it, i) => { if (!now.includes(it.tag)) out.splice(Math.min(i, out.length), 0, { tag: it.tag, leaving: true, wait: 0 }); });
       return out;
     });
     const timer = setTimeout(() => setTagList((list) => list.filter((it) => !it.leaving)), TAG_DURATION + 30);
@@ -578,10 +595,11 @@ export default function ProjectsGrid({
         )}
 
         <div className={styles.tagsRow}>
-          {tagList.map(({ tag, leaving }) => (
+          {tagList.map(({ tag, leaving, wait }) => (
             <button
               key={tag}
               className={`${styles.tagBtn} ${styles.tagIn} ${leaving ? styles.tagOut : ""} ${activeTags.has(tag) ? styles.tagActive : ""}`}
+              style={wait && !leaving ? { animationDelay: `${wait}ms` } : undefined}
               onClick={() => toggleTag(tag)}
               disabled={leaving}
             >
