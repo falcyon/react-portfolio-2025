@@ -309,16 +309,10 @@ export default function HomeHang() {
       };
 
       // --- The three blocks and then the tags, falling in one after another from above the window. They are plain
-      // bodies like any other, let go beside the hanging name so that they reach the ground and do not come to rest
-      // on top of the letters: Designer just left of the name, Engineer just right of it, Artist beyond Engineer ---
-      const nameLeft = startX, nameRight = startX + WORDMARK_W * unit;
-      const gap = Math.max(30, cw * 0.03);
-      const half = (id: string) => (elSizes[id]?.w ?? 120) / 2;
-      const drops = [
-        nameLeft - gap - half(BLOCKS[0].id),
-        nameRight + gap + half(BLOCKS[1].id),
-        nameRight + gap * 2 + half(BLOCKS[1].id) * 2 + half(BLOCKS[2].id),
-      ];
+      // bodies like any other, and they come down in the middle of the window, on the hanging name and round it:
+      // they strike the letters, slide off or stay lying on them, and pile up underneath ---
+      const nameLeft = startX, nameW = WORDMARK_W * unit;
+      const drops = [nameLeft + nameW * 0.12, nameLeft + nameW * 0.5, nameLeft + nameW * 0.88];
       const fall = (id: string, x: number, y: number, density: number) => {
         const size = elSizes[id] || { w: 120, h: 30 };
         const body = world.createDynamicBody({
@@ -331,12 +325,9 @@ export default function HomeHang() {
         bodies[id] = body;
       };
       BLOCKS.forEach((block, i) => fall(block.id, drops[i], -ch * 0.9 - i * 220, 1.2));
-      // the tags come down on both sides of the name, away from the letters
+      // the tags come down over the name and a little to either side of it
       TAGS.forEach((tag, i) => {
-        const left = i % 2 === 0;
-        const room = left ? nameLeft - gap * 2 : cw - nameRight - gap * 2;
-        const x = left ? gap + Math.random() * Math.max(10, room - gap) : nameRight + gap * 2 + Math.random() * Math.max(10, room - gap);
-        fall(tag.id, x, -ch * 0.9 - BLOCKS.length * 220 - 200 - i * 110, 0.8);
+        fall(tag.id, nameLeft - nameW * 0.35 + Math.random() * nameW * 1.7, -ch * 0.9 - BLOCKS.length * 220 - 200 - i * 110, 0.8);
       });
 
       // --- Cursor body (visible red box, follows mouse via kinematic) ---
