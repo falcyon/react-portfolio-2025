@@ -80,16 +80,20 @@ const PRESETS: { label: string; group: string | null }[] = [
   ...GROUPS.map((g) => ({ label: g.label, group: g.tag })),
 ];
 
-function GridCard({
+/** A project's card, on Work and under Selected Work on home: the picture lifts on hover, and a click opens the project out of it. */
+export function GridCard({
   project,
   onTagClick,
   activeTags,
   cardRef,
+  event = "project-click",
 }: {
   project: Project;
   onTagClick: (tag: string) => void;
   activeTags: Set<string>;
   cardRef?: (el: HTMLDivElement | null) => void;
+  /** the name the click is counted under */
+  event?: string;
 }) {
   const isVideo = /\.(mp4|webm|ogg)$/i.test(project.thumbnail);
   const alreadyLoaded = loadedMedia.has(project.thumbnail);
@@ -128,7 +132,7 @@ function GridCard({
   // Once the picture is gone the square grows into the project page and the text travels on to its header
   const open = (e: React.MouseEvent) => {
     sessionStorage.setItem("navigated-from-landing", "true");
-    window.umami?.track("project-click", { project: project.slug });
+    window.umami?.track(event, { project: project.slug });
     if (e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
     e.preventDefault();
     if (opening) return;
