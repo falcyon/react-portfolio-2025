@@ -5,7 +5,7 @@ import { useSearchParams, useRouter } from "next/navigation";
 import Link from "next/link";
 import Image from "next/image";
 import type { Project } from "@/data/projects";
-import { useVideoVisibility, useVideoRetry } from "./hooks";
+import { useVideoVisibility, useVideoRetry, quietFilms } from "./hooks";
 import { loadedMedia, requestLoad, cancelLoad, signalLoaded } from "./mediaLoadStore";
 import styles from "./ProjectsGrid.module.css";
 import cardStyles from "./Card.module.css";
@@ -18,7 +18,8 @@ const EXIT_DURATION = 620; // a card leaving after a filter change: it shrinks a
 const TRAVEL_MS = 780;    // the text travelling between a card and its project page, as globals.css times it
 const LIFT_MS = 340;       // the picture lifting, as Card.module.css times it
 const LIFT_PAD = 14;       // the room kept around a card's text when it sits inside the square
-const TAG_DURATION = 320;   // a filter tag coming in or going out
+const TAG_FADE = 200;     // a filter tag fading out or in
+const TAG_MOVE = 240;     // the other tags sliding to their new places
 const MOVE_DURATION = 680; // then the cards that stay slide to their new places
 
 /* ── Animation helpers ── */
@@ -133,6 +134,7 @@ function GridCard({
     const go = () => router.push(`/projects/${project.slug}`);
     if (!shouldAnimate()) { go(); return; }
     measure();
+    quietFilms(LIFT_MS + TRAVEL_MS + 400);
     setOpening(true);
     const card = rootRef.current;
     const wrap = card?.querySelector("[data-vt-thumb]") ?? null;
@@ -146,16 +148,7 @@ function GridCard({
       });
     }, LIFT_MS + 20);
   };
-  // Coming back from a project, the films hold still until the way back has finished: playing them all
-  // while the page is moving costs frames
-  const [calm, setCalm] = useState(() => !transitionState.returnSlug);
-  useEffect(() => {
-    if (calm) return;
-    const timer = setTimeout(() => setCalm(true), TRAVEL_MS + LIFT_MS + 150);
-    return () => clearTimeout(timer);
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, []);
-  useVideoVisibility(videoRef, isVideo && canLoadMedia && calm);
+  useVideoVisibility(videoRef, isVideo && canLoadMedia);
 
   // Staggered loading — join queue, load when slot available
   useEffect(() => {
@@ -362,15 +355,19 @@ export default function ProjectsGrid({
 
   const activePreset = PRESETS.find((p) => p.group === activeGroup)?.label ?? "All";
 
-  // Snapshot card positions + clone DOM nodes before a filter change
-  const snapshot = useCallback(() => {
+  // Before a filter change: where every card is, and a stand-in for each card that is about to leave.
+  // Only a card that leaves and is in view gets one, and its film's frame is copied at the size it is shown
+  // (copying every film at full size held the page up at the very moment the animation starts).
+  const snapshot = useCallback((next: Set<string>) => {
     const grid = gridRef.current;
     if (!grid) return;
     const gridRect = grid.getBoundingClientRect();
     const positions = new Map<string, DOMRect>();
     const clones = new Map<string, HTMLElement>();
     cardRefs.current.forEach((el, slug) => {
-      positions.set(slug, el.getBoundingClientRect());
+      const rect = el.getBoundingClientRect();
+      positions.set(slug, rect);
+      if (next.has(slug) || rect.bottom < -100 || rect.top > window.innerHeight + 100) return;
       const clone = el.cloneNode(true) as HTMLElement;
 
       // Capture current video frame as a static canvas so the clone
@@ -380,9 +377,11 @@ export default function ProjectsGrid({
       if (origVideo && cloneVideo && origVideo.readyState >= 2) {
         try {
           const canvas = document.createElement("canvas");
-          canvas.width = origVideo.videoWidth;
-          canvas.height = origVideo.videoHeight;
-          canvas.getContext("2d")?.drawImage(origVideo, 0, 0);
+          const dpr = Math.min(2, window.devicePixelRatio || 1);
+          const scale = Math.min(1, Math.max((origVideo.clientWidth * dpr) / origVideo.videoWidth, (origVideo.clientHeight * dpr) / origVideo.videoHeight));
+          canvas.width = Math.round(origVideo.videoWidth * scale);
+          canvas.height = Math.round(origVideo.videoHeight * scale);
+          canvas.getContext("2d")?.drawImage(origVideo, 0, 0, canvas.width, canvas.height);
           canvas.className = cloneVideo.className;
           cloneVideo.replaceWith(canvas);
         } catch { /* cross-origin or other error — keep the clone video as-is */ }
@@ -409,27 +408,37 @@ export default function ProjectsGrid({
     [searchParams, router, basePath]
   );
 
+  // The cards a group and its tags leave on the page
+  const slugsFor = useCallback(
+    (group: string | null, tags: Set<string>) =>
+      new Set(projects.filter((p) => (!group || p.tags.includes(group)) && (tags.size === 0 || p.tags.some((t) => tags.has(t)))).map((p) => p.slug)),
+    [projects]
+  );
+
+  const change = useCallback(
+    (group: string | null, tags: Set<string>) => {
+      if (shouldAnimate()) quietFilms(1700);
+      snapshot(slugsFor(group, tags));
+      updateFilter(group, tags);
+    },
+    [snapshot, slugsFor, updateFilter]
+  );
+
   // A tag filters inside the open group
   const toggleTag = useCallback(
     (tag: string) => {
-      snapshot();
       window.umami?.track("tag-click", { tag });
-      if (activeTags.has(tag) && activeTags.size === 1) {
-        updateFilter(activeGroup, new Set());
-      } else {
-        updateFilter(activeGroup, new Set([tag]));
-      }
+      change(activeGroup, activeTags.has(tag) && activeTags.size === 1 ? new Set() : new Set([tag]));
     },
-    [activeGroup, activeTags, updateFilter, snapshot]
+    [activeGroup, activeTags, change]
   );
 
   const applyPreset = useCallback(
     (preset: (typeof PRESETS)[number]) => {
-      snapshot();
       window.umami?.track("preset-click", { preset: preset.label });
-      updateFilter(preset.group, new Set());
+      change(preset.group, new Set());
     },
-    [updateFilter, snapshot]
+    [change]
   );
 
   // The open group's projects that carry the active tag
@@ -518,8 +527,11 @@ export default function ProjectsGrid({
       const newRect = el.getBoundingClientRect();
       const dx = oldRect.left - newRect.left;
       const dy = oldRect.top - newRect.top;
-      if (Math.abs(dx) > 1 || Math.abs(dy) > 1) {
+      // a card that is out of view before and after simply takes its new place
+      const seen = (r: DOMRect) => r.bottom > -200 && r.top < window.innerHeight + 200;
+      if ((Math.abs(dx) > 1 || Math.abs(dy) > 1) && (seen(oldRect) || seen(newRect))) {
         // Start where it was
+        el.style.willChange = "transform";
         el.style.transition = "none";
         el.style.transform = `translate(${dx}px, ${dy}px)`;
         moving.push(el);
@@ -540,6 +552,7 @@ export default function ProjectsGrid({
       pendingCleanups.current.push(() => {
         el.style.transition = "";
         el.style.transform = "";
+        el.style.willChange = "";
       });
     }
 
@@ -564,24 +577,74 @@ export default function ProjectsGrid({
   const [showAllTags, setShowAllTags] = useState(false);
   const visibleTags = showAllTags ? allTags : allTags.slice(0, 12);
 
-  // The tags on show, with the ones just dropped kept in their old places while they shrink away
+  // The row of tags changes in three steps, each of them only a fade or a slide (nothing that makes the page
+  // lay itself out again on every frame): the dropped tags fade away, the rest slide together, and the new ones
+  // fade in as the tags to their right slide along.
   const visibleKey = visibleTags.join("|");
-  const [tagList, setTagList] = useState(() => visibleTags.map((tag) => ({ tag, leaving: false, wait: 0 })));
+  const [tagList, setTagList] = useState(() => visibleTags.map((tag) => ({ tag, phase: "in" as "in" | "out" | "new" })));
+  const tagsRowRef = useRef<HTMLDivElement>(null);
+  const tagsShown = useRef(visibleTags);
+  const tagsBefore = useRef<Map<string, DOMRect> | null>(null);
   useEffect(() => {
     const now = visibleKey ? visibleKey.split("|") : [];
-    setTagList((prev) => {
-      // First the dropped ones shrink away and the row closes up. Only then do the new ones grow in, pushing the rest along
-      const going = prev.some((it) => !it.leaving && !now.includes(it.tag));
-      const out = now.map((tag) => {
-        const was = prev.find((it) => it.tag === tag && !it.leaving);
-        return { tag, leaving: false, wait: was ? was.wait : going ? TAG_DURATION : 0 };
-      });
-      prev.forEach((it, i) => { if (!now.includes(it.tag)) out.splice(Math.min(i, out.length), 0, { tag: it.tag, leaving: true, wait: 0 }); });
-      return out;
-    });
-    const timer = setTimeout(() => setTagList((list) => list.filter((it) => !it.leaving)), TAG_DURATION + 30);
-    return () => clearTimeout(timer);
+    const cur = tagsShown.current;
+    const leaving = cur.filter((t) => !now.includes(t));
+    const entering = now.filter((t) => !cur.includes(t));
+    const timers: ReturnType<typeof setTimeout>[] = [];
+    const where = () => {
+      const map = new Map<string, DOMRect>();
+      tagsRowRef.current?.querySelectorAll<HTMLElement>("[data-filter-tag]").forEach((el) => map.set(el.dataset.filterTag ?? "", el.getBoundingClientRect()));
+      tagsBefore.current = map;
+    };
+    const show = (list: { tag: string; phase: "in" | "out" | "new" }[]) => {
+      tagsShown.current = list.filter((it) => it.phase !== "out").map((it) => it.tag);
+      setTagList(list);
+    };
+    const settle = () => show(now.map((tag) => ({ tag, phase: "in" })));
+    const arrive = () => {
+      where();
+      show(now.map((tag) => ({ tag, phase: entering.includes(tag) ? "new" : "in" })));
+      timers.push(setTimeout(settle, TAG_MOVE + 40));
+    };
+    const close = () => {
+      where();
+      show(now.filter((t) => !entering.includes(t)).map((tag) => ({ tag, phase: "in" })));
+      if (entering.length) timers.push(setTimeout(arrive, leaving.length ? TAG_MOVE : 0));
+    };
+    if (!shouldAnimate()) settle();
+    else if (leaving.length) {
+      setTagList(cur.map((tag) => ({ tag, phase: leaving.includes(tag) ? "out" : "in" })));
+      timers.push(setTimeout(close, TAG_FADE));
+    } else close();
+    return () => timers.forEach(clearTimeout);
   }, [visibleKey]);
+
+  // The tags that changed place slide there from where they were
+  useLayoutEffect(() => {
+    const before = tagsBefore.current;
+    tagsBefore.current = null;
+    const row = tagsRowRef.current;
+    if (!before || !row) return;
+    const moved: HTMLElement[] = [];
+    row.querySelectorAll<HTMLElement>("[data-filter-tag]").forEach((el) => {
+      const was = before.get(el.dataset.filterTag ?? "");
+      if (!was) return;
+      const is = el.getBoundingClientRect();
+      const dx = was.left - is.left, dy = was.top - is.top;
+      if (Math.abs(dx) < 0.5 && Math.abs(dy) < 0.5) return;
+      el.style.transition = "none";
+      el.style.transform = `translate(${dx}px, ${dy}px)`;
+      moved.push(el);
+    });
+    if (!moved.length) return;
+    void row.offsetHeight;
+    moved.forEach((el) => {
+      el.style.transition = `transform ${TAG_MOVE}ms cubic-bezier(0.3, 0, 0.1, 1)`;
+      el.style.transform = "";
+    });
+    const timer = setTimeout(() => moved.forEach((el) => { el.style.transition = ""; }), TAG_MOVE + 30);
+    return () => { clearTimeout(timer); moved.forEach((el) => { el.style.transition = ""; el.style.transform = ""; }); };
+  }, [tagList]);
 
   return (
     <div className={styles.container}>
@@ -603,14 +666,14 @@ export default function ProjectsGrid({
           </div>
         )}
 
-        <div className={styles.tagsRow}>
-          {tagList.map(({ tag, leaving, wait }) => (
+        <div ref={tagsRowRef} className={styles.tagsRow}>
+          {tagList.map(({ tag, phase }) => (
             <button
               key={tag}
-              className={`${styles.tagBtn} ${styles.tagIn} ${leaving ? styles.tagOut : ""} ${activeTags.has(tag) ? styles.tagActive : ""}`}
-              style={wait && !leaving ? { animationDelay: `${wait}ms` } : undefined}
+              data-filter-tag={tag}
+              className={`${styles.tagBtn} ${phase === "out" ? styles.tagOut : ""} ${phase === "new" ? styles.tagNew : ""} ${activeTags.has(tag) ? styles.tagActive : ""}`}
               onClick={() => toggleTag(tag)}
-              disabled={leaving}
+              disabled={phase === "out"}
             >
               {tag}
             </button>

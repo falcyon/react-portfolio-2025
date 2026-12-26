@@ -63,27 +63,22 @@
   gap: var(--space-xs);
 }
 
+/* On a phone: the year at the left and the links at the right, on one line */
 @media (max-width: 700px) {
   .footerInner {
-    flex-direction: column;
-    align-items: flex-start;
-    gap: var(--space-md);
     padding: var(--space-md) var(--page-px-mobile);
   }
 
   .left,
-  .center,
+  .center {
+    flex: none;
+  }
+
   .links {
-    flex: unset;
-    justify-content: flex-start;
+    display: none;
   }
 
   .footerOuter a {
-    padding: 3px 8px;
-  }
-
-  .linkGroup {
-    flex-wrap: wrap;
-    gap: var(--space-xs);
+    padding: 3px 4px;
   }
 }

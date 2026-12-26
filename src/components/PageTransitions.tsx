@@ -2,6 +2,7 @@
 
 import { useEffect, useLayoutEffect } from "react";
 import { usePathname, useRouter } from "next/navigation";
+import { quietFilms } from "./hooks";
 
 /*
  * Page changes as one surface changing, with the browser's View Transitions.
@@ -104,6 +105,7 @@ export function runTransition(
   const root = document.documentElement;
   clearNames();
   before?.();
+  quietFilms(kind === "stage" || kind === "unstage" ? 1300 : 850);
   root.dataset.vt = kind;
   if (dir) root.dataset.vtDir = dir;
 
@@ -175,6 +177,7 @@ export function closeProject(slug: string, go: () => void) {
   const page = document.querySelector<HTMLElement>("[data-reveal-root]");
   const still = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   if (page && !still) page.dataset.leaving = "";
+  quietFilms(1700);
   setTimeout(() => runTransition(go, "unstage", {
     before: () => {
       transitionState.returnSlug = slug;

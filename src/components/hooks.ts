@@ -103,6 +103,33 @@ export function useVideoRetry({
   return { handleLoadedData, handleError };
 }
 
+// ── Quiet ──────────────────────────────────────────────
+// Decoding several films at once takes most of a frame's time, so while the page is animating (a page
+// transition, the Work filters) the films hold still and the motion gets the whole frame.
+let quietUntil = 0;
+let quietTimer: ReturnType<typeof setTimeout> | undefined;
+const held = new Set<HTMLVideoElement>();
+
+/** Pause the films that play by themselves for the next `ms`. They carry on afterwards if they are still in view. */
+export function quietFilms(ms: number) {
+  if (typeof document === "undefined") return;
+  document.querySelectorAll<HTMLVideoElement>("video:not([controls])").forEach((v) => {
+    if (!v.paused) { v.pause(); held.add(v); }
+  });
+  quietUntil = Math.max(quietUntil, performance.now() + ms);
+  clearTimeout(quietTimer);
+  quietTimer = setTimeout(() => {
+    held.forEach((v) => {
+      const r = v.getBoundingClientRect();
+      if (v.isConnected && r.bottom > 0 && r.top < window.innerHeight) v.play().catch(() => {});
+    });
+    held.clear();
+  }, quietUntil - performance.now());
+}
+
+/** How long the films still have to hold still, in ms (0 when they are free to play). */
+const quietLeft = () => Math.max(0, quietUntil - performance.now());
+
 // Hook to play/pause video based on visibility
 export function useVideoVisibility(
   videoRef: React.RefObject<HTMLVideoElement | null>,
@@ -115,7 +142,15 @@ export function useVideoVisibility(
 
     let isVisible = false;
 
+    let later: ReturnType<typeof setTimeout> | undefined;
     const tryPlay = () => {
+      // not while the page is animating: wait for it to finish
+      const wait = quietLeft();
+      if (wait > 0) {
+        clearTimeout(later);
+        later = setTimeout(() => { if (isVisible) tryPlay(); }, wait + 30);
+        return;
+      }
       video.play().catch(() => {
         // Video not ready yet — retry once it can play
         video.addEventListener("canplay", () => {
@@ -138,6 +173,6 @@ export function useVideoVisibility(
     );
 
     observer.observe(video);
-    return () => observer.disconnect();
+    return () => { observer.disconnect(); clearTimeout(later); };
   }, [videoRef, isActive]);
 }

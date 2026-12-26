@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { useRef } from "react";
 import { useVideoVisibility, useVideoRetry } from "./hooks";
 
 interface VideoVariant {
@@ -32,14 +32,7 @@ export default function ResponsiveVideo({
   aspect,
 }: ResponsiveVideoProps) {
   const videoRef = useRef<HTMLVideoElement>(null);
-  // A film that arrives in the middle of a page transition holds still until the transition is over:
-  // decoding films while the page is moving costs frames
-  const [calm, setCalm] = useState(false);
-  useEffect(() => {
-    const timer = setTimeout(() => setCalm(true), document.documentElement.dataset.vt ? 1100 : 0);
-    return () => clearTimeout(timer);
-  }, []);
-  useVideoVisibility(videoRef, !controls && calm);
+  useVideoVisibility(videoRef, !controls);
 
   const noop = () => {};
   const { handleLoadedData, handleError } = useVideoRetry({
