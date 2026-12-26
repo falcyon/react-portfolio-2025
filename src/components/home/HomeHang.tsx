@@ -390,7 +390,7 @@ export default function HomeHang() {
         const body = world.createDynamicBody({
           // from above the window. On a narrow window the name hangs over the sentences, so there the block is let go
           // just under the name, clear of the letters
-          position: Vec2(toM(textLeft + size.w / 2 + 2 + [0, 0.62, 1.6][n] * size.w), toM(beside ? -size.h : hangPx + WORDMARK_H * unit + size.h * 0.2)),
+          position: Vec2(toM(textLeft + size.w / 2 + 2 + [0, 0.62, 2.0][n] * size.w), toM(beside ? -size.h : hangPx + WORDMARK_H * unit + size.h * 0.2)),
           angle: lean,
           linearDamping: 0.3,
           angularDamping: 0.6,
