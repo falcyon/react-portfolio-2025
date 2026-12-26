@@ -9,8 +9,9 @@ import styles from "./HomeHang.module.css";
 
 /*
  * The home page as one scene of bodies, the whole window, with the footer's top edge as the ground. It does not scroll.
- * The letters of the name fall from above and are caught by their strings (each string then becomes a chain of short
- * links the pointer can pluck). Three sentences stand beside the name, one under another. They take turns being lit,
+ * The letters of the name come in like a Newton's cradle: the two Fs fall from above and are caught by their strings,
+ * and the others are let go with their strings pulled out to either side and swing down into the middle (each string
+ * is a chain of short links the pointer can pluck). Three sentences stand beside the name, one under another. They take turns being lit,
  * and the first time a sentence is lit its block (Designer, Engineer, Artist) falls from above onto the text, each one
  * partly on top of the one before. The lit block and its sentence are red, and the rest step back.
  * Each block is a door into Work, to the group of that name (data-door: PageTransitions carries it across to the
@@ -37,6 +38,11 @@ const LETTERS: { id: string; left: number; right: number; bars: Bar[]; ties: [nu
 const STRINGS = LETTERS.flatMap((l) => l.ties.map((_, i) => `${l.id}-${i}`));
 const WORDMARK_W = 61;
 const WORDMARK_H = 15;
+// How each letter comes in. The two Fs in the middle are dropped from above and caught. The others start with
+// their strings pulled out straight, like the end balls of a Newton's cradle let go: the hour on a clock face their
+// string points to from where it is tied at the top (9 is straight out to the left, 3 to the right, 10 and 2 up and out).
+// They swing down from both sides and strike the middle.
+const START_HOUR: Record<string, number> = { L: 10, E: 9, I: 3, N: 2 };
 // Each string is a chain of this many short links
 const STRING_LINKS = 10;
 // Collision groups: a string is only touched by the cursor
@@ -272,20 +278,36 @@ export default function HomeHang() {
         const size = elSizes[letter.id];
         const centreX = (letter.left + letter.right) / 2;
 
-        // Letter body, one box per bar. It starts above the window and falls, one letter a little after the last,
-        // until its string goes taut and catches it
-        // Each letter is thrown differently: its own height above the window, its own lean and its own spin, so the
-        // name comes down anyhow and not as a row
-        const body = world.createDynamicBody({
-          // (not far to either side, or two letters can change places and hang with their strings crossed)
-          position: Vec2(toM(startX + centreX * unit + (Math.random() - 0.5) * unit * 3), toM(-size.h * 0.6 - Math.random() * hangPx * 0.55)),
-          // a letter on two strings (the N) is thrown more gently: spun hard, it can come to rest lying across its neighbour
-          // (and no letter is spun so hard that it can turn right over and come to rest on top of the next)
-          angle: (Math.random() - 0.5) * (letter.ties.length > 1 ? 0.5 : 1.3),
-          angularVelocity: (Math.random() - 0.5) * (letter.ties.length > 1 ? 2 : 3.5),
-          linearDamping: 0.5,
-          angularDamping: 0.3,
-        });
+        // Letter body, one box per bar.
+        const hour = START_HOUR[letter.id];
+        const tieLocal = (t: [number, number]) => [(t[0] - centreX) * unit, (t[1] - WORDMARK_H / 2) * unit];
+        let place;
+        if (hour === undefined) {
+          // dropped from above: its own height over the window, its own lean and its own spin, until its string
+          // goes taut and catches it
+          place = {
+            position: Vec2(toM(startX + centreX * unit + (Math.random() - 0.5) * unit * 3), toM(-size.h * 0.6 - Math.random() * hangPx * 0.55)),
+            angle: (Math.random() - 0.5) * 1.3,
+            angularVelocity: (Math.random() - 0.5) * 3.5,
+          };
+        } else {
+          // let go with its string pulled out straight towards that hour. The far end is kept inside the window.
+          const [tx, ty] = letter.ties[0];
+          const anchorX = startX + tx * unit, length = hangPx + ty * unit;
+          let ux = Math.sin((hour * Math.PI) / 6), uy = -Math.cos((hour * Math.PI) / 6);
+          const reach = Math.max(30 - anchorX, Math.min(cw - 30 - anchorX, ux * length)) / length;
+          if (reach !== ux) { ux = reach; uy = -Math.sqrt(Math.max(0, 1 - ux * ux)); }
+          // a letter on one string hangs along its string. One on two strings (the N) keeps upright, as on a trapeze
+          const turn = letter.ties.length > 1 ? 0 : Math.atan2(-ux, uy);
+          const [lx, ly] = tieLocal(letter.ties[0]);
+          const cos = Math.cos(turn), sin = Math.sin(turn);
+          place = {
+            position: Vec2(toM(anchorX + ux * length - (lx * cos - ly * sin)), toM(uy * length - (lx * sin + ly * cos))),
+            angle: turn,
+            angularVelocity: 0,
+          };
+        }
+        const body = world.createDynamicBody({ ...place, linearDamping: 0.5, angularDamping: 0.3 });
         for (const [x, y, bw, bh, deg] of letter.bars) {
           const centre = Vec2(
             toM((x + bw / 2 - centreX) * unit),
@@ -293,13 +315,11 @@ export default function HomeHang() {
           );
           body.createFixture(
             Box(toM((bw * unit) / 2), toM((bh * unit) / 2), centre, ((deg ?? 0) * Math.PI) / 180),
-            // while they fall, the letters pass through one another (one group, set never to meet): a letter that
-            // strikes its neighbour as it tumbles can come to rest lying on top of it. See "the letters meet" below
-            { density: 0.8, friction: 0.3, restitution: 0.2, filterGroupIndex: -1 }
+            { density: 0.8, friction: 0.3, restitution: 0.2 }
           );
         }
-        // A small push sideways, so the letters are swinging when they are caught
-        body.setLinearVelocity(Vec2((Math.random() - 0.5) * 2.5, Math.random() * 6));
+        // a dropped letter gets a small push sideways and down, so that it is swinging when it is caught
+        if (hour === undefined) body.setLinearVelocity(Vec2((Math.random() - 0.5) * 2.5, Math.random() * 6));
         bodies[letter.id] = body;
 
         letter.ties.forEach(([tx, ty], n) => {
@@ -355,6 +375,9 @@ export default function HomeHang() {
         world.createJoint(RevoluteJoint({}, above, string.body, end));
       };
 
+      // a letter that starts with its string pulled out straight has its chain from the first moment
+      for (const id of STRINGS) if (START_HOUR[id.split("-")[0]] !== undefined) catchLetter(strings[id]);
+
       // --- The three blocks. Each comes down when its sentence is first lit, from above the window onto the text,
       // leaning a little to one side so that it lands on a corner and then settles. Each is let go to the right of
       // the one before (the second a little, the third rather more), so that it comes down partly on top of it.
@@ -400,10 +423,6 @@ export default function HomeHang() {
       let lastTime = performance.now();
       let accumulator = 0;
       let cursorWasOffscreen = true;
-      // the letters meet: once every one hangs on its string and a moment has passed, they strike one another like
-      // any other bodies
-      let lettersMeet = false;
-      let caughtAt = 0;
 
       const animate = (now: number) => {
         const frameDelta = Math.min((now - lastTime) / 1000, 0.05);
@@ -434,18 +453,6 @@ export default function HomeHang() {
           cursorBody.setPosition(Vec2(toM(-100), toM(-100)));
           cursorWasOffscreen = true;
           if (cursorEl) cursorEl.style.opacity = "0";
-        }
-
-        if (!lettersMeet && Object.values(strings).every((st) => st.links.length)) {
-          caughtAt = caughtAt || now;
-          if (now - caughtAt > 1200) {
-            lettersMeet = true;
-            for (const letter of LETTERS) {
-              for (let f = bodies[letter.id].getFixtureList(); f; f = f.getNext()) {
-                f.setFilterData({ groupIndex: 0, categoryBits: 0x0001, maskBits: 0xffff });
-              }
-            }
-          }
         }
 
         // Fixed timestep physics
