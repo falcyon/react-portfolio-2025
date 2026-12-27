@@ -24,8 +24,8 @@
           "type": "video",
           "size": "f",
           "src": "/media/whoAreYouWearing/film_walk.mp4",
-          "width": 1920,
-          "height": 1200,
+          "width": 1080,
+          "height": 1080,
           "poster": "/media/whoAreYouWearing/film_walk_poster.webp",
           "alt": "The walkthrough at its real speed. A photo of a visitor, then each piece of the outfit outlined and named, then each piece beside a work from the collection, then a route of five works through the galleries"
         }
@@ -143,8 +143,8 @@
           "type": "video",
           "size": "t2",
           "src": "/media/whoAreYouWearing/film_wearing.mp4",
-          "width": 1920,
-          "height": 1200,
+          "width": 1080,
+          "height": 1080,
           "poster": "/media/whoAreYouWearing/film_wearing_poster.webp",
           "alt": "The photo loses its background. Lines run from the hair, the shirt and tie, the watch, the trousers and the sneakers to a name and a few keywords for each"
         }
@@ -165,8 +165,8 @@
           "type": "video",
           "size": "t2",
           "src": "/media/whoAreYouWearing/film_threads.mp4",
-          "width": 1920,
-          "height": 1200,
+          "width": 1080,
+          "height": 1080,
           "poster": "/media/whoAreYouWearing/film_threads_poster.webp",
           "alt": "The photo comes apart into hair, shirt, arms, trousers and sneakers, then closes up. Five works follow in turn beside it. A stone head of a Buddha with tight curls for the hair, a purple wine pot with a blue spout for the shirt and tie, a hinged gold armlet for the watch, a slim black vase for the trousers and a white porcelain dog with coloured patches for the sneakers. Each has labels on its details and a sentence below it"
         }
@@ -186,8 +186,8 @@
           "type": "video",
           "size": "t2",
           "src": "/media/whoAreYouWearing/film_route.mp4",
-          "width": 1920,
-          "height": 1200,
+          "width": 1080,
+          "height": 1080,
           "poster": "/media/whoAreYouWearing/film_route_poster.webp",
           "alt": "The five works appear one by one beside the visitor, joined by arrows into a route, each with its gallery number"
         }
