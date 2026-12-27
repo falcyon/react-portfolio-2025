@@ -21,25 +21,21 @@
     {
       "sections": [
         {
+          "type": "text",
+          "size": "t",
+          "text": [
+            "Who are you wearing? It is the question asked on the Met Gala red carpet, and this piece answers it with art history. A visitor’s photo is read garment by garment, and each garment is traced to works on view in the Asian art galleries of [The Met](https://www.metmuseum.org) that it descends from in spirit. The matches then become a walking route to go and find them.",
+            "It was built in one day at Build with AI at The Met, an invite-only hackathon at The Metropolitan Museum of Art in April 2026, sponsored by [Anthropic](https://www.anthropic.com). About forty technologists were invited to reimagine how audiences meet the museum’s Asian art collection."
+          ]
+        },
+        {
           "type": "video",
-          "size": "f",
+          "size": "t",
           "src": "/media/whoAreYouWearing/film_walk.mp4",
           "width": 1080,
           "height": 1080,
           "poster": "/media/whoAreYouWearing/film_walk_poster.webp",
           "alt": "The walkthrough at its real speed. A photo of a visitor, then each piece of the outfit outlined and named, then each piece beside a work from the collection, then a route of five works through the galleries"
-        }
-      ]
-    },
-    {
-      "sections": [
-        {
-          "type": "text",
-          "size": "t2",
-          "text": [
-            "Who are you wearing? It is the question asked on the Met Gala red carpet, and this piece answers it with art history. A visitor’s photo is read garment by garment, and each garment is traced to works on view in the Asian art galleries of [The Met](https://www.metmuseum.org) that it descends from in spirit. The matches then become a walking route to go and find them.",
-            "It was built in one day at Build with AI at The Met, an invite-only hackathon at The Metropolitan Museum of Art in April 2026, sponsored by [Anthropic](https://www.anthropic.com). About forty technologists were invited to reimagine how audiences meet the museum’s Asian art collection."
-          ]
         },
         {
           "type": "text",
