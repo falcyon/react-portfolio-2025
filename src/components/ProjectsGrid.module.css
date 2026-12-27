@@ -179,9 +179,12 @@
     display: flex;
     align-items: center;
     justify-content: center;
-    align-self: stretch;
-    /* as wide as the group buttons are tall (a line of type, their padding and their border), so it is a square */
+    /* a square with its side set outright: as tall as the group buttons (a line of type, their padding and
+       their border) and exactly as wide */
+    box-sizing: border-box;
+    flex: none;
     width: calc(1.1em + 0.24em + 2px);
+    height: calc(1.1em + 0.24em + 2px);
     padding: 0;
   }
 
