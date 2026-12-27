@@ -157,12 +157,8 @@
     pointer-events: auto;
   }
 
-  /* each line of buttons runs from the left edge to the right edge, with the room shared out between them */
-  .presets {
-    flex: 1;
-    justify-content: space-between;
-  }
-
+  /* each line of tags runs from the left edge to the right edge, with the room shared out between them
+     (the three group buttons stay together on the left) */
   .tagsRow {
     justify-content: space-between;
   }

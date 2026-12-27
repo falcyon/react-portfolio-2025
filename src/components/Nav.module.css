@@ -118,7 +118,8 @@
   font-style: normal;
   padding: 3px 10px;
   border: 1px solid var(--foreground);
-  background: var(--background);
+  /* white, as the buttons on Work and the blocks on Home are */
+  background: #fff;
   transition: background var(--duration-base), color var(--duration-base), border-color var(--duration-base);
 }
 
