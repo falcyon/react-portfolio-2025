@@ -4,6 +4,23 @@
   border-top: 1px solid var(--foreground);
 }
 
+/* On Home the footer lies over the foot of the scene, and its rule is the scene's ground, open in one place
+   (HomeHang sets where). The footer itself lets the scene show and the pointer through. Its links still
+   answer. */
+.footerOuter[data-open] {
+  position: relative;
+  z-index: 1;
+  /* (grey, as the strings the letters hang on are) */
+  --ground: color-mix(in srgb, var(--foreground) 30%, var(--background));
+  background: linear-gradient(to right, var(--ground) calc(var(--hole-x) - var(--hole-w)), transparent 0, transparent calc(var(--hole-x) + var(--hole-w)), var(--ground) 0) top / 100% 1px no-repeat border-box;
+  border-top-color: transparent;
+  pointer-events: none;
+}
+
+.footerOuter[data-open] a {
+  pointer-events: auto;
+}
+
 .footerInner {
 
   max-width: var(--content-max-width);
@@ -42,19 +59,6 @@
   gap: var(--space-xs);
 }
 
-.center {
-  flex: 1;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-}
-
-.linkGroup {
-  display: flex;
-  align-items: center;
-  gap: var(--space-xs);
-}
-
 .links {
   flex: 1;
   display: flex;
@@ -63,19 +67,15 @@
   gap: var(--space-xs);
 }
 
-/* On a phone: the year at the left and the links at the right, on one line */
+/* On a phone: the links at the left and the year at the right, on one line */
 @media (max-width: 700px) {
   .footerInner {
     padding: var(--space-md) var(--page-px-mobile);
   }
 
   .left,
-  .center {
-    flex: none;
-  }
-
   .links {
-    display: none;
+    flex: none;
   }
 
   .footerOuter a {

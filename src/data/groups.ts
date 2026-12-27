@@ -2,12 +2,12 @@
 // marks the group, so those are the presets on Work and are not offered or shown as tags.
 // Each group is also a page of its own, /work/<slug>, sent with just its projects.
 // `word` is what Leffin is when he does that kind of work: the three blocks on Home.
-// The order is the one Home and Work both use: Engineer, Designer, Artist.
+// The order is the one Home and Work both use: Artist, Engineer, Designer.
 export const GROUPS: { label: string; tag: string; slug: string; word: string }[] = [
+  { label: "Art", tag: "Art", slug: "art", word: "Artist" },
   // Anything whose build is worth showing: code, hardware, calculation
   { label: "Engineering", tag: "Engineering", slug: "engineering", word: "Engineer" },
   { label: "Design", tag: "Design", slug: "design", word: "Designer" },
-  { label: "Art", tag: "Art", slug: "art", word: "Artist" },
 ];
 
 /** The page of a group, or Work itself for no group. */
@@ -40,6 +40,12 @@ export const HIDDEN_TAGS = new Set(GROUPS.map((g) => g.tag));
 // Physical Computing is electronics and code that sense or move things. Physical is an object you can touch.
 // A tag is offered once a project carries it.
 export const TAG_ORDER = ["Creative Tech", "Product Design", "Installation", "Research", "Gen AI", "Machine Learning", "Interactive", "Software", "Physical Computing", "Physical", "Branding", "Performance"];
+
+/** The tags shown on a project (not its groups), in the order the filters are in. One not listed keeps its place after them. */
+export function shownTags(tags: string[]) {
+  const rank = (tag: string) => { const i = TAG_ORDER.indexOf(tag); return i === -1 ? TAG_ORDER.length : i; };
+  return tags.filter((tag) => !HIDDEN_TAGS.has(tag)).sort((a, b) => rank(a) - rank(b));
+}
 
 // A tag that was renamed still opens from an old link
 export const TAG_ALIASES: Record<string, string> = { "Creative Technology": "Creative Tech" };

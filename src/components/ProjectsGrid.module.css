@@ -53,15 +53,37 @@
   font-family: var(--font-sans);
   font-style: normal;
   font-weight: 700;
-  font-size: 0.85rem;
-  letter-spacing: 0.01em;
-  padding: 6px 16px;
+  /* the same type, line and padding as the three blocks on Home (HomeHang's .block), so that a block and its button
+     are one size and take each other's place exactly */
+  font-size: 16.5px;
+  line-height: normal;
+  padding: 4px 12px;
   border: 1.5px solid var(--foreground);
   /* white, a shade lighter than the page, so a button stands off it */
   background: #fff;
   color: var(--foreground);
   cursor: pointer;
   transition: background var(--duration-base), color var(--duration-base), border-color var(--duration-base);
+}
+
+/* Artist is the short word: more room before and after it, as on Home */
+.presetBtn[data-door="Art"] {
+  padding-left: 22px;
+  padding-right: 22px;
+}
+
+/* On a narrow window (where Home has its name over its text) the blocks and these buttons are set larger and closer */
+@media (max-width: 759px) {
+  .presetBtn {
+    font-size: 16px;
+    line-height: 1.1;
+    padding: 0.12em 0.4em;
+  }
+
+  .presetBtn[data-door="Art"] {
+    padding-left: 0.9em;
+    padding-right: 0.9em;
+  }
 }
 
 .presetBtn:hover {
@@ -168,12 +190,6 @@
     justify-content: space-between;
   }
 
-  /* the same size as the three blocks on Home are on a phone, so a block does not grow as it becomes a button */
-  .presetBtn {
-    font-size: 16px;
-    line-height: 1.1;
-    padding: 0.12em 0.4em;
-  }
 
   .moreBtn {
     display: flex;

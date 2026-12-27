@@ -5,6 +5,10 @@
   width: 100%;
   height: 100svh;
   overflow: hidden;
+  /* the pointer is a hand over the scene: open, and closed while it is held down (HomeHang) */
+  cursor: grab;
+  /* a finger on the scene is the hand too, and does not scroll or zoom the page */
+  touch-action: none;
 }
 
 /* The three sentences, one under another. Their place is set from the letters (HomeHang): beside the name on a wide
@@ -40,6 +44,8 @@
   /* a sentence breaks where its text says to (a line break in about.json). One with no break is set in even lines */
   white-space: pre-line;
   text-wrap: balance;
+  /* the sentences are text and are not picked up: over them the pointer is the one for text */
+  cursor: text;
   transition: color 0.3s ease, opacity 0.3s ease;
 }
 
@@ -67,6 +73,13 @@
   stroke: var(--foreground);
   stroke-width: 1;
   opacity: 0.3;
+}
+
+/* The two lines down from the opening in the ground, as heavy as the ground's own line and the same grey */
+.shaft {
+  fill: none;
+  stroke: color-mix(in srgb, var(--foreground) 30%, var(--background));
+  stroke-width: 1;
 }
 
 .letter {
@@ -109,6 +122,26 @@
   transition: color 0.3s ease, border-color 0.3s ease, opacity 0.3s ease;
 }
 
+/* Artist is the short word: its block has more room before and after it, so that it is not so much smaller than
+   the other two */
+.block[data-door="Art"] {
+  padding-left: 0.9em;
+  padding-right: 0.9em;
+}
+
+/* On a wide window (the name beside the text) the blocks are the size Work's buttons are */
+@media (min-width: 760px) {
+  .block {
+    line-height: normal;
+    padding: 4px 12px;
+  }
+
+  .block[data-door="Art"] {
+    padding-left: 22px;
+    padding-right: 22px;
+  }
+}
+
 /* The tags of Work, smaller bodies that fall in after the three blocks */
 .tag {
   position: absolute;
@@ -129,22 +162,27 @@
   transition: color 0.3s ease, border-color 0.3s ease, opacity 0.3s ease;
 }
 
-.cursorDot {
+/* The red block that lives on the ground and hops left and right */
+.hopper {
   position: absolute;
   top: 0;
   left: 0;
-  width: 18px;
-  height: 18px;
   background-color: var(--accent);
-  opacity: 0;
   pointer-events: none;
-  will-change: transform, opacity;
+  will-change: transform;
 }
 
 /* The block whose turn it is, and the tags found in its group's projects (after .block and .tag, so that it wins) */
 .blockLit {
   color: var(--accent);
   border-color: var(--accent);
+}
+
+/* A block whose turn it is not is grey, and stays solid: what is behind it does not show through */
+.block.dim {
+  opacity: 1;
+  color: color-mix(in srgb, var(--foreground) 35%, var(--background));
+  border-color: color-mix(in srgb, var(--foreground) 35%, var(--background));
 }
 
 /* The two boxes drawn with ?boxes in the address, for looking at the layout */
@@ -154,4 +192,10 @@
   box-sizing: border-box;
   border: 1px dashed var(--accent);
   pointer-events: none;
+}
+
+/* While the hand is held down it is closed, whatever it is over (the blocks and the nav's buttons too) */
+:global(html[data-holding]) .container,
+:global(html[data-holding]) .container * {
+  cursor: grabbing;
 }

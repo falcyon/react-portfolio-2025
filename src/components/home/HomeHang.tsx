@@ -1,18 +1,19 @@
 "use client";
 
-import { useEffect, useRef, useState, Fragment } from "react";
+import { useEffect, useLayoutEffect, useRef, useState, Fragment } from "react";
 import Link from "next/link";
 import type { Body } from "planck";
 import aboutData from "@/content/about.json";
 import { GROUPS, workPath } from "@/data/groups";
+import { transitionState } from "@/components/PageTransitions";
 import styles from "./HomeHang.module.css";
 
 /*
  * The home page as one scene of bodies, the whole window, with the footer's top edge as the ground. It does not scroll.
  * The letters of the name hang on their strings from the start, each a little out of place, and settle with a small
  * swing (each string is a chain of short links the pointer can pluck). Three sentences stand beside the name, one under another. They take turns being lit,
- * and the first time a sentence is lit its block (Designer, Engineer, Artist) falls from above onto the text, each one
- * partly on top of the one before. The lit block and its sentence are red, and the rest step back.
+ * and the first time a sentence is lit its block (Artist, Engineer, Designer) falls from above onto the top of the
+ * name and lies on the letters. The lit block and its sentence are red, and the rest step back.
  * Each block is a door into Work, to the group of that name (data-door: PageTransitions carries it across to the
  * group's button). A body pushed through the ground comes back from the top.
  * The letters and strings come from the earlier physics playground (commit 1b89cef).
@@ -38,19 +39,28 @@ const STRINGS = LETTERS.flatMap((l) => l.ties.map((_, i) => `${l.id}-${i}`));
 const WORDMARK_W = 61;
 const WORDMARK_H = 15;
 // How far out each letter starts, as a share of the outermost one's. The first F is moved a third as far as the L.
-const OUT: Record<string, number> = { L: -1, E: -2 / 3, F1: -1 / 3, F2: 1 / 3, I: 2 / 3, N: 1 };
+// The second F starts to the left too, a little, so that it never passes over the dot of the name (see DOT).
+const OUT: Record<string, number> = { L: -1, E: -2 / 3, F1: -1 / 3, F2: -1 / 6, I: 2 / 3, N: 1 };
 /** the angle of the outermost letters' strings from straight down at the start, in radians */
 const OUT_ANGLE = 0.3;
 /** how far above its string's reach the outermost letters start, as a share of the string's length */
 const LIFT = 0.14;
 // Each string is a chain of this many short links
 const STRING_LINKS = 10;
+/** the middle of the name's dot, in the wordmark's units: between the second F's stem and the I, on the foot line */
+const DOT: [number, number] = [40.75, 13.5];
+/** half the width of the opening in the ground, in pixels */
+const GAP = 58;
+/** the most speed a string's link takes from the hand passing over it, in meters a second */
+const BRUSH = 2.5;
 // Collision groups: a string is only touched by the cursor
 const CAT_CURSOR = 0x0002;
 const CAT_STRING = 0x0004;
-// The three sentences together are a ledge that only the blocks land on (the letters swing past it)
 const CAT_BLOCK = 0x0100;
-const CAT_LEDGE = 0x0010;
+/** where along the name each block comes down, as a share of the name's width */
+const ON_NAME = [17.5, 31.3, 51];
+/** the same on a narrow window, where the blocks are wider beside the name */
+const ON_NAME_NARROW = [17.5, 34.2, 53.6];
 
 // The three blocks, in the order Work has its groups, with the sentence each one brings up
 const SAYS: Record<string, string> = { Design: aboutData.summaryDesign, Engineering: aboutData.summaryCorp, Art: aboutData.summaryArt };
@@ -72,22 +82,24 @@ const toPx = (m: number) => m * PPM;
 const FLOOR_INSET = 0;
 
 /** the size of the type on the three blocks, in pixels (the sentences' size is in the stylesheet) */
-const BLOCK_PX = 20;
+const BLOCK_PX = 16.5;
 /** where the middle of the hanging name is, as a share of the height: a little above the middle of the window */
 const NAME_MIDDLE = 0.46;
 
 // What is said, for a reader who cannot see the scene, before and after each block's name (the name is a link),
-// just ahead of the sentence that block lands on
+// just ahead of the sentence that block lights
 const TOLD: [string, string][] = [
-  ["A block marked ", " falls from the top of the window and lands on the first sentence, which turns red."],
-  ["Then a block marked ", " falls and comes to rest against the first block, and the second sentence turns red."],
-  ["Then a block marked ", " falls beside them, and the third sentence turns red."],
+  ["A block marked ", " falls from the top of the window and lands on top of the name, on the E and the first F, and the first sentence turns red."],
+  ["Then a block marked ", " falls onto the two Fs, touching the first block as it lands, and the second sentence turns red."],
+  ["Then a block marked ", " falls onto the I and the N, and the third sentence turns red."],
 ];
 
 // Whether the scene has been made before since the site was loaded. The first time, the letters start a little out
 // of place and settle. After that (coming back from Work or the CV, or after the window changes
 // size) the name is already hanging, and only sways from the page's sideways move.
 let madeBefore = false;
+// Where the red block was last, across the window (a share of its width), so that it is found there again
+let hopperAt: number | null = null;
 
 export default function HomeHang() {
   const underRef = useRef<HTMLDivElement>(null);
@@ -118,7 +130,25 @@ export default function HomeHang() {
     dropRef.current?.(lit);
   }, [lit]);
   const containerRef = useRef<HTMLDivElement>(null);
-  const cursorElRef = useRef<HTMLDivElement>(null);
+  // Coming from Work, the three blocks are Work's three buttons: each is put where its button was in the window
+  // before the page is drawn, and is let go from there as soon as the scene is made (see "From Work" below).
+  const fromWork = useRef<Record<string, { x: number; y: number }> | null>(null);
+  useLayoutEffect(() => {
+    const doors = transitionState.doors;
+    transitionState.doors = null;
+    if (!doors) return;
+    fromWork.current = doors;
+    for (const block of BLOCKS) {
+      const el = elRefs.current[block.id], at = doors[block.tag];
+      if (!el || !at) continue;
+      // (a block and a button are the same size, so one takes the other's place exactly)
+      el.style.fontSize = `${window.innerWidth >= 760 ? BLOCK_PX : 16}px`;
+      el.style.transform = `translate(${at.x - el.offsetWidth / 2}px, ${at.y - el.offsetHeight / 2}px)`;
+      el.style.visibility = "visible";
+    }
+  }, []);
+  const hopperElRef = useRef<HTMLDivElement>(null);
+  const shaftElRef = useRef<SVGPathElement>(null);
   const elRefs = useRef<Record<string, HTMLElement | null>>({});
   const stringElRefs = useRef<Record<string, SVGPathElement | null>>({});
   const cleanupRef = useRef<(() => void) | null>(null);
@@ -129,7 +159,12 @@ export default function HomeHang() {
   useEffect(() => {
     const el = containerRef.current, footer = document.querySelector("footer");
     if (!el || !footer) return;
-    const fit = () => { el.style.height = `${Math.max(320, window.innerHeight - footer.offsetHeight)}px`; };
+    // (The scene is the whole window, and the footer lies over the foot of it: the ground is the footer's top
+    // edge, and what falls through the opening in it goes down behind the footer.)
+    const fit = () => {
+      el.style.height = `${Math.max(320 + footer.offsetHeight, window.innerHeight)}px`;
+      el.style.marginBottom = `${-footer.offsetHeight}px`;
+    };
     fit();
     const observer = new ResizeObserver(fit);
     observer.observe(footer);
@@ -187,15 +222,18 @@ export default function HomeHang() {
     import("planck").then((planck) => {
       if (cancelled || !containerRef.current) return;
 
-      const { World, Vec2, Box, RevoluteJoint, RopeJoint } = planck;
+      const { World, Vec2, Box, RevoluteJoint, RopeJoint, MouseJoint } = planck;
       const cw = containerSize.w;
-      const ch = containerSize.h;
+      // the height of the scene down to the ground, which is the top of the footer
+      const footerEl = document.querySelector("footer");
+      const footerH = footerEl?.offsetHeight ?? 0;
+      const ch = containerSize.h - footerH;
 
       // One wordmark unit in pixels: letters are 90px tall on desktop, about 30px on a phone
       // On a wide window the name hangs left of the middle and the three sentences stand to its right. On a narrow
       // one (a phone) the name is in the middle, drawn larger for the window's width, and the sentences are under it.
       const beside = cw >= 760;
-      const unit = beside ? Math.max(2, Math.min(cw * 0.0056, 6)) : Math.min(6, cw * 0.0105);
+      const unit = beside ? Math.max(2, Math.min(cw * 0.0056, 6)) : Math.min(6, cw * 0.011);
       // one size on every window that has the name and the text side by side. Only a narrow window gets a smaller one
       const blockFontSize = beside ? BLOCK_PX : 16;
 
@@ -234,12 +272,40 @@ export default function HomeHang() {
           { friction: side === "ground" ? 0.6 : 0.3, userData: side }
         );
       };
-      wall("ground", -THICK, floorY, cw + THICK, floorY + THICK);
+      // The ground is open in one place, and what falls through it goes down behind the footer (and, for now, comes
+      // back in from the top somewhere else). The opening is in the middle of a wide window. On a narrow one the
+      // name hangs in the middle, and the dot that falls out of it would go straight down, so there the opening is
+      // smaller and well to the right (the dot is knocked out to the left, away from it).
+      const funnelX = beside ? cw / 2 : cw * 0.76, mouth = beside ? GAP : 31;
+      const reach = Math.max(funnelX, cw - funnelX);
+      // (the ground is in two parts, with the opening between them)
+      wall("ground", -THICK, floorY, funnelX - mouth, floorY + THICK);
+      wall("ground", funnelX + mouth, floorY, cw + THICK, floorY + THICK);
+      // two plain lines go straight down from the edges of the opening
+      shaftElRef.current?.setAttribute("d", [-1, 1].map((side) => `M${funnelX + side * mouth} ${floorY}V${floorY + footerH}`).join(""));
+      // the footer's rule is the ground: it is left open there too (Footer's stylesheet)
+      if (footerEl) {
+        footerEl.dataset.open = "";
+        footerEl.style.setProperty("--hole-x", `${funnelX}px`);
+        footerEl.style.setProperty("--hole-w", `${mouth}px`);
+      }
+      // where something that went down through the opening comes back in: above the window, to one side of it
+      const comeBackX = () => Math.max(20, Math.min(cw - 20, funnelX + (Math.random() < 0.5 ? -1 : 1) * (mouth * 1.6 + Math.random() * Math.max(0, reach - mouth * 2.6))));
       wall("left", -THICK, -ch, 0, floorY);
       wall("right", cw, -ch, cw + THICK, floorY);
       wall("top", -THICK, -THICK, cw + THICK, 0);
       world.on("pre-solve", (contact) => {
         const a = contact.getFixtureA(), b = contact.getFixtureB();
+        // The hand passing over a string does not shove it aside as a solid thing would. The link it is passing
+        // takes up a little of the hand's speed, and the string swings slightly.
+        const passing = a.getFilterCategoryBits() === CAT_CURSOR ? b : b.getFilterCategoryBits() === CAT_CURSOR ? a : null;
+        if (passing) {
+          contact.setEnabled(false);
+          const link = passing.getBody(), v = (passing === a ? b : a).getBody().getLinearVelocity();
+          const speed = Math.hypot(v.x, v.y);
+          if (speed > 0) link.setLinearVelocity(Vec2((v.x / speed) * Math.min(speed, BRUSH), (v.y / speed) * Math.min(speed, BRUSH)));
+          return;
+        }
         const side = (typeof a.getUserData() === "string" ? a.getUserData() : b.getUserData()) as string | undefined;
         if (typeof side !== "string") return;
         const body = (a.getUserData() === side ? b : a).getBody();
@@ -254,7 +320,7 @@ export default function HomeHang() {
       // wider than any space inside either, and the two are centred on each other up and down
       const between = Math.max(48, WORDMARK_H * unit * 0.9);
       // (on a narrow window the sentences are under the name. There the strings are half as long, so the name hangs
-      // higher, and the text stays where it would be under the name on full-length strings)
+      // higher, and the text is close under it)
       const fullHangPx = Math.max(60, ch * NAME_MIDDLE - (WORDMARK_H * unit) / 2);
       const hangPx = fullHangPx * (beside ? 1 : 0.5);
       const blockH = elSizes[BLOCKS[0].id]?.h ?? 34;
@@ -266,16 +332,17 @@ export default function HomeHang() {
         // depended on how much room the window left it: tiny on a wide window, huge on a small one.)
         if (beside) under.dataset.beside = ""; else delete under.dataset.beside;
         under.style.left = "0px";
-        under.style.width = beside ? "" : `${Math.min(cw * 0.88, 440)}px`;
+        // (under the name the text is as wide as its own lines, so that it can be set in the middle of the window)
+        under.style.width = beside ? "" : "fit-content";
+        under.style.maxWidth = beside ? "" : `${Math.min(cw * 0.88, 440)}px`;
         const underW = under.offsetWidth;
         if (beside) startX = (cw - nameW - between - underW) / 2;
         under.style.left = `${beside ? startX + nameW + between : (cw - underW) / 2}px`;
-        under.style.top = `${beside ? hangPx + (WORDMARK_H * unit - under.offsetHeight) / 2 : fullHangPx + WORDMARK_H * unit + blockH + Math.max(18, ch * 0.04)}px`;
+        under.style.top = `${beside ? hangPx + (WORDMARK_H * unit - under.offsetHeight) / 2 : hangPx + WORDMARK_H * unit + Math.max(28, ch * 0.05)}px`;
       }
 
-      // The text is what the blocks land on: one ledge, a body that does not move, from the top of the first line to
-      // the foot of the last, and exactly as wide as the words. (A sentence's own box is wider than its two lines,
-      // which left the blocks lying on nothing past the end of the text, so the lines themselves are measured.)
+      // The box of the text, for ?boxes: from the top of the first line to the foot of the last, and exactly as wide
+      // as the words. (The text is not a body. The blocks used to land on it, and now land on the name.)
       const box = containerRef.current!.getBoundingClientRect();
       const lines: { x: number; y: number; w: number; h: number }[] = [];
       for (const p of saysRefs.current) {
@@ -301,11 +368,7 @@ export default function HomeHang() {
         const left = Math.min(...lines.map((l) => l.x)) - pad, right = Math.max(...lines.map((l) => l.x + l.w)) + pad;
         const top = Math.min(...lines.map((l) => l.y)) - pad, bottom = Math.max(...lines.map((l) => l.y + l.h)) + pad;
         drawBox(textBoxRef.current, left, top, right - left, bottom - top);
-        world.createBody({ type: "static", position: Vec2(toM((left + right) / 2), toM((top + bottom) / 2)) })
-          .createFixture(Box(toM((right - left) / 2), toM((bottom - top) / 2)), { friction: 0.8, filterCategoryBits: CAT_LEDGE, filterMaskBits: CAT_BLOCK });
       }
-      const textLeft = lines.length ? Math.min(...lines.map((l) => l.x)) : cw / 2;
-      const textRight = lines.length ? Math.max(...lines.map((l) => l.x + l.w)) : cw / 2 + 300;
 
       // The name is already hanging if the scene has been made before. Arriving by the page's sideways slide, the
       // letters trail behind it, as a hanging thing does when what it hangs from is moved: to the left when the
@@ -332,14 +395,16 @@ export default function HomeHang() {
           place = { position: Vec2(toM(startX + centreX * unit), toM(hangPx + size.h / 2)), angle: 0, angularVelocity: 0 };
         } else {
           // The first time, each letter is already on its string but a little out of place: up and out, the left
-          // three to the left and the right three to the right, more the further out the letter is (OUT). Let go,
+          // four to the left and the right two to the right, more the further out the letter is (OUT). Let go,
           // they swing in together and settle. (The letters used to
           // fall and swing in from outside the window. On a phone that came out as a jump, and the I and the N could
           // end up in each other's places.)
           const [tx, ty] = letter.ties[0];
+          // (on a narrow window the L and the E start nearer their places: at their full swing they came in too wide)
+          const out = OUT[letter.id] * (!beside && (letter.id === "L" || letter.id === "E") ? 0.7 : 1);
           // (a little higher than its string reaches too, so that it drops onto the string before it swings)
-          const anchorX = startX + tx * unit, length = (hangPx + ty * unit) * (1 - LIFT * (0.4 + 0.6 * Math.abs(OUT[letter.id])));
-          const off = OUT[letter.id] * OUT_ANGLE;
+          const anchorX = startX + tx * unit, length = (hangPx + ty * unit) * (1 - LIFT * (0.4 + 0.6 * Math.abs(out)));
+          const off = out * OUT_ANGLE;
           const ux = Math.sin(off), uy = Math.cos(off);
           // a letter on one string hangs along its string. One on two strings (the N) keeps upright, as on a trapeze
           const turn = letter.ties.length > 1 ? 0 : Math.atan2(-ux, uy);
@@ -359,7 +424,7 @@ export default function HomeHang() {
           );
           body.createFixture(
             Box(toM((bw * unit) / 2), toM((bh * unit) / 2), centre, ((deg ?? 0) * Math.PI) / 180),
-            { density: 0.8, friction: 0.3, restitution: 0.2 }
+            { density: 0.88, friction: 0.4, restitution: 0.2 }
           );
         }
         // a dropped letter gets a small push sideways and down, so that it is swinging when it is caught
@@ -426,27 +491,51 @@ export default function HomeHang() {
       // its letter has dropped onto it
       if (settled) for (const id of STRINGS) catchLetter(strings[id]);
 
-      // --- The three blocks. Each comes down when its sentence is first lit, from above the window onto the text,
-      // leaning a little to one side so that it lands on a corner and then settles. Each is let go to the right of
-      // the one before (the second a little, the third rather more), so that it comes down partly on top of it.
+      // --- The three blocks. Each comes down when its sentence is first lit, from above the window onto the top of
+      // the name, leaning a little to one side so that it lands on a corner and then settles on the letters.
       // They are plain bodies like any other ---
+      // (on a narrow window the blocks are wide for the name, and have places of their own there)
+      const onName = (beside ? ON_NAME : ON_NAME_NARROW).map((at) => at * unit);
+      // From Work: the blocks are let go at once from where Work's buttons were, while the pages are still changing,
+      // moving the way the page moves but at about a quarter of its speed, so that they come down somewhere in the middle of the
+      // window (on the ground, or on the name if it is in the way).
+      const waiting = fromWork.current;
+      fromWork.current = null;
+      const letGo = () => {
+        BLOCKS.forEach((block, n) => {
+          const at = waiting?.[block.tag];
+          if (!at || bodies[block.id]) return;
+          const size = elSizes[block.id] || { w: 120, h: 30 };
+          const body = world.createDynamicBody({ position: Vec2(toM(at.x), toM(at.y)), linearDamping: 0.3, angularDamping: 0.6 });
+          body.createFixture(Box(toM(size.w / 2), toM(size.h / 2)), {
+            density: 1.2, friction: 0.7, restitution: 0.1,
+            filterCategoryBits: CAT_BLOCK, filterMaskBits: 0x0001 | CAT_BLOCK,
+          });
+          body.setLinearVelocity(Vec2(toM(cw / 1.5) * 0.28 * (0.8 + Math.random() * 0.4), 0));
+          body.setAngularVelocity((Math.random() - 0.5) * 3);
+          bodies[block.id] = body;
+          dropped.current.add(n);
+        });
+      };
+      letGo();
       const drop = (n: number) => {
         const block = BLOCKS[n];
         if (bodies[block.id]) return;
         const size = elSizes[block.id] || { w: 120, h: 30 };
-        const lean = (Math.random() < 0.5 ? -1 : 1) * (0.2 + Math.random() * 0.14);
+        // (in the tight row on a narrow window they lean much less, so that one does not come down on the next)
+        const lean = (Math.random() < 0.5 ? -1 : 1) * (0.2 + Math.random() * 0.14) * (beside ? 1 : 0.15);
         const body = world.createDynamicBody({
-          // from above the window. On a narrow window the name hangs over the sentences, so there the block is let go
-          // under the name, far enough down that it is clear of the letters even leaning
-          // (never so far right that it would come down past the end of the text and miss it)
-          position: Vec2(toM(Math.min(textRight - size.w * 0.55, textLeft + size.w / 2 + 2 + [0, 0.62, 2.05][n] * size.w)), toM(beside ? -size.h : hangPx + WORDMARK_H * unit + size.h * 0.7 + size.w * 0.2)),
+          // from above the window, over the letters it is to lie on: the first (Artist) on the E and the first F,
+          // the second over the two Fs (far enough left to catch the end of the first as it lands), the third over
+          // the I and the N
+          position: Vec2(toM(startX + onName[n]), toM(-size.h)),
           angle: lean,
           linearDamping: 0.3,
           angularDamping: 0.6,
         });
         body.createFixture(Box(toM(size.w / 2), toM(size.h / 2)), {
-          density: 1.2, friction: 0.6, restitution: 0.1,
-          filterCategoryBits: CAT_BLOCK, filterMaskBits: 0x0001 | CAT_CURSOR | CAT_LEDGE | CAT_BLOCK,
+          density: 1.2, friction: 0.7, restitution: 0.1,
+          filterCategoryBits: CAT_BLOCK, filterMaskBits: 0x0001 | CAT_BLOCK,
         });
         bodies[block.id] = body;
         const el = elRefs.current[block.id];
@@ -456,16 +545,117 @@ export default function HomeHang() {
       // after the window changes size the scene is made again: the blocks already down come down again
       dropped.current.forEach(drop);
 
-      // --- Cursor body (visible red box, follows mouse via kinematic) ---
-      const cursorSizePx = Math.max(12, Math.min(cw * 0.02, 18));
+      // --- The red block: a small square of its own that falls to the ground and stays there. It gets about by
+      // hopping, a very small jump to the left or to the right, when it is told to (the event "home-hop" with -1 or
+      // 1, which the left and right arrow keys send). It only hops off something it is standing on. It is a body like the blocks, free to
+      // tilt and tumble, and no side of it is its top: a hop is up and across the window, whichever way it lies ---
+      // It begins as the dot of the name: a square as thick as the letters' bars, on the line the letters stand on,
+      // between the second F and the I. It stays there, in the air, until the letters swinging in knock it, and then
+      // it is let go and falls. (Once it has been on the ground it is found there again, where it was.)
+      const hopPx = 3 * unit;
+      const asDot = hopperAt === null;
+      const hopper = world.createDynamicBody({
+        position: asDot
+          ? Vec2(toM(startX + DOT[0] * unit), toM(hangPx + DOT[1] * unit))
+          : Vec2(toM(Math.max(hopPx, Math.min(cw - hopPx, hopperAt! * cw))), toM(floorY - hopPx / 2)),
+        gravityScale: asDot ? 0 : 1,
+        linearDamping: 0.3,
+        angularDamping: 0.6,
+      });
+      hopper.createFixture(Box(toM(hopPx / 2), toM(hopPx / 2)), { density: 2.4, friction: 0.6, restitution: 0.1 });
+      bodies.hopper = hopper;
+      const dislodge = () => hopper.setGravityScale(1);
+      // the first letter to reach it (the I, swinging in from the right) knocks it out
+      if (asDot) world.on("begin-contact", (contact) => {
+        if (contact.getFixtureA().getBody() === hopper || contact.getFixtureB().getBody() === hopper) dislodge();
+      });
+      const dotMade = performance.now();
+      const hopperEl = hopperElRef.current;
+      if (hopperEl) { hopperEl.style.width = `${hopPx}px`; hopperEl.style.height = `${hopPx}px`; }
+      const onHop = (e: Event) => {
+        let standing = false;
+        for (let c = hopper.getContactList(); c; c = c.next) if (c.contact.isTouching()) standing = true;
+        if (!standing) return;
+        hopper.setLinearVelocity(Vec2((e as CustomEvent<number>).detail * 3.2, -3.6));
+      };
+      window.addEventListener("home-hop", onHop);
+      // the left and right arrow keys are what say it
+      const onKey = (e: KeyboardEvent) => {
+        if (e.key !== "ArrowLeft" && e.key !== "ArrowRight") return;
+        window.dispatchEvent(new CustomEvent("home-hop", { detail: e.key === "ArrowLeft" ? -1 : 1 }));
+      };
+      window.addEventListener("keydown", onKey);
+
+      // --- The pointer. It is a hand (the cursor itself, see the stylesheet): open, closed while the button or a
+      // finger is down, and pointing over a link. Passing by, it touches only the strings, which swing. Held down on
+      // a letter, a block or the red block, it has hold of it and carries it until it lets go ---
+      const cursorSizePx = 12;
       const cursorBody = world.createBody({
         type: "kinematic",
         position: Vec2(toM(-100), toM(-100)),
       });
       cursorBody.createFixture(
         Box(toM(cursorSizePx / 2), toM(cursorSizePx / 2)),
-        { density: 0, friction: 0, restitution: 0.15, filterCategoryBits: CAT_CURSOR }
+        { density: 0, friction: 0, restitution: 0.15, filterCategoryBits: CAT_CURSOR, filterMaskBits: CAT_STRING }
       );
+
+      const scene = containerRef.current!;
+      const hand = world.createBody();
+      let hold: InstanceType<typeof MouseJoint> | null = null;
+      // where the hold began and whether the hand has moved since (a hold that moved is not a click on a link)
+      let heldFrom: { x: number; y: number } | null = null;
+      let carried = false;
+      const place = (e: PointerEvent) => {
+        const rect = scene.getBoundingClientRect();
+        return { x: e.clientX - rect.left, y: e.clientY - rect.top };
+      };
+      const bodyAt = (x: number, y: number) => {
+        // the body under the hand, or failing that one within a few pixels of it
+        for (const [dx, dy] of [[0, 0], [8, 0], [-8, 0], [0, 8], [0, -8]]) {
+          const point = Vec2(toM(x + dx), toM(y + dy));
+          for (const id in bodies) for (let f = bodies[id].getFixtureList(); f; f = f.getNext()) if (f.testPoint(point)) return bodies[id];
+        }
+        return null;
+      };
+      const onDown = (e: PointerEvent) => {
+        if (e.button !== 0 || !(e.target instanceof Node) || !scene.contains(e.target)) return;
+        const at = place(e);
+        heldFrom = at;
+        carried = false;
+        document.documentElement.dataset.holding = "";
+        const body = bodyAt(at.x, at.y);
+        if (!body) return;
+        if (body === hopper) dislodge();
+        body.setAwake(true);
+        hold = world.createJoint(MouseJoint({ maxForce: 600 * body.getMass(), frequencyHz: 6, dampingRatio: 0.9 }, hand, body, Vec2(toM(at.x), toM(at.y))));
+      };
+      const onMove = (e: PointerEvent) => {
+        if (!heldFrom) return;
+        const at = place(e);
+        if (Math.hypot(at.x - heldFrom.x, at.y - heldFrom.y) > 6) carried = true;
+        hold?.setTarget(Vec2(toM(at.x), toM(at.y)));
+      };
+      const onUp = () => {
+        if (hold) world.destroyJoint(hold);
+        hold = null;
+        heldFrom = null;
+        delete document.documentElement.dataset.holding;
+      };
+      // with a body in the hand, the press does not also start a selection of the text or a drag of the link
+      const onPress = (e: MouseEvent) => { if (hold) e.preventDefault(); };
+      // a block that was carried is not also opened when it is let go
+      const onClick = (e: MouseEvent) => {
+        if (!carried) return;
+        carried = false;
+        e.preventDefault();
+        e.stopPropagation();
+      };
+      window.addEventListener("pointerdown", onDown);
+      window.addEventListener("pointermove", onMove);
+      window.addEventListener("pointerup", onUp);
+      window.addEventListener("pointercancel", onUp);
+      window.addEventListener("mousedown", onPress);
+      window.addEventListener("click", onClick, true);
 
       // Animation loop
       const timeStep = 1 / 60;
@@ -479,7 +669,6 @@ export default function HomeHang() {
         accumulator += frameDelta;
 
         // Move cursor body
-        const cursorEl = cursorElRef.current;
         if (mousePos.current) {
           const targetPos = Vec2(toM(mousePos.current.x), toM(mousePos.current.y));
           if (cursorWasOffscreen) {
@@ -493,15 +682,10 @@ export default function HomeHang() {
               (targetPos.y - curPos.y) / timeStep,
             ));
           }
-          if (cursorEl) {
-            cursorEl.style.transform = `translate(${mousePos.current.x - cursorSizePx / 2}px, ${mousePos.current.y - cursorSizePx / 2}px)`;
-            cursorEl.style.opacity = "1";
-          }
         } else {
           cursorBody.setLinearVelocity(Vec2(0, 0));
           cursorBody.setPosition(Vec2(toM(-100), toM(-100)));
           cursorWasOffscreen = true;
-          if (cursorEl) cursorEl.style.opacity = "0";
         }
 
         // Fixed timestep physics
@@ -517,7 +701,8 @@ export default function HomeHang() {
           const body = bodies[id];
           const at = body.getPosition();
           const x = toPx(at.x), y = toPx(at.y);
-          const inside = x > 0 && x < cw && y > 0 && y < floorY;
+          // (the opening is the one way down through the ground)
+          const inside = x > 0 && x < cw && y > 0 && (y < floorY || Math.abs(x - funnelX) < mouth);
           if (!cameIn.has(body)) { if (inside) cameIn.add(body); continue; }
           if (inside) continue;
           const v = body.getLinearVelocity();
@@ -581,8 +766,10 @@ export default function HomeHang() {
 
           const size = elSizes[id] || { w: 120, h: 30 };
           // one that has been pushed through the ground, or out past a wall, comes back down from the top
-          if (toPx(body.getPosition().y) > ch + size.w || toPx(body.getPosition().x) < -size.w || toPx(body.getPosition().x) > cw + size.w) {
-            body.setPosition(Vec2(toM(Math.max(size.w, Math.min(cw - size.w, toPx(body.getPosition().x)))), toM(-size.h * 2)));
+          if (toPx(body.getPosition().y) > ch + footerH + size.w || toPx(body.getPosition().x) < -size.w || toPx(body.getPosition().x) > cw + size.w) {
+            // (from where it was first let go: over its place on the name)
+            body.setPosition(Vec2(toM(startX + onName[FALLING.indexOf(id)]), toM(-size.h)));
+            body.setAngle(0);
             body.setLinearVelocity(Vec2(0, 0));
             body.setAngularVelocity(0);
           }
@@ -591,12 +778,34 @@ export default function HomeHang() {
           el.style.transform = `translate(${toPx(pos.x) - size.w / 2}px, ${toPx(pos.y) - size.h / 2}px) rotate(${angle}rad)`;
         }
 
+        // the red block that went down through the opening comes back in from the top as well
+        if (toPx(hopper.getPosition().y) > ch + footerH + hopPx) {
+          hopper.setPosition(Vec2(toM(comeBackX()), toM(-hopPx)));
+          hopper.setLinearVelocity(Vec2(0, 0));
+        }
+        const hopAt = hopper.getPosition();
+        // (if no letter has reached it in a while, it lets go by itself)
+        if (hopper.getGravityScale() === 0 && now - dotMade > 2600) { hopper.setAwake(true); dislodge(); }
+        // (remembered only once it has been knocked out of the name)
+        if (hopper.getGravityScale() > 0) hopperAt = toPx(hopAt.x) / cw;
+        if (hopperEl) hopperEl.style.transform = `translate(${toPx(hopAt.x) - hopPx / 2}px, ${toPx(hopAt.y) - hopPx / 2}px) rotate(${hopper.getAngle()}rad)`;
+
         animId = requestAnimationFrame(animate);
       };
       animId = requestAnimationFrame(animate);
 
       cleanupRef.current = () => {
         cancelAnimationFrame(animId);
+        window.removeEventListener("home-hop", onHop);
+        window.removeEventListener("keydown", onKey);
+        if (footerEl) delete footerEl.dataset.open;
+        window.removeEventListener("pointerdown", onDown);
+        window.removeEventListener("pointermove", onMove);
+        window.removeEventListener("pointerup", onUp);
+        window.removeEventListener("pointercancel", onUp);
+        window.removeEventListener("mousedown", onPress);
+        window.removeEventListener("click", onClick, true);
+        delete document.documentElement.dataset.holding;
       };
     });
 
@@ -651,13 +860,20 @@ export default function HomeHang() {
         <p className="sr-only">
           After that the three sentences take turns in red, each with its block. Pointing at a block holds its
           sentence in red. A click on a block opens that part of his work, and the block travels to the top of the
-          Work page and becomes its button there. The letters and the blocks are solid. The pointer is a small red
-          square that pushes them, they knock into each other, and they stay inside the window. Coming back to this
+          Work page and becomes its button there. The letters and the blocks are solid. The pointer is an open hand. Held
+          down, it closes, and a letter or a block under it is picked up and carried until it is let go. Passing over
+          a string, the hand sets it swinging. Over a link the hand points. The letters and blocks knock into each
+          other and stay inside the window. A small red square begins as a dot in the name,
+          between the second F and the I. The letters knock it out as they swing in, and it falls to the ground.
+          The left and right arrow keys make it hop that way. The ground is open in one place. A block, or the red
+          square, that falls through the opening comes back in from the top. Coming here from the Work page, the
+          three blocks are let go from where Work's three buttons were, and come down in the middle of the window. Coming back to this
           page, the name is already hanging and sways with the move.
         </p>
       </div>
       {/* Strings: one curve each, redrawn from the chain each frame */}
       <svg className={styles.threads} aria-hidden="true">
+        <path ref={shaftElRef} className={styles.shaft} />
         {STRINGS.map((id) => (
           <path
             key={`string-${id}`}
@@ -696,6 +912,7 @@ export default function HomeHang() {
           key={block.id}
           href={workPath(block.tag)}
           data-door={block.tag}
+          draggable={false}
           ref={(el) => { elRefs.current[block.id] = el; }}
           className={`${styles.block} ${lit === null ? "" : i === lit ? styles.blockLit : styles.dim}`}
           onMouseEnter={() => { setLit(i); setHeld(true); }}
@@ -709,7 +926,7 @@ export default function HomeHang() {
       ))}
       <div ref={nameBoxRef} className={styles.box} />
       <div ref={textBoxRef} className={styles.box} />
-      <div ref={cursorElRef} className={styles.cursorDot} />
+      <div ref={hopperElRef} className={styles.hopper} />
     </div>
   );
 }

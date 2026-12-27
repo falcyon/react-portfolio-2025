@@ -49,7 +49,6 @@ export const projectsArray: Project[] = [
     "width": 1080,
     "year": 2026,
     "tags": [
-      "Gen AI",
       "Machine Learning",
       "Creative Tech",
       "Physical",

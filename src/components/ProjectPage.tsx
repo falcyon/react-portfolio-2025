@@ -7,7 +7,7 @@ import PagePreloader from "./PagePreloader";
 import SectionReveal from "./SectionReveal";
 import ResponsiveVideo from "./ResponsiveVideo";
 import ExternalIcon from "./ExternalIcon";
-import { HIDDEN_TAGS } from "@/data/groups";
+import { shownTags } from "@/data/groups";
 
 /** A paragraph of copy. "[words](https://…)" becomes a link that opens in a new tab. */
 function renderText(text: string) {
@@ -98,7 +98,7 @@ export default function ProjectPage({ project, exhibitions }: ProjectProps) {
                         <h2 data-vt-desc>{project.description}</h2>
                         {/* the tags, red like the blocks on Work that travel here */}
                         <div className={styles.tagsContainer}>
-                            {project.tags.filter((tag) => !HIDDEN_TAGS.has(tag)).map((tag, index) => (
+                            {shownTags(project.tags).map((tag, index) => (
                                 <span key={index} className={styles.tag} data-vt-tag={tag}>{tag}</span>
                             ))}
                         </div>

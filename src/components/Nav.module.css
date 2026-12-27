@@ -187,3 +187,8 @@
     gap: 6px;
   }
 }
+/* On Home the pointer is a hand: pressed down on a link or a button it closes, as it does over the scene */
+.nav[data-home] .link:active,
+.nav[data-home] .logo:active {
+  cursor: grabbing;
+}

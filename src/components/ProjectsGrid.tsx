@@ -11,7 +11,7 @@ import { loadedMedia, requestLoad, cancelLoad, signalLoaded } from "./mediaLoadS
 import styles from "./ProjectsGrid.module.css";
 import cardStyles from "./Card.module.css";
 import CardName from "./CardName";
-import { GROUPS, HIDDEN_TAGS, TAG_ORDER, TAG_ALIASES, workPath, groupFromPath, isWorkPath } from "@/data/groups";
+import { GROUPS, HIDDEN_TAGS, TAG_ORDER, shownTags, TAG_ALIASES, workPath, groupFromPath, isWorkPath } from "@/data/groups";
 import { transitionState, openFromStage } from "./PageTransitions";
 
 const FLIP_DURATION = 450; // ms — matches --duration-slow
@@ -271,7 +271,7 @@ export function GridCard({
         </Link>
       )}
       <div className={cardStyles.cardTags}>
-        {project.tags.filter((tag) => !HIDDEN_TAGS.has(tag)).map((tag) => (
+        {shownTags(project.tags).map((tag) => (
           <button
             key={tag}
             data-tag={tag}
@@ -714,7 +714,7 @@ export default function ProjectsGrid({
     <div className={styles.container}>
       <h1 className="sr-only">{activeGroup ? `${GROUPS.find((g) => g.tag === activeGroup)?.label ?? activeGroup} by Leffin` : "Work by Leffin"}</h1>
       <p className="sr-only">
-        The page is a grid of projects under two rows of filters. The buttons Engineer, Designer and Artist each show
+        The page is a grid of projects under two rows of filters. The buttons Artist, Engineer and Designer each show
         one group of projects on a page of its own, the chosen one turns red, and a second press lets it go. The tags
         after them narrow the list further, and only the tags that the projects on show carry are offered. When the
         list changes, the cards and the tags slide to their new places. The filters stay in place while the cards

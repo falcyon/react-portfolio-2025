@@ -23,6 +23,8 @@ export const transitionState = {
   hydrated: false,
   /** the project a "close" is returning to: the grid then shows its cards at once, with no entrance of its own */
   returnSlug: null as string | null,
+  /** leaving Work for Home: where the middle of each group's button was in the window. Home lets its blocks go from there. */
+  doors: null as Record<string, { x: number; y: number }> | null,
 };
 
 // The pages a transition may lead to. Files in public/ (interactives, media) are left to the browser.
@@ -225,13 +227,28 @@ export function closeProject(slug: string, go: () => void) {
 }
 
 /**
- * From Work back to Home the three group buttons do not travel anywhere: Home lets its three blocks fall in from the
- * top again, so on Work they simply drop, one after another, down and out of the window (there is no floor there).
+ * From Work back to Home the three group buttons become Home's three blocks, where they are: Home is told where each
+ * button was, puts its blocks there and lets them go at once (HomeHang). The buttons themselves are gone from the
+ * first moment of the change (vt-gone), and each block is shown by itself, where it really is at every moment
+ * (vt-live), while the pages slide under it.
  */
-function nameDrop() {
+function leaveForHome() {
+  const doors: Record<string, { x: number; y: number }> = {};
   document.querySelectorAll<HTMLElement>("[data-door]").forEach((el, i) => {
-    nameEl(el, `vt-drop-${i}`);
-    el.style.setProperty("view-transition-class", "vt-drop");
+    const r = el.getBoundingClientRect();
+    if (!r.width || r.bottom < 0 || r.top > window.innerHeight) return;
+    doors[el.dataset.door ?? ""] = { x: r.left + r.width / 2, y: r.top + r.height / 2 };
+    nameEl(el, `vt-gone-${i}`);
+    el.style.setProperty("view-transition-class", "vt-gone");
+  });
+  transitionState.doors = Object.keys(doors).length ? doors : null;
+}
+
+function arriveHome() {
+  document.querySelectorAll<HTMLElement>("[data-door]").forEach((el, i) => {
+    if (getComputedStyle(el).visibility === "hidden") return;
+    nameEl(el, `vt-live-${i}`);
+    el.style.setProperty("view-transition-class", "vt-live");
   });
 }
 
@@ -277,8 +294,8 @@ export default function PageTransitions() {
         const toHome = url.pathname === "/" && isWorkPath(from);
         runTransition(go, "page", {
           dir: a0 !== -1 && a1 !== -1 && a1 < a0 ? "back" : "fwd",
-          before: toHome ? nameDrop : nameShared,
-          arrived: toHome ? undefined : nameShared,
+          before: toHome ? leaveForHome : nameShared,
+          arrived: toHome ? arriveHome : nameShared,
         });
       }
     };

@@ -14,7 +14,7 @@ export default function Nav() {
   const pathname = usePathname();
 
   return (
-    <nav className={styles.nav} data-site-nav>
+    <nav className={styles.nav} data-site-nav data-home={pathname === "/" ? "" : undefined}>
       <div className={styles.navInner}>
         <Link href="/" className={styles.logo} aria-label="Leffin, home">
           {/* "L." at rest. On hover the rest of the name comes out from behind the L, pushing the dot along */}
