@@ -138,6 +138,11 @@
 }
 
 
+/* The small arrow button beside the group buttons, which folds the tags away or lets them down. Phone only */
+.moreBtn {
+  display: none;
+}
+
 /* Responsive — mobile */
 @media (max-width: 700px) {
   .container {
@@ -168,6 +173,47 @@
     font-size: 16px;
     line-height: 1.1;
     padding: 0.12em 0.4em;
+  }
+
+  .moreBtn {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    align-self: stretch;
+    /* as wide as the group buttons are tall (a line of type, their padding and their border), so it is a square */
+    width: calc(1.1em + 0.24em + 2px);
+    padding: 0;
+  }
+
+  .moreBtn svg {
+    transition: transform 280ms ease;
+  }
+
+  .moreOpen svg {
+    transform: rotate(180deg);
+  }
+
+  /* The tags come down from under the line of group buttons, and go back up into it */
+  .tagsFold {
+    display: grid;
+    grid-template-rows: 0fr;
+    transition: grid-template-rows 280ms ease;
+  }
+
+  .tagsFold > .tagsRow {
+    min-height: 0;
+    overflow: hidden;
+    visibility: hidden;
+    transition: visibility 0s 280ms;
+  }
+
+  .tagsFold.tagsOpen {
+    grid-template-rows: 1fr;
+  }
+
+  .tagsFold.tagsOpen > .tagsRow {
+    visibility: visible;
+    transition-delay: 0s;
   }
 
   .grid {

@@ -622,6 +622,23 @@ export default function ProjectsGrid({
 
   // Show/hide individual tags
   const [showAllTags, setShowAllTags] = useState(false);
+  // On a phone the tags are shown at first and fold away under the group buttons once the page is scrolled. The
+  // small arrow button lets them down or folds them at any time, and after that they fold again only when the page
+  // has been scrolled a little further.
+  const [tagsOpen, setTagsOpen] = useState(true);
+  const openedAt = useRef(0);
+  // While the tags fold or unfold the page's height changes, and the browser moves the scroll position to keep what
+  // is on screen in place. That is not the reader scrolling, so it is not counted until the fold has finished.
+  const foldingUntil = useRef(0);
+  const setTags = useCallback((open: boolean) => { foldingUntil.current = performance.now() + 450; setTagsOpen(open); }, []);
+  useEffect(() => {
+    const onScroll = () => {
+      if (performance.now() < foldingUntil.current) { openedAt.current = window.scrollY; return; }
+      if (window.scrollY > 24 && Math.abs(window.scrollY - openedAt.current) > 60) setTags(false);
+    };
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => window.removeEventListener("scroll", onScroll);
+  }, [setTags]);
   const visibleTags = showAllTags ? allTags : allTags.slice(0, TAGS_SHOWN);
 
   // The row of tags changes in three steps, each of them only a fade or a slide (nothing that makes the page
@@ -711,10 +728,21 @@ export default function ProjectsGrid({
                   {preset.label}
                 </button>
               ))}
+              <button
+                className={`${styles.presetBtn} ${styles.moreBtn} ${tagsOpen ? styles.moreOpen : ""}`}
+                aria-label={tagsOpen ? "Hide the other filters" : "Show the other filters"}
+                aria-expanded={tagsOpen}
+                onClick={() => setTags(!tagsOpen)}
+              >
+                <svg viewBox="0 0 10 6" width="10" height="6" aria-hidden="true">
+                  <path d="M1 1l4 4 4-4" fill="none" stroke="currentColor" strokeWidth="1.5" />
+                </svg>
+              </button>
             </div>
           </div>
         )}
 
+        <div className={`${styles.tagsFold} ${tagsOpen ? styles.tagsOpen : ""}`}>
         <div ref={tagsRowRef} className={styles.tagsRow}>
           {tagList.map(({ tag, phase }) => (
             <button
@@ -735,6 +763,7 @@ export default function ProjectsGrid({
               {showAllTags ? "Less" : `+${allTags.length - TAGS_SHOWN} more`}
             </button>
           )}
+        </div>
         </div>
       </div>
 
