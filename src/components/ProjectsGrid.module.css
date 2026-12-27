@@ -157,6 +157,16 @@
     pointer-events: auto;
   }
 
+  /* each line of buttons runs from the left edge to the right edge, with the room shared out between them */
+  .presets {
+    flex: 1;
+    justify-content: space-between;
+  }
+
+  .tagsRow {
+    justify-content: space-between;
+  }
+
   /* the same size as the three blocks on Home are on a phone, so a block does not grow as it becomes a button */
   .presetBtn {
     font-size: 16px;
