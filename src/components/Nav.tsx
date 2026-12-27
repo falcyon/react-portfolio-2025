@@ -16,7 +16,7 @@ export default function Nav() {
   return (
     <nav className={styles.nav} data-site-nav>
       <div className={styles.navInner}>
-        <Link href="/" className={styles.logo}>
+        <Link href="/" className={styles.logo} aria-label="Leffin, home">
           {/* "L." at rest. On hover the rest of the name comes out from behind the L, pushing the dot along */}
           <span className={styles.logoL}>L</span><span className={styles.logoRest}><span><span>effin</span></span></span><span className={styles.logoDot} aria-hidden="true" />
         </Link>

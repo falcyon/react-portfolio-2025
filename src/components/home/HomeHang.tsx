@@ -603,6 +603,14 @@ export default function HomeHang() {
 
   return (
     <div ref={containerRef} className={styles.container} data-home-scene>
+      {/* The name is drawn (bars on strings), so here it is as words, with what the scene does, for a reader who
+          cannot see it */}
+      <h1 className="sr-only">Leffin</h1>
+      <p className="sr-only">
+        The name Leffin hangs on strings, one letter to a string, and the letters swing when the pointer pushes them.
+        Three blocks marked Engineer, Designer and Artist fall onto the three sentences below. Each block is a link
+        to that part of his work.
+      </p>
       {/* Under the hanging name: the three sentences, always there. The one whose block is lit turns red and the
           other two step back. They are not bodies, the letters and blocks pass over them */}
       <div ref={underRef} className={styles.under}>

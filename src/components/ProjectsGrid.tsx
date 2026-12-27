@@ -712,8 +712,13 @@ export default function ProjectsGrid({
 
   return (
     <div className={styles.container}>
+      <h1 className="sr-only">{activeGroup ? `${GROUPS.find((g) => g.tag === activeGroup)?.label ?? activeGroup} by Leffin` : "Work by Leffin"}</h1>
+      <p className="sr-only">
+        The buttons Engineer, Designer and Artist show one group of projects. The tags after them narrow the list.
+        Every project in the list opens its own page.
+      </p>
       {intro && <p className={styles.intro}>{intro}</p>}
-      <div className={styles.filterBar}>
+      <div className={styles.filterBar} role="group" aria-label="Filters">
         {presets && (
           <div className={styles.presetsRow}>
             <div className={styles.presets}>
@@ -748,6 +753,7 @@ export default function ProjectsGrid({
             <button
               key={tag}
               data-filter-tag={tag}
+              aria-pressed={activeTags.has(tag)}
               className={`${styles.tagBtn} ${phase === "out" ? styles.tagOut : ""} ${phase === "new" ? styles.tagNew : ""} ${activeTags.has(tag) ? styles.tagActive : ""}`}
               onClick={() => toggleTag(tag)}
               disabled={phase === "out"}
