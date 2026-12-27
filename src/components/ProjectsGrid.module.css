@@ -144,26 +144,24 @@
     padding: var(--page-pt-mobile) var(--page-px-mobile) 40px;
   }
 
-  /* On a phone only the three group buttons stay in place while the cards scroll up under them. The tags wrap
-     onto several lines there and would cover too much of a small screen, so they scroll away with the page.
-     As on a wide window there is nothing behind the buttons, and a card beside them can still be clicked. */
+  /* On a phone the group buttons and the tags all stay in place too, with nothing behind them */
   .filterBar {
-    display: contents;
-  }
-
-  .presetsRow {
     position: sticky;
     top: var(--page-pt-mobile);
     z-index: 3;
     pointer-events: none;
+    padding-bottom: var(--space-sm);
   }
 
-  .presetsRow button {
+  .filterBar button {
     pointer-events: auto;
   }
 
-  .tagsRow {
-    margin-bottom: var(--space-sm);
+  /* the same size as the three blocks on Home are on a phone, so a block does not grow as it becomes a button */
+  .presetBtn {
+    font-size: 16px;
+    line-height: 1.1;
+    padding: 0.12em 0.4em;
   }
 
   .grid {

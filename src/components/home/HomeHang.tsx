@@ -9,9 +9,8 @@ import styles from "./HomeHang.module.css";
 
 /*
  * The home page as one scene of bodies, the whole window, with the footer's top edge as the ground. It does not scroll.
- * The letters of the name come in like a Newton's cradle: the two Fs fall from above and are caught by their strings,
- * and the others are let go with their strings pulled out to either side and swing down into the middle (each string
- * is a chain of short links the pointer can pluck). Three sentences stand beside the name, one under another. They take turns being lit,
+ * The letters of the name hang on their strings from the start, each a little out of place, and settle with a small
+ * swing (each string is a chain of short links the pointer can pluck). Three sentences stand beside the name, one under another. They take turns being lit,
  * and the first time a sentence is lit its block (Designer, Engineer, Artist) falls from above onto the text, each one
  * partly on top of the one before. The lit block and its sentence are red, and the rest step back.
  * Each block is a door into Work, to the group of that name (data-door: PageTransitions carries it across to the
@@ -38,11 +37,12 @@ const LETTERS: { id: string; left: number; right: number; bars: Bar[]; ties: [nu
 const STRINGS = LETTERS.flatMap((l) => l.ties.map((_, i) => `${l.id}-${i}`));
 const WORDMARK_W = 61;
 const WORDMARK_H = 15;
-// How each letter comes in. The two Fs in the middle are dropped from above and caught. The others start with
-// their strings pulled out straight, like the end balls of a Newton's cradle let go: the hour on a clock face their
-// string points to from where it is tied at the top (9 is straight out to the left, 3 to the right, 10 and 2 up and out).
-// They swing down from both sides and strike the middle.
-const START_HOUR: Record<string, number> = { L: 10, E: 9, I: 3, N: 2 };
+// How far out each letter starts, as a share of the outermost one's. The first F is moved a third as far as the L.
+const OUT: Record<string, number> = { L: -1, E: -2 / 3, F1: -1 / 3, F2: 1 / 3, I: 2 / 3, N: 1 };
+/** the angle of the outermost letters' strings from straight down at the start, in radians */
+const OUT_ANGLE = 0.3;
+/** how far above its string's reach the outermost letters start, as a share of the string's length */
+const LIFT = 0.14;
 // Each string is a chain of this many short links
 const STRING_LINKS = 10;
 // Collision groups: a string is only touched by the cursor
@@ -76,8 +76,8 @@ const BLOCK_PX = 20;
 /** where the middle of the hanging name is, as a share of the height: a little above the middle of the window */
 const NAME_MIDDLE = 0.46;
 
-// Whether the scene has been made before since the site was loaded. The first time, the name comes in (the Fs
-// dropped, the others swinging down). After that (coming back from Work or the CV, or after the window changes
+// Whether the scene has been made before since the site was loaded. The first time, the letters start a little out
+// of place and settle. After that (coming back from Work or the CV, or after the window changes
 // size) the name is already hanging, and only sways from the page's sideways move.
 let madeBefore = false;
 
@@ -300,12 +300,12 @@ export default function HomeHang() {
       const textRight = lines.length ? Math.max(...lines.map((l) => l.x + l.w)) : cw / 2 + 300;
 
       // The name is already hanging if the scene has been made before. Arriving by the page's sideways slide, the
-      // letters are carried on by it and sway: to the right when the page came in from the left (back from Work or
-      // the CV), to the left otherwise. With no slide (the window changed size) they hang still.
+      // letters trail behind it, as a hanging thing does when what it hangs from is moved: to the left when the
+      // page comes in from the left moving right (back from Work or the CV), to the right otherwise. With no slide (the window changed size) they hang still.
       const settled = madeBefore;
       madeBefore = true;
       const html = document.documentElement.dataset;
-      const sway = !settled || html.vt !== "page" ? 0 : html.vtDir === "back" ? 1 : -1;
+      const sway = !settled || html.vt !== "page" ? 0 : html.vtDir === "back" ? -1 : 1;
 
       const bodies: Record<string, Body> = {};
       // Per string: the ceiling point and its body, the links from top to bottom (none until the string has caught its
@@ -317,27 +317,22 @@ export default function HomeHang() {
         const centreX = (letter.left + letter.right) / 2;
 
         // Letter body, one box per bar.
-        const hour = START_HOUR[letter.id];
         const tieLocal = (t: [number, number]) => [(t[0] - centreX) * unit, (t[1] - WORDMARK_H / 2) * unit];
         let place;
         if (settled) {
           // already hanging, where it comes to rest
           place = { position: Vec2(toM(startX + centreX * unit), toM(hangPx + size.h / 2)), angle: 0, angularVelocity: 0 };
-        } else if (hour === undefined) {
-          // dropped from above: its own height over the window, its own lean and its own spin, until its string
-          // goes taut and catches it
-          place = {
-            position: Vec2(toM(startX + centreX * unit + (Math.random() - 0.5) * unit * 3), toM(-size.h * 0.6 - Math.random() * hangPx * 0.55)),
-            angle: (Math.random() - 0.5) * 1.3,
-            angularVelocity: (Math.random() - 0.5) * 3.5,
-          };
         } else {
-          // let go with its string pulled out straight towards that hour. The far end is kept inside the window.
+          // The first time, each letter is already on its string but a little out of place: up and out, the left
+          // three to the left and the right three to the right, more the further out the letter is (OUT). Let go,
+          // they swing in together and settle. (The letters used to
+          // fall and swing in from outside the window. On a phone that came out as a jump, and the I and the N could
+          // end up in each other's places.)
           const [tx, ty] = letter.ties[0];
-          const anchorX = startX + tx * unit, length = hangPx + ty * unit;
-          let ux = Math.sin((hour * Math.PI) / 6), uy = -Math.cos((hour * Math.PI) / 6);
-          const reach = Math.max(30 - anchorX, Math.min(cw - 30 - anchorX, ux * length)) / length;
-          if (reach !== ux) { ux = reach; uy = -Math.sqrt(Math.max(0, 1 - ux * ux)); }
+          // (a little higher than its string reaches too, so that it drops onto the string before it swings)
+          const anchorX = startX + tx * unit, length = (hangPx + ty * unit) * (1 - LIFT * (0.4 + 0.6 * Math.abs(OUT[letter.id])));
+          const off = OUT[letter.id] * OUT_ANGLE;
+          const ux = Math.sin(off), uy = Math.cos(off);
           // a letter on one string hangs along its string. One on two strings (the N) keeps upright, as on a trapeze
           const turn = letter.ties.length > 1 ? 0 : Math.atan2(-ux, uy);
           const [lx, ly] = tieLocal(letter.ties[0]);
@@ -345,7 +340,7 @@ export default function HomeHang() {
           place = {
             position: Vec2(toM(anchorX + ux * length - (lx * cos - ly * sin)), toM(uy * length - (lx * sin + ly * cos))),
             angle: turn,
-            angularVelocity: 0,
+            angularVelocity: (Math.random() - 0.5) * 0.6,
           };
         }
         const body = world.createDynamicBody({ ...place, linearDamping: 0.5, angularDamping: 0.3 });
@@ -361,7 +356,6 @@ export default function HomeHang() {
         }
         // a dropped letter gets a small push sideways and down, so that it is swinging when it is caught
         if (settled) body.setLinearVelocity(Vec2(sway * (3 + Math.random() * 2), 0));
-        else if (hour === undefined) body.setLinearVelocity(Vec2((Math.random() - 0.5) * 2.5, Math.random() * 6));
         bodies[letter.id] = body;
 
         letter.ties.forEach(([tx, ty], n) => {
@@ -420,8 +414,9 @@ export default function HomeHang() {
         world.createJoint(RevoluteJoint({}, above, string.body, Vec2(toM(string.topX + ux * string.lengthPx), toM(uy * string.lengthPx))));
       };
 
-      // a letter that starts with its string pulled out straight has its chain from the first moment
-      for (const id of STRINGS) if (settled || START_HOUR[id.split("-")[0]] !== undefined) catchLetter(strings[id]);
+      // a name that is already hanging has its chains from the first moment. Otherwise each string is slack until
+      // its letter has dropped onto it
+      if (settled) for (const id of STRINGS) catchLetter(strings[id]);
 
       // --- The three blocks. Each comes down when its sentence is first lit, from above the window onto the text,
       // leaning a little to one side so that it lands on a corner and then settles. Each is let go to the right of
@@ -434,9 +429,9 @@ export default function HomeHang() {
         const lean = (Math.random() < 0.5 ? -1 : 1) * (0.2 + Math.random() * 0.14);
         const body = world.createDynamicBody({
           // from above the window. On a narrow window the name hangs over the sentences, so there the block is let go
-          // just under the name, clear of the letters
+          // under the name, far enough down that it is clear of the letters even leaning
           // (never so far right that it would come down past the end of the text and miss it)
-          position: Vec2(toM(Math.min(textRight - size.w * 0.55, textLeft + size.w / 2 + 2 + [0, 0.62, 2.05][n] * size.w)), toM(beside ? -size.h : hangPx + WORDMARK_H * unit + size.h * 0.2)),
+          position: Vec2(toM(Math.min(textRight - size.w * 0.55, textLeft + size.w / 2 + 2 + [0, 0.62, 2.05][n] * size.w)), toM(beside ? -size.h : hangPx + WORDMARK_H * unit + size.h * 0.7 + size.w * 0.2)),
           angle: lean,
           linearDamping: 0.3,
           angularDamping: 0.6,
