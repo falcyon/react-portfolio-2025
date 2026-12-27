@@ -714,8 +714,14 @@ export default function ProjectsGrid({
     <div className={styles.container}>
       <h1 className="sr-only">{activeGroup ? `${GROUPS.find((g) => g.tag === activeGroup)?.label ?? activeGroup} by Leffin` : "Work by Leffin"}</h1>
       <p className="sr-only">
-        The buttons Engineer, Designer and Artist show one group of projects. The tags after them narrow the list.
-        Every project in the list opens its own page.
+        The page is a grid of projects under two rows of filters. The buttons Engineer, Designer and Artist each show
+        one group of projects on a page of its own, the chosen one turns red, and a second press lets it go. The tags
+        after them narrow the list further, and only the tags that the projects on show carry are offered. When the
+        list changes, the cards and the tags slide to their new places. The filters stay in place while the cards
+        scroll up under them, with only the buttons themselves covering a card. On a phone the tags fold away under
+        the three buttons once the page is scrolled, and a small arrow button lets them down again. Pointing at a
+        card lifts its picture, and the name, description and tags rise into the square. A click opens the project,
+        which grows out of its card. Going back to the home page, the three buttons fall out of the window.
       </p>
       {intro && <p className={styles.intro}>{intro}</p>}
       <div className={styles.filterBar} role="group" aria-label="Filters">

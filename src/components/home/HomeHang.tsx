@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useRef, useState, Fragment } from "react";
 import Link from "next/link";
 import type { Body } from "planck";
 import aboutData from "@/content/about.json";
@@ -75,6 +75,14 @@ const FLOOR_INSET = 0;
 const BLOCK_PX = 20;
 /** where the middle of the hanging name is, as a share of the height: a little above the middle of the window */
 const NAME_MIDDLE = 0.46;
+
+// What is said, for a reader who cannot see the scene, before and after each block's name (the name is a link),
+// just ahead of the sentence that block lands on
+const TOLD: [string, string][] = [
+  ["A block marked ", " falls from the top of the window and lands on the first sentence, which turns red."],
+  ["Then a block marked ", " falls and comes to rest against the first block, and the second sentence turns red."],
+  ["Then a block marked ", " falls beside them, and the third sentence turns red."],
+];
 
 // Whether the scene has been made before since the site was loaded. The first time, the letters start a little out
 // of place and settle. After that (coming back from Work or the CV, or after the window changes
@@ -603,20 +611,42 @@ export default function HomeHang() {
 
   return (
     <div ref={containerRef} className={styles.container} data-home-scene>
-      {/* The name is drawn (bars on strings), so here it is as words, with what the scene does, for a reader who
-          cannot see it */}
+      {/* The scene told in words, in the order it happens, for a reader who cannot see it (a screen reader, or a
+          program reading the page). It is all here at once: nothing in it waits for the scene. The telling runs on
+          between the three sentences below, and its links are the ones such a reader uses (the falling blocks are
+          the same links for the eye and the pointer). */}
       <h1 className="sr-only">Leffin</h1>
       <p className="sr-only">
-        The name Leffin hangs on strings, one letter to a string, and the letters swing when the pointer pushes them.
-        Three blocks marked Engineer, Designer and Artist fall onto the three sentences below. Each block is a link
-        to that part of his work.
+        The page is one scene that fills the window and does not scroll. The name Leffin hangs in the middle of it on
+        thin strings, one letter to a string. The letters start a little up and out to the sides, drop onto their
+        strings, swing in together and settle. Beside the name are three sentences about him.
       </p>
       {/* Under the hanging name: the three sentences, always there. The one whose block is lit turns red and the
           other two step back. They are not bodies, the letters and blocks pass over them */}
       <div ref={underRef} className={styles.under}>
         {BLOCKS.map((block, i) => (
-          <p key={block.tag} ref={(el) => { saysRefs.current[i] = el; }} className={`${styles.says} ${lit === null ? "" : i === lit ? styles.saysLit : styles.dim}`}>{block.says}</p>
+          <Fragment key={block.tag}>
+            <p className="sr-only">
+              {TOLD[i][0]}
+              <Link
+                href={workPath(block.tag)}
+                onFocus={() => { setLit(i); setHeld(true); }}
+                onBlur={() => setHeld(false)}
+              >
+                {block.word}
+              </Link>
+              {TOLD[i][1]}
+            </p>
+            <p ref={(el) => { saysRefs.current[i] = el; }} className={`${styles.says} ${lit === null ? "" : i === lit ? styles.saysLit : styles.dim}`}>{block.says}</p>
+          </Fragment>
         ))}
+        <p className="sr-only">
+          After that the three sentences take turns in red, each with its block. Pointing at a block holds its
+          sentence in red. A click on a block opens that part of his work, and the block travels to the top of the
+          Work page and becomes its button there. The letters and the blocks are solid. The pointer is a small red
+          square that pushes them, they knock into each other, and they stay inside the window. Coming back to this
+          page, the name is already hanging and sways with the move.
+        </p>
       </div>
       {/* Strings: one curve each, redrawn from the chain each frame */}
       <svg className={styles.threads} aria-hidden="true">
@@ -662,8 +692,9 @@ export default function HomeHang() {
           className={`${styles.block} ${lit === null ? "" : i === lit ? styles.blockLit : styles.dim}`}
           onMouseEnter={() => { setLit(i); setHeld(true); }}
           onMouseLeave={() => setHeld(false)}
-          onFocus={() => { setLit(i); setHeld(true); }}
-          onBlur={() => setHeld(false)}
+          // the keyboard and screen readers use the same link in the telling above, which lights this block
+          aria-hidden="true"
+          tabIndex={-1}
         >
           {block.word}.
         </Link>

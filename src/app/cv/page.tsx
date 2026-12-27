@@ -22,6 +22,7 @@ const shows = aboutData.exhibitions.reduce<(typeof aboutData.exhibitions[number]
 export default function CvPage() {
   return (
     <main className={styles.about}>
+      <h1 className="sr-only">CV of Leffin</h1>
       <div className={styles.top}>
       <div className={styles.credentials}>
         <div className={styles.credential}>
