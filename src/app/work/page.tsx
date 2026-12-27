@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 
 export const metadata: Metadata = {
   title: "Work",
-  description: "Work by Leffin: design, creative technology and art.",
+  description: "Work by Leffin Christopher across engineering, design and art.",
   alternates: { canonical: "/work" },
 };
 

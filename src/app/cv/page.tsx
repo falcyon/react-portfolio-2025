@@ -7,7 +7,7 @@ import styles from "./cv.module.css";
 export const metadata: Metadata = {
   title: "CV",
   description:
-    "The CV of Leffin (Leffin Christopher): exhibitions, festivals, speaking and professional experience.",
+    "The CV of Leffin Christopher, with professional experience, exhibitions, festivals, speaking and teaching.",
   alternates: { canonical: "/cv" },
 };
 

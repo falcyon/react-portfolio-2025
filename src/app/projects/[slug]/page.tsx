@@ -33,9 +33,26 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
         ...content,
     };
 
+    // A link to a project shows the project: its name, its line and a still of its card (public/og, made by
+    // documentation/scripts/og), where a link to any other page shows the site's own preview
+    const picture = { url: `https://leff.in/og/${slug}.jpg`, width: 1200, height: 630, alt: projectWithContent.name };
     return {
         title: projectWithContent.name,
         description: projectWithContent.description,
+        openGraph: {
+            title: projectWithContent.name,
+            description: projectWithContent.description,
+            url: `https://leff.in/projects/${slug}`,
+            siteName: "Leffin Portfolio",
+            images: [picture],
+            type: "article",
+        },
+        twitter: {
+            card: "summary_large_image",
+            title: projectWithContent.name,
+            description: projectWithContent.description,
+            images: [picture.url],
+        },
     };
 }
 
