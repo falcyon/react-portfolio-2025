@@ -15,13 +15,13 @@ import { Analytics } from "@vercel/analytics/next"
 export const metadata: Metadata = {
   metadataBase: new URL("https://leff.in"),
   title: {
-    default: "Leffin - Portfolio Home",
+    default: "Leffin Christopher | Engineer, Designer, Artist",
     template: "Leffin - %s",
   },
-  description: "Leffin (Leffin Christopher) is an artist who blends technology and creativity. Explore his immersive projects here.",
+  description: "Leffin Christopher is an engineer, designer and artist in New York. He explores interaction paradigms for human-AI collaboration and makes interactive installations.",
   openGraph: {
-    title: "Leffin | Interactive & Experiential Artist",
-    description: "Leffin is an artist who blends technology and creativity. Explore his immersive projects here.",
+    title: "Leffin Christopher | Engineer, Designer, Artist",
+    description: "Leffin Christopher is an engineer, designer and artist in New York. He explores interaction paradigms for human-AI collaboration and makes interactive installations.",
     url: "https://leff.in",
     siteName: "Leffin Portfolio",
     images: [
@@ -36,8 +36,8 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: "Leffin | Interactive & Experiential Artist",
-    description: "Leffin is an artist who blends technology and creativity. Explore his immersive projects here.",
+    title: "Leffin Christopher | Engineer, Designer, Artist",
+    description: "Leffin Christopher is an engineer, designer and artist in New York. He explores interaction paradigms for human-AI collaboration and makes interactive installations.",
     images: ["https://leff.in/leffin_opengraphimage.png"],
   },
 }
