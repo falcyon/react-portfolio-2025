@@ -27,6 +27,8 @@
 .under[data-beside] .says {
   max-width: none;
   white-space: pre;
+  /* the text block lets the pointer through to the scene, but each sentence answers it (HomeHang lights it) */
+  pointer-events: auto;
 }
 
 /* Each sentence is two lines of about the same length */

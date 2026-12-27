@@ -637,7 +637,15 @@ export default function HomeHang() {
               </Link>
               {TOLD[i][1]}
             </p>
-            <p ref={(el) => { saysRefs.current[i] = el; }} className={`${styles.says} ${lit === null ? "" : i === lit ? styles.saysLit : styles.dim}`}>{block.says}</p>
+            {/* pointing at a sentence lights it and its block, and holds it for as long as the pointer stays */}
+            <p
+              ref={(el) => { saysRefs.current[i] = el; }}
+              className={`${styles.says} ${lit === null ? "" : i === lit ? styles.saysLit : styles.dim}`}
+              onMouseEnter={() => { setLit(i); setHeld(true); }}
+              onMouseLeave={() => setHeld(false)}
+            >
+              {block.says}
+            </p>
           </Fragment>
         ))}
         <p className="sr-only">
