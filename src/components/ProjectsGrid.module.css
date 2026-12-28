@@ -217,11 +217,12 @@
     padding: 0;
   }
 
-  .moreBtn svg {
-    transition: transform 280ms ease;
+  /* the whole button turns over, so it is one arrow that looks up or down */
+  .moreBtn {
+    transition: transform 280ms ease, background var(--duration-base), color var(--duration-base), border-color var(--duration-base);
   }
 
-  .moreOpen svg {
+  .moreOpen {
     transform: rotate(180deg);
   }
 
