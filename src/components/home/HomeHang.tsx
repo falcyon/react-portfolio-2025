@@ -273,10 +273,10 @@ export default function HomeHang() {
         );
       };
       // The ground is open in one place, and what falls through it goes down behind the footer (and, for now, comes
-      // back in from the top somewhere else). The opening is in the middle of a wide window. On a narrow one the
+      // back in from the top somewhere else). On a wide window the opening is to the right of the middle. On a narrow one the
       // name hangs in the middle, and the dot that falls out of it would go straight down, so there the opening is
       // smaller and well to the right (the dot is knocked out to the left, away from it).
-      const funnelX = beside ? cw / 2 : cw * 0.76, mouth = beside ? GAP : 31;
+      const funnelX = beside ? cw * 0.7 : cw * 0.76, mouth = beside ? GAP : 31;
       const reach = Math.max(funnelX, cw - funnelX);
       // (the ground is in two parts, with the opening between them)
       wall("ground", -THICK, floorY, funnelX - mouth, floorY + THICK);

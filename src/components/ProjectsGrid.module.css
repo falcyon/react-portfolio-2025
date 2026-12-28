@@ -171,17 +171,30 @@
     padding: var(--page-pt-mobile) var(--page-px-mobile) 40px;
   }
 
-  /* On a phone the group buttons and the tags all stay in place too, with nothing behind them */
+  /* On a phone the group buttons and the tags all stay in place too, with nothing behind them. The buttons are
+     over the cards and the tags are under them, so the two are placed each for itself (the bar is not a box) */
   .filterBar {
-    position: sticky;
-    top: var(--page-pt-mobile);
-    z-index: 3;
+    display: contents;
     pointer-events: none;
-    padding-bottom: var(--space-sm);
   }
 
   .filterBar button {
     pointer-events: auto;
+  }
+
+  .presetsRow {
+    position: sticky;
+    top: var(--page-pt-mobile);
+    z-index: 3;
+  }
+
+  .grid {
+    z-index: 1;
+  }
+
+  /* a card hides what it passes over */
+  .grid > * {
+    background: var(--background);
   }
 
   /* each line of tags runs from the left edge to the right edge, with the room shared out between them
@@ -212,27 +225,46 @@
     transform: rotate(180deg);
   }
 
-  /* The tags come down from under the line of group buttons, and go back up into it */
+  /* The tags stay under the line of group buttons while the first card slides up over them. Once it has covered
+     them (.tagsOver, set by ProjectsGrid) they are hidden, and the arrow lets them down again over the cards.
+     Their room is kept all the while, so the cards do not jump. At the top of the page the arrow folds them away
+     (.tagsFolded) and the cards move up. */
   .tagsFold {
+    position: sticky;
+    /* the line of group buttons and the room under it */
+    top: calc(var(--page-pt-mobile) + var(--presets-h, 24px) + 12px);
+    z-index: 0;
+    margin-bottom: var(--space-sm);
     display: grid;
-    grid-template-rows: 0fr;
+    grid-template-rows: 1fr;
     transition: grid-template-rows 280ms ease;
+  }
+
+  .tagsFold.tagsFolded {
+    grid-template-rows: 0fr;
   }
 
   .tagsFold > .tagsRow {
     min-height: 0;
     overflow: hidden;
     visibility: hidden;
-    transition: visibility 0s 280ms;
   }
 
-  .tagsFold.tagsOpen {
-    grid-template-rows: 1fr;
+  .tagsFold.tagsFolded > .tagsRow {
+    transition: visibility 0s 280ms;
   }
 
   .tagsFold.tagsOpen > .tagsRow {
     visibility: visible;
-    transition-delay: 0s;
+    transition: none;
+  }
+
+  .tagsFold.tagsOver.tagsOpen {
+    z-index: 3;
+  }
+
+  .tagsFold.tagsOver.tagsOpen > .tagsRow {
+    animation: tags-down 240ms ease both;
   }
 
   .grid {
@@ -262,4 +294,10 @@
 
 @keyframes tag-in {
   from { opacity: 0; transform: scale(0.6); }
+}
+
+/* The tags let down over the cards, from their top edge */
+@keyframes tags-down {
+  from { clip-path: inset(0 0 100% 0); }
+  to { clip-path: inset(0 0 0 0); }
 }

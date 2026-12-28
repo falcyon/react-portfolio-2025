@@ -622,23 +622,45 @@ export default function ProjectsGrid({
 
   // Show/hide individual tags
   const [showAllTags, setShowAllTags] = useState(false);
-  // On a phone the tags are shown at first and fold away under the group buttons once the page is scrolled. The
-  // small arrow button lets them down or folds them at any time, and after that they fold again only when the page
-  // has been scrolled a little further.
+  // On a phone the tags are shown at first, in place under the group buttons, and the first card slides up over
+  // them as the page is scrolled. Once it has covered them they are hidden (they would show between the cards
+  // after it) and the small arrow button turns. From then on the arrow lets them down over the cards, and they go
+  // again when the page has been scrolled a little further. Scrolled back to the top, they are there as the first
+  // card comes off them. At the top the arrow folds them away, and the cards move up into their room.
   const [tagsOpen, setTagsOpen] = useState(true);
-  const openedAt = useRef(0);
-  // While the tags fold or unfold the page's height changes, and the browser moves the scroll position to keep what
-  // is on screen in place. That is not the reader scrolling, so it is not counted until the fold has finished.
-  const foldingUntil = useRef(0);
-  const setTags = useCallback((open: boolean) => { foldingUntil.current = performance.now() + 450; setTagsOpen(open); }, []);
+  const [tagsCovered, setTagsCovered] = useState(false);
+  const [tagsFolded, setTagsFolded] = useState(false);
+  const tagsFoldRef = useRef<HTMLDivElement>(null);
+  const presetsRowRef = useRef<HTMLDivElement>(null);
+  const tagsState = useRef({ covered: false, folded: false, openedAt: 0 });
+  const setTags = useCallback((open: boolean) => {
+    const st = tagsState.current;
+    st.openedAt = window.scrollY;
+    if (open || !st.covered) { st.folded = !open; setTagsFolded(!open); }
+    setTagsOpen(open);
+  }, []);
   useEffect(() => {
     const onScroll = () => {
-      if (performance.now() < foldingUntil.current) { openedAt.current = window.scrollY; return; }
-      if (window.scrollY > 24 && Math.abs(window.scrollY - openedAt.current) > 60) setTags(false);
+      const fold = tagsFoldRef.current, first = gridRef.current?.querySelector("[data-vt-card]"), st = tagsState.current;
+      if (!fold || !first) return;
+      const covered = first.getBoundingClientRect().top <= fold.getBoundingClientRect().top + 1;
+      if (covered !== st.covered) {
+        st.covered = covered;
+        st.openedAt = window.scrollY;
+        setTagsCovered(covered);
+        setTagsOpen(covered ? false : !st.folded);
+      } else if (covered && Math.abs(window.scrollY - st.openedAt) > 60) setTagsOpen(false);
     };
+    // the tags stay just under the line of group buttons, however tall that line is
+    const measure = () => {
+      const row = presetsRowRef.current;
+      if (row) row.parentElement?.style.setProperty("--presets-h", `${row.offsetHeight}px`);
+    };
+    measure();
     window.addEventListener("scroll", onScroll, { passive: true });
-    return () => window.removeEventListener("scroll", onScroll);
-  }, [setTags]);
+    window.addEventListener("resize", measure);
+    return () => { window.removeEventListener("scroll", onScroll); window.removeEventListener("resize", measure); };
+  }, []);
   const visibleTags = showAllTags ? allTags : allTags.slice(0, TAGS_SHOWN);
 
   // The row of tags changes in three steps, each of them only a fade or a slide (nothing that makes the page
@@ -718,15 +740,15 @@ export default function ProjectsGrid({
         one group of projects on a page of its own, the chosen one turns red, and a second press lets it go. The tags
         after them narrow the list further, and only the tags that the projects on show carry are offered. When the
         list changes, the cards and the tags slide to their new places. The filters stay in place while the cards
-        scroll up under them, with only the buttons themselves covering a card. On a phone the tags fold away under
-        the three buttons once the page is scrolled, and a small arrow button lets them down again. Pointing at a
+        scroll up under them, with only the buttons themselves covering a card. On a phone the first card slides up
+        over the tags as the page is scrolled, and once it has covered them a small arrow button lets them down again. Pointing at a
         card lifts its picture, and the name, description and tags rise into the square. A click opens the project,
         which grows out of its card. Going back to the home page, the three buttons fall out of the window.
       </p>
       {intro && <p className={styles.intro}>{intro}</p>}
       <div className={styles.filterBar} role="group" aria-label="Filters">
         {presets && (
-          <div className={styles.presetsRow}>
+          <div ref={presetsRowRef} className={styles.presetsRow}>
             <div className={styles.presets}>
               {PRESETS.map((preset) => (
                 <button
@@ -753,7 +775,7 @@ export default function ProjectsGrid({
           </div>
         )}
 
-        <div className={`${styles.tagsFold} ${tagsOpen ? styles.tagsOpen : ""}`}>
+        <div ref={tagsFoldRef} className={`${styles.tagsFold} ${tagsOpen ? styles.tagsOpen : ""} ${tagsCovered ? styles.tagsOver : ""} ${tagsFolded ? styles.tagsFolded : ""}`}>
         <div ref={tagsRowRef} className={styles.tagsRow}>
           {tagList.map(({ tag, phase }) => (
             <button
