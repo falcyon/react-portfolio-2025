@@ -1,0 +1,71 @@
+/* Work, the pile version: see WorkPile.tsx. The tags, groups, square and curtain are WorkStage's. */
+
+/* One stage, the size of the window. The page does not scroll. */
+.container {
+  height: 100vh;
+  overflow: hidden;
+  padding-bottom: 0;
+}
+
+.layer {
+  position: fixed;
+  inset: 0;
+  z-index: 2;
+  pointer-events: none;
+}
+
+/* The squares, placed by WorkPile in window coordinates */
+.field {
+  position: fixed;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+}
+
+.field .sq {
+  position: absolute;
+  aspect-ratio: auto;
+  pointer-events: auto;
+  transition:
+    left 600ms cubic-bezier(0.3, 0, 0.1, 1) var(--wait, 0ms),
+    top 600ms cubic-bezier(0.3, 0, 0.1, 1) var(--wait, 0ms),
+    width 600ms cubic-bezier(0.3, 0, 0.1, 1) var(--wait, 0ms),
+    height 600ms cubic-bezier(0.3, 0, 0.1, 1) var(--wait, 0ms),
+    opacity 600ms ease,
+    border-color var(--duration-slow);
+}
+
+/* a project the hanging tags leave out: at the edge, small and dim, still there to click */
+.field .dim {
+  opacity: 0.35;
+}
+
+/* hovered, a square grows where it is until it can be read, above its neighbours */
+.field .sqHover {
+  z-index: 5;
+  opacity: 1;
+  transition:
+    left 340ms cubic-bezier(0.3, 0, 0.1, 1),
+    top 340ms cubic-bezier(0.3, 0, 0.1, 1),
+    width 340ms cubic-bezier(0.3, 0, 0.1, 1),
+    height 340ms cubic-bezier(0.3, 0, 0.1, 1),
+    opacity 200ms ease,
+    border-color var(--duration-slow);
+}
+
+/* The name and description wait in the square, under the picture, set for the grown square */
+.text {
+  position: absolute;
+  left: 14px;
+  bottom: calc(12px + var(--tags-h, 0px));
+  width: var(--text-w, 272px);
+  opacity: 0;
+  pointer-events: none;
+  color: var(--foreground);
+  transition: opacity 200ms ease;
+}
+
+.sqHover .text {
+  opacity: 1;
+  transition: opacity 340ms ease 120ms;
+}
