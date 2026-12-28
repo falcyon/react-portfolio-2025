@@ -6,6 +6,14 @@
   z-index: var(--z-nav);
   height: 56px;
   background-color: transparent;
+  /* the bar itself is not there for the pointer: only its links are, so that what lies under the rest of it (the
+     letters and blocks of Home, drawn up to the top) can be reached */
+  pointer-events: none;
+}
+
+.logo,
+.link {
+  pointer-events: auto;
 }
 
 .navInner {

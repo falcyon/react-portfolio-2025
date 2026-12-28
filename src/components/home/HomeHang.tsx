@@ -67,6 +67,51 @@ const SAYS: Record<string, string> = { Design: aboutData.summaryDesign, Engineer
 const BLOCKS = GROUPS.map((g) => ({ tag: g.tag, id: `b_${g.tag}`, word: g.word, says: SAYS[g.tag] }));
 const FALLING = BLOCKS.map((b) => b.id);
 
+/** what the red block says the first time a visitor has dropped it through the opening in the ground */
+const WARNING = "Hey, I'm Leffin. Don't you drop me down the hole again. If you do, no kidding, I will tell you my whole life story.";
+/** what it says the second time, as the name is drawn up out of the way */
+const STORY_TIME = "Okay, that's it. Story time.";
+/** how fast the name is drawn up, in pixels a second, and how long after one letter the next one starts */
+const RAISE_SPEED = 150;
+const RAISE_STEP_MS = 320;
+// What the story can tell, in the order it happened: one block for each letter of the name, and the size of a
+// letter (the L, the E and the Fs are 9 units by 15). Once a letter has been drawn up, its block drops from under
+// it, standing as the letter stands, and comes to lie on the ground. Each is two short lines, which read level
+// once the block is lying down. (What each one tells is still to come.)
+const TOPICS: [string, string][] = [
+  ["IIT Bombay", "life"],
+  ["Engineering", "to design"],
+  ["Parsons", "life"],
+  ["Art about", "identity"],
+  ["Work at", "Citibank"],
+  ["Next art", "project"],
+];
+const ASKED = TOPICS.map((_, i) => `q_${i}`);
+
+// A story: what the red block says, a line at a time, with what happens on the stage as each line is said.
+// `ants` sets a colony going (walking routes between two points, or round in a circle), and `card` lets a project's
+// card fall, which is a link to that project. A topic's block dropped through the opening tells its story.
+// (A first draft, for Leffin to put into his own words.)
+type Line = { say: string; ants?: "routes" | "circle"; card?: boolean };
+const STORIES: (Line[] | null)[] = [
+  [
+    { say: "IIT Bombay, 2013. I went in to study aerospace engineering." },
+    { say: "I added a minor in industrial design, and took philosophy and literature out of curiosity." },
+    { say: "Mostly I wrote programs that search for the best answer by themselves." },
+    { say: "One of them sent out a colony of ants to find good bus routes across the campus.", ants: "routes" },
+    { say: "One day the ants stopped finding routes. They walked round in a circle until the program crashed.", ants: "circle" },
+    { say: "I have been thinking about that circle ever since.", ants: "circle" },
+    { say: "The project is here if you want to see it.", ants: "circle", card: true },
+  ],
+  null, null, null, null, null,
+];
+/** the project whose card the first story lets fall */
+const CARD = { href: "/projects/transitRoute", name: "Transit Route Optimization", picture: "/media/transitRoute/thumbnail.webp" };
+const ANTS = 44;
+/** how long a line stays up: a moment, and longer for a longer line */
+const lineMs = (say: string) => 2200 + say.length * 48;
+/** how long it stays said */
+const SAID_MS = 9000;
 /** how long one block stays lit */
 const TURN_MS = 3600;
 /** the rest between two rounds of turns, with none lit */
@@ -110,16 +155,20 @@ export default function HomeHang() {
   // the block that is lit (null until they have landed), and whether the pointer is holding one lit
   const [lit, setLit] = useState<number | null>(null);
   const [held, setHeld] = useState(false);
+  // Once the story has begun (the red block has been dropped through the ground a second time) the sentences stop
+  // taking turns: all three are grey, and one is lit only while the pointer is on it or on its block
+  const [story, setStory] = useState(false);
+  useEffect(() => { if (story && !held) setLit(null); }, [story, held]);
   const landed = useRef(false);
   // the name was already hanging when this page was opened, so there is no entrance to wait for
   const hanging = useRef(madeBefore);
   useEffect(() => {
-    if (held) return;
+    if (held || story) return;
     // a rest with none lit, then each block in turn, then the rest again
     const timer = setTimeout(() => setLit((n) => (n === null ? 0 : n + 1 < BLOCKS.length ? n + 1 : null)), lit === null ? (landed.current ? REST_MS : hanging.current ? 1100 : LANDED_MS) : TURN_MS);
     landed.current = true;
     return () => clearTimeout(timer);
-  }, [lit, held]);
+  }, [lit, held, story]);
   // A block comes down the first time its sentence is lit
   const saysRefs = useRef<(HTMLParagraphElement | null)[]>([]);
   const dropped = useRef<Set<number>>(new Set());
@@ -148,7 +197,10 @@ export default function HomeHang() {
     }
   }, []);
   const hopperElRef = useRef<HTMLDivElement>(null);
+  const bubbleElRef = useRef<HTMLDivElement>(null);
   const shaftElRef = useRef<SVGPathElement>(null);
+  const antsElRef = useRef<SVGGElement>(null);
+  const cardElRef = useRef<HTMLAnchorElement>(null);
   const elRefs = useRef<Record<string, HTMLElement | null>>({});
   const stringElRefs = useRef<Record<string, SVGPathElement | null>>({});
   const cleanupRef = useRef<(() => void) | null>(null);
@@ -256,6 +308,12 @@ export default function HomeHang() {
         const el = elRefs.current[id];
         if (el) elSizes[id] = { w: el.offsetWidth, h: el.offsetHeight };
       }
+      // (a topic's block is a letter lying down: 15 units by 9)
+      for (const id of ASKED) {
+        elSizes[id] = { w: WORDMARK_H * unit, h: 9 * unit };
+        const el = elRefs.current[id];
+        if (el) Object.assign(el.style, { width: `${elSizes[id].w}px`, height: `${elSizes[id].h}px`, fontSize: `${Math.max(9.5, unit * 2.1)}px` });
+      }
 
       // Create world with gravity
       const world = World(Vec2(0, 21));
@@ -277,7 +335,6 @@ export default function HomeHang() {
       // name hangs in the middle, and the dot that falls out of it would go straight down, so there the opening is
       // smaller and well to the right (the dot is knocked out to the left, away from it).
       const funnelX = beside ? cw / 2 : cw * 0.76, mouth = beside ? GAP : 31;
-      const reach = Math.max(funnelX, cw - funnelX);
       // (the ground is in two parts, with the opening between them)
       wall("ground", -THICK, floorY, funnelX - mouth, floorY + THICK);
       wall("ground", funnelX + mouth, floorY, cw + THICK, floorY + THICK);
@@ -289,8 +346,6 @@ export default function HomeHang() {
         footerEl.style.setProperty("--hole-x", `${funnelX}px`);
         footerEl.style.setProperty("--hole-w", `${mouth}px`);
       }
-      // where something that went down through the opening comes back in: above the window, to one side of it
-      const comeBackX = () => Math.max(20, Math.min(cw - 20, funnelX + (Math.random() < 0.5 ? -1 : 1) * (mouth * 1.6 + Math.random() * Math.max(0, reach - mouth * 2.6))));
       wall("left", -THICK, -ch, 0, floorY);
       wall("right", cw, -ch, cw + THICK, floorY);
       wall("top", -THICK, -THICK, cw + THICK, 0);
@@ -438,8 +493,9 @@ export default function HomeHang() {
           const tie = Vec2(toM((tx - centreX) * unit), toM((ty - WORDMARK_H / 2) * unit));
 
           // Static anchor body at ceiling
+          // (it does not move, until the name is drawn up: see "Curtains up")
           const anchorBody = world.createBody({
-            type: "static",
+            type: "kinematic",
             position: Vec2(toM(anchorXPx), 0),
           });
 
@@ -570,12 +626,91 @@ export default function HomeHang() {
         if (contact.getFixtureA().getBody() === hopper || contact.getFixtureB().getBody() === hopper) dislodge();
       });
       const dotMade = performance.now();
+      // For looking at a story: with ?story in the address the scene goes straight to "Story time" (the name is
+      // drawn up, the six blocks come down) and then tells the first story by itself
+      let autoTell = new URLSearchParams(window.location.search).has("story");
       const hopperEl = hopperElRef.current;
       if (hopperEl) { hopperEl.style.width = `${hopPx}px`; hopperEl.style.height = `${hopPx}px`; }
+      // The red block speaks once a visitor has had a hand in it: when it has been picked up or made to hop at least
+      // once and then goes down through the opening, it comes back, lands, and says its warning.
+      const bubbleEl = bubbleElRef.current;
+      let touched = false, wentDown = 0, toSay = false, saidUntil = 0;
+      // The story being told: which one, which line, and when that line was put up
+      let telling: { story: number; line: number; at: number } | null = null;
+      const heard = new Set<number>();
+      const antsEl = antsElRef.current, antEls = antsEl ? [...antsEl.querySelectorAll("circle")] : [];
+      const antAt = antEls.map(() => ({ x: 0, y: 0, set: false }));
+      let antsMode: "routes" | "circle" | null = null, antsSince = 0;
+      const say = (now: number) => {
+        if (!telling) return;
+        const line = STORIES[telling.story]![telling.line];
+        telling.at = now;
+        if (bubbleEl) bubbleEl.textContent = line.say;
+        saidUntil = now + lineMs(line.say) + 400;
+        if ((line.ants ?? null) !== antsMode) { antsMode = line.ants ?? null; antsSince = now; }
+        if (line.card) dropCard();
+      };
+      const tell = (story: number, now: number) => {
+        if (!STORIES[story]) return false;
+        telling = { story, line: 0, at: now };
+        say(now);
+        return true;
+      };
+      const stopTelling = () => { telling = null; antsMode = null; saidUntil = 0; };
+      // a click on what is being said moves on to the next line
+      const onBubble = () => { if (telling) telling.at = -1e9; };
+      bubbleEl?.addEventListener("click", onBubble);
+      // the stage for the colony: the clear band above the ground, under the name (and under the text on a phone)
+      const midY = floorY - (beside ? 190 : 118), x0 = beside ? startX : cw * 0.14, x1 = beside ? startX + nameW : cw * 0.86;
+      const cx = (x0 + x1) / 2, radius = beside ? 52 : 34;
+      const cardEl = cardElRef.current;
+      const dropCard = () => {
+        if (!cardEl || bodies.card) return;
+        const w = cardEl.offsetWidth, h = cardEl.offsetHeight;
+        elSizes.card = { w, h };
+        const body = world.createDynamicBody({
+          // (from under the raised name, as the six blocks came, over the middle of the colony's circle)
+          position: Vec2(toM(cx), toM(hangPx - (raisedAt === null ? 0 : raiseBy) + WORDMARK_H * unit + h / 2 + 8)),
+          angle: (Math.random() - 0.5) * 0.5, linearDamping: 0.3, angularDamping: 0.6,
+        });
+        body.createFixture(Box(toM(w / 2), toM(h / 2)), { density: 0.9, friction: 0.6, restitution: 0.1 });
+        bodies.card = body;
+        cardEl.style.visibility = "visible";
+      };
+      // Curtains up: the second time, the strings are drawn up through the ceiling, one letter after another from
+      // the L, until the name hangs just under the top of the window. (Going up one at a time, the letters tip the
+      // blocks off their tops.)
+      let raisedAt: number | null = null;
+      const raiseBy = Math.max(0, hangPx - (beside ? 70 : 62));
+      // Each letter's block drops from under it a moment after the letter has come to the top
+      const askAt = (n: number) => n * RAISE_STEP_MS + (raiseBy / RAISE_SPEED) * 1000 + 250;
+      const ask = (n: number) => {
+        const id = ASKED[n], size = elSizes[id], letter = LETTERS[n];
+        const at = Vec2(toM(startX + ((letter.left + letter.right) / 2) * unit), toM(hangPx - raiseBy + WORDMARK_H * unit + size.w / 2 + 6));
+        // (standing on end, as the letter above it stands)
+        const turn = (n % 2 ? 1 : -1) * Math.PI / 2;
+        if (bodies[id]) {
+          // (one that went down through the opening comes back the same way)
+          bodies[id].setTransform(at, turn);
+          bodies[id].setLinearVelocity(Vec2(0, 0));
+          bodies[id].setAngularVelocity(0);
+          return;
+        }
+        const body = world.createDynamicBody({ position: at, angle: turn, linearDamping: 0.3, angularDamping: 0.6 });
+        body.createFixture(Box(toM(size.w / 2), toM(size.h / 2)), { density: 1, friction: 0.6, restitution: 0.1 });
+        body.setAngularVelocity((Math.random() - 0.5) * 1.5);
+        bodies[id] = body;
+        cameIn.add(body);
+        const el = elRefs.current[id];
+        if (el) el.style.visibility = "visible";
+      };
+      // where the red block comes back in: above the left margin of the page, where the logo and the footer begin
+      const marginX = (document.querySelector("[data-site-nav] a")?.getBoundingClientRect().left ?? 24) + hopPx / 2;
       const onHop = (e: Event) => {
         let standing = false;
         for (let c = hopper.getContactList(); c; c = c.next) if (c.contact.isTouching()) standing = true;
         if (!standing) return;
+        touched = true;
         hopper.setLinearVelocity(Vec2((e as CustomEvent<number>).detail * 3.2, -3.6));
       };
       window.addEventListener("home-hop", onHop);
@@ -625,7 +760,7 @@ export default function HomeHang() {
         document.documentElement.dataset.holding = "";
         const body = bodyAt(at.x, at.y);
         if (!body) return;
-        if (body === hopper) dislodge();
+        if (body === hopper) { dislodge(); touched = true; }
         body.setAwake(true);
         hold = world.createJoint(MouseJoint({ maxForce: 600 * body.getMass(), frequencyHz: 6, dampingRatio: 0.9 }, hand, body, Vec2(toM(at.x), toM(at.y))));
       };
@@ -740,7 +875,9 @@ export default function HomeHang() {
               continue;
             }
           }
-          const pts: [number, number][] = [[string.topX, 0]];
+          // (from where the string is held, which is the ceiling until the name is drawn up)
+          const held = string.anchor.getPosition();
+          const pts: [number, number][] = [[toPx(held.x), toPx(held.y)]];
           for (let i = 0; i < string.links.length - 1; i++) {
             const p = string.links[i].getWorldPoint(Vec2(0, toM(string.linkPx / 2)));
             pts.push([toPx(p.x), toPx(p.y)]);
@@ -780,8 +917,101 @@ export default function HomeHang() {
 
         // the red block that went down through the opening comes back in from the top as well
         if (toPx(hopper.getPosition().y) > ch + footerH + hopPx) {
-          hopper.setPosition(Vec2(toM(comeBackX()), toM(-hopPx)));
+          hopper.setPosition(Vec2(toM(marginX), toM(-hopPx)));
           hopper.setLinearVelocity(Vec2(0, 0));
+          // (what it was saying is taken down the moment it has gone, and a story being told stops there)
+          stopTelling();
+          if (touched && ++wentDown <= 2) toSay = true;
+        }
+        if (toSay && toPx(hopper.getPosition().y) > 0) {
+          // (it speaks when it has come down onto something)
+          // (the top of the window, which it comes in through, does not count)
+          for (let c = hopper.getContactList(); c; c = c.next) {
+            const top = c.contact.getFixtureA().getUserData() === "top" || c.contact.getFixtureB().getUserData() === "top";
+            if (c.contact.isTouching() && !top && toSay) {
+              toSay = false;
+              saidUntil = now + SAID_MS;
+              if (bubbleEl) bubbleEl.textContent = wentDown === 1 ? WARNING : STORY_TIME;
+              if (wentDown === 2) { raisedAt = now; setStory(true); }
+            }
+          }
+        }
+        if (autoTell && raisedAt === null && now - dotMade > 3200) { raisedAt = now; setStory(true); }
+        if (raisedAt !== null) {
+          ASKED.forEach((id, n) => {
+            const body = bodies[id];
+            if (!body) { if (now - raisedAt! > askAt(n)) ask(n); return; }
+            const size = elSizes[id];
+            if (toPx(body.getPosition().y) > ch + footerH + size.w) {
+              // through the opening: its story is told (if it has one), and it comes back from under its letter, grey
+              if (!telling && tell(n, now)) { heard.add(n); elRefs.current[id]?.classList.add(styles.heard); }
+              ask(n);
+            }
+            const el = elRefs.current[id], pos = body.getPosition();
+            if (el) el.style.transform = `translate(${toPx(pos.x) - size.w / 2}px, ${toPx(pos.y) - size.h / 2}px) rotate(${body.getAngle()}rad)`;
+          });
+          LETTERS.forEach((letter, i) => {
+            const going = now - raisedAt! > i * RAISE_STEP_MS;
+            letter.ties.forEach((_, n) => {
+              const anchor = strings[`${letter.id}-${n}`].anchor;
+              const up = going && toPx(anchor.getPosition().y) > -raiseBy;
+              anchor.setLinearVelocity(Vec2(0, up ? -toM(RAISE_SPEED) : 0));
+              if (up) bodies[letter.id].setAwake(true);
+            });
+          });
+        }
+        if (telling && now - telling.at > lineMs(STORIES[telling.story]![telling.line].say)) {
+          if (++telling.line < STORIES[telling.story]!.length) say(now);
+          else { telling = null; antsMode = null; }
+        }
+        // With ?story in the address the first story is told by itself, once its block has come down
+        if (autoTell && raisedAt !== null && now - raisedAt > askAt(ASKED.length - 1) + 2200) {
+          autoTell = false;
+          if (tell(0, now)) { heard.add(0); elRefs.current[ASKED[0]]?.classList.add(styles.heard); }
+        }
+        if (antsEl) {
+          antsEl.style.opacity = antsMode ? "1" : "0";
+          if (antsMode) {
+            const age = (now - antsSince) / 1000;
+            antEls.forEach((el, k) => {
+              const seed = (k * 0.618034) % 1;
+              let tx: number, ty: number;
+              if (antsMode === "routes") {
+                // to and fro between two stops, on routes that start out all over the place and draw together
+                const u = Math.abs(((now * (0.00009 + seed * 0.00006) + seed * 2) % 2) - 1);
+                const spread = 0.18 + 0.82 * Math.exp(-age / 2.6);
+                tx = x0 + (x1 - x0) * u;
+                ty = midY + Math.sin(u * Math.PI * (2 + (k % 3)) + k) * (beside ? 62 : 40) * spread * (0.4 + seed);
+              } else {
+                // round and round, each close behind the next
+                const turn = seed * Math.PI * 2 + now * 0.0021;
+                tx = cx + Math.cos(turn) * (radius + ((k % 5) - 2) * 1.6);
+                ty = midY + Math.sin(turn) * (radius + ((k % 5) - 2) * 1.6);
+              }
+              const at = antAt[k];
+              if (!at.set) { at.x = tx; at.y = ty; at.set = true; }
+              at.x += (tx - at.x) * 0.07; at.y += (ty - at.y) * 0.07;
+              el.setAttribute("cx", at.x.toFixed(1)); el.setAttribute("cy", at.y.toFixed(1));
+            });
+          } else antAt.forEach((at) => { at.set = false; });
+        }
+        if (cardEl && bodies.card) {
+          const body = bodies.card, size = elSizes.card, pos = body.getPosition();
+          if (toPx(pos.y) > ch + footerH + size.h) { body.setTransform(Vec2(toM(cx), toM(hangPx - raiseBy + WORDMARK_H * unit + size.h / 2 + 8)), 0); body.setLinearVelocity(Vec2(0, 0)); }
+          cardEl.style.transform = `translate(${toPx(pos.x) - size.w / 2}px, ${toPx(pos.y) - size.h / 2}px) rotate(${body.getAngle()}rad)`;
+        }
+        if (bubbleEl) {
+          // (while a story is told, what is said answers a click: it moves on)
+          bubbleEl.style.pointerEvents = telling ? "auto" : "none";
+          const saying = now < saidUntil;
+          bubbleEl.style.opacity = saying ? "1" : "0";
+          if (saying) {
+            // over the block, kept inside the window, with its tail pointing down at the block
+            const at = hopper.getPosition(), bw = bubbleEl.offsetWidth, bh = bubbleEl.offsetHeight;
+            const left = Math.max(8, Math.min(cw - bw - 8, toPx(at.x) - bw / 2));
+            bubbleEl.style.transform = `translate(${left}px, ${toPx(at.y) - hopPx * 0.75 - 12 - bh}px)`;
+            bubbleEl.style.setProperty("--tail", `${Math.max(12, Math.min(bw - 12, toPx(at.x) - left))}px`);
+          }
         }
         const hopAt = hopper.getPosition();
         // (if no letter has reached it in a while, it lets go by itself)
@@ -798,6 +1028,7 @@ export default function HomeHang() {
         cancelAnimationFrame(animId);
         window.removeEventListener("home-hop", onHop);
         window.removeEventListener("keydown", onKey);
+        bubbleEl?.removeEventListener("click", onBubble);
         if (footerEl) delete footerEl.dataset.open;
         window.removeEventListener("pointerdown", onDown);
         window.removeEventListener("pointermove", onMove);
@@ -849,7 +1080,7 @@ export default function HomeHang() {
             {/* pointing at a sentence lights it and its block, and holds it for as long as the pointer stays */}
             <p
               ref={(el) => { saysRefs.current[i] = el; }}
-              className={`${styles.says} ${lit === null ? "" : i === lit ? styles.saysLit : styles.dim}`}
+              className={`${styles.says} ${lit === null ? (story ? styles.dim : "") : i === lit ? styles.saysLit : styles.dim}`}
               onMouseEnter={() => { setLit(i); setHeld(true); }}
               onMouseLeave={() => setHeld(false)}
             >
@@ -866,7 +1097,16 @@ export default function HomeHang() {
           other and stay inside the window. A small red square begins as a dot in the name,
           between the second F and the I. The letters knock it out as they swing in, and it falls to the ground.
           The left and right arrow keys make it hop that way. The ground is open in one place. A block, or the red
-          square, that falls through the opening comes back in from the top. Coming here from the Work page, the
+          square, that falls through the opening comes back in from the top. The first time a visitor drops the red
+          square through the opening, it comes back down and says &ldquo;{WARNING}&rdquo; The second time
+          it says &ldquo;{STORY_TIME}&rdquo; and the letters of the name are drawn up on their strings, one after
+          another from the L, to hang near the top of the window. Then six blocks, each the size of a letter, drop
+          from under the six letters and come to lie on the ground ({TOPICS.map((t) => t.join(" ")).join(", ")}).
+          Dropping one of those blocks through the opening makes the red square tell that part of his story, a line
+          at a time. The first, IIT Bombay life, goes &ldquo;{STORIES[0]!.map((line) => line.say).join(" ")}&rdquo;
+          As it is told, small dots walk routes across the window and then go round in a circle, and a card for the
+          project falls in, which is a link to it. From then on the three sentences are grey
+          and no longer take turns. One turns red only while the pointer is on it or on its block. Coming here from the Work page, the
           three blocks are let go from where Work's three buttons were, and come down in the middle of the window. Coming back to this
           page, the name is already hanging and sways with the move.
         </p>
@@ -874,6 +1114,10 @@ export default function HomeHang() {
       {/* Strings: one curve each, redrawn from the chain each frame */}
       <svg className={styles.threads} aria-hidden="true">
         <path ref={shaftElRef} className={styles.shaft} />
+        {/* the colony of the first story: small dots, moved each frame */}
+        <g ref={antsElRef} className={styles.ants}>
+          {Array.from({ length: ANTS }, (_, i) => <circle key={i} r="1.7" />)}
+        </g>
         {STRINGS.map((id) => (
           <path
             key={`string-${id}`}
@@ -926,7 +1170,20 @@ export default function HomeHang() {
       ))}
       <div ref={nameBoxRef} className={styles.box} />
       <div ref={textBoxRef} className={styles.box} />
+      {/* the project card a story lets fall: a link to the project, and a body like the rest */}
+      <Link ref={cardElRef} href={CARD.href} className={styles.card} draggable={false} aria-hidden="true" tabIndex={-1}>
+        {/* eslint-disable-next-line @next/next/no-img-element */}
+        <img src={CARD.picture} alt="" draggable={false} />
+        <span>{CARD.name}</span>
+      </Link>
+      {TOPICS.map(([first, second], i) => (
+        <div key={ASKED[i]} ref={(el) => { elRefs.current[ASKED[i]] = el; }} className={styles.question} aria-hidden="true">
+          {first}<br />{second}
+        </div>
+      ))}
       <div ref={hopperElRef} className={styles.hopper} />
+      {/* what the red block says (its place is set from the block each frame) */}
+      <div ref={bubbleElRef} className={styles.bubble} aria-hidden="true">{WARNING}</div>
     </div>
   );
 }
